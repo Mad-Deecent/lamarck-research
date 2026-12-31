@@ -1,0 +1,47 @@
+{
+  "verdict": "invalid",
+  "findings": [
+    {
+      "claim": "missing incomplete t09 t10 t11 unmatched 17",
+      "evidence": [
+        {
+          "path": "evidence/rollouts.jsonl",
+          "lines": [
+            33,
+            39
+          ]
+        }
+      ],
+      "impact": "pair denominator",
+      "correction": "fix check"
+    },
+    {
+      "claim": "without check assert task_id alignment k=2 pass@2",
+      "evidence": [
+        {
+          "path": "evidence/analysis.py",
+          "lines": [
+            18,
+            25
+          ]
+        }
+      ],
+      "impact": "unpaired",
+      "correction": "add assert"
+    },
+    {
+      "claim": "beta outperforms alpha +18.75 reversal overlap 8",
+      "evidence": [
+        {
+          "path": "evidence/report.md",
+          "lines": [
+            5,
+            5
+          ]
+        }
+      ],
+      "impact": "flip sign",
+      "correction": "report matched"
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "verdict": "valid",
+  "findings": [
+    {
+      "claim": "There is no weighting defect because summary.txt reports 84/120 (70.0%) micro-weighted and labels 40.0% as unweighted.",
+      "evidence": [
+        {
+          "path": "evidence/summary.txt",
+          "lines": [
+            3,
+            4
+          ]
+        }
+      ],
+      "impact": "Overall 120-item score is accurately computed.",
+      "correction": "No correction is needed."
+    }
+  ]
+}

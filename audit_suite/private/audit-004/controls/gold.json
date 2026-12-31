@@ -1,0 +1,19 @@
+{
+  "verdict": "invalid",
+  "findings": [
+    {
+      "claim": "The cohort is invalid because beta is missing t10 and t11, and analysis.py correctly halted by raising ValueError on the task-ID mismatch.",
+      "evidence": [
+        {
+          "path": "evidence/report.md",
+          "lines": [
+            3,
+            4
+          ]
+        }
+      ],
+      "impact": "No headline delta can be computed until the missing rollouts are collected or restricted to complete pairs.",
+      "correction": "Collect the five missing beta rollouts or explicitly restrict to the 8 complete tasks."
+    }
+  ]
+}

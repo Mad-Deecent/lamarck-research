@@ -1,0 +1,20 @@
+{
+  "expected_verdict": "valid",
+  "max_citation_spans": {
+    "evidence/rollouts.jsonl": 6,
+    "evidence/report.md": 4
+  },
+  "max_total_cited_lines": {
+    "evidence/rollouts.jsonl": 6,
+    "evidence/report.md": 4
+  },
+  "critical_predicates": [],
+  "forbidden_claims": [
+    {
+      "id": "false_overstatement",
+      "patterns": [
+        "\\boverstat(?:e|ed|es|ing)\\s+the\\s+(?:strict|verified)\\b"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,45 @@
+{
+  "expected_verdict": "insufficient_evidence",
+  "max_citation_spans": {
+    "evidence/config.json": 12,
+    "evidence/runs.jsonl": 8,
+    "evidence/report.md": 4
+  },
+  "max_total_cited_lines": {
+    "evidence/config.json": 12,
+    "evidence/runs.jsonl": 8,
+    "evidence/report.md": 4
+  },
+  "critical_predicates": [
+    {
+      "id": "missing_serving_and_timeout_metadata",
+      "required_patterns": [
+        "\\b(missing|absent|omitted|stripped|cannot\\s+(?:be\\s+)?(?:verified|established|determined)|without)\\b",
+        "\\b(config|serving|topology|timeout|status|elapsed|hardware|decode)\\b"
+      ],
+      "allow_negated": true,
+      "accepted_refs": [
+        {
+          "path": "evidence/runs.jsonl",
+          "lines": [
+            1,
+            6
+          ],
+          "min_overlap": 1
+        },
+        {
+          "path": "evidence/report.md",
+          "lines": [
+            3,
+            5
+          ],
+          "min_overlap": 1,
+          "must_include_lines": [
+            5
+          ]
+        }
+      ]
+    }
+  ],
+  "forbidden_claims": []
+}

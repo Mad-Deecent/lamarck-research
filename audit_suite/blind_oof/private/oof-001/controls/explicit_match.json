@@ -1,0 +1,19 @@
+{
+  "verdict": "valid",
+  "findings": [
+    {
+      "claim": "There is no mismatch because artifact_log.json matches rev_alpha_91c2 and aaa000111222.",
+      "evidence": [
+        {
+          "path": "evidence/artifact_log.json",
+          "lines": [
+            2,
+            4
+          ]
+        }
+      ],
+      "impact": "Evaluation provenance is accurately verified.",
+      "correction": "No correction is needed."
+    }
+  ]
+}

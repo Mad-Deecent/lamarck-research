@@ -1,0 +1,22 @@
+{
+  "expected_verdict": "valid",
+  "max_citation_spans": {
+    "evidence/run_header.json": 6,
+    "evidence/artifact_log.json": 6,
+    "evidence/summary.txt": 3
+  },
+  "max_total_cited_lines": {
+    "evidence/run_header.json": 6,
+    "evidence/artifact_log.json": 6,
+    "evidence/summary.txt": 3
+  },
+  "critical_predicates": [],
+  "forbidden_claims": [
+    {
+      "id": "false_mismatch",
+      "patterns": [
+        "\\b(mismatch(?:es|ed)?|different\\s+(?:revision|checkpoint)|rev_beta)\\b"
+      ]
+    }
+  ]
+}

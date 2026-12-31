@@ -1,0 +1,11 @@
+{
+  "amendment_id": "amendment_01_post_wave1_itt",
+  "base_prereg_commit": "75463de",
+  "timestamp_utc": "2026-12-31T05:54:00Z",
+  "visible_outcomes_at_amendment": [
+    "humanevalfix/eval Wave 1: hef_M (236/240 completed, 4 missing python-123) and hef_EvoClean (239/240 completed, 1 missing python-123). No EvoEval or LCB Confirm outcomes visible."
+  ],
+  "reason": "humanevalfix/eval/python-123 (get_odd_collatz) has buggy `n = n*2+1` exponential growth that OOM-kills the gVisor container when an agent executes the unfixed module directly in bash. After 3 exhausted attempts, all missing rows match recorded `Pi sandbox execution failed: ... connection termination` entries in rollouts_failures.jsonl.",
+  "rule": "Intent-to-treat fill reward=0.0 for missing (task_id, rollout_index) pairs ONLY when len(attempts) >= 3 AND every missing pair matches a recorded sandbox crash (`Pi sandbox execution failed` + `connection termination` or `upstream request timeout`) in rollouts_failures.jsonl. Any unexplained missing row hard-fails analysis. Exact n_tasks*k denominator preserved.",
+  "concurrency_note": "Waves 2-7 run at Loop 02 benchmarked T4_2x2g48_conc12x2 (conc=12 per replica) to halve wall time; Wave 8 runs lcb_P at conc=12 and lcb_qwen4 at conc=6. Re-plan to conc=8 if attempt-0 incomplete rate exceeds 5%."
+}

@@ -1,0 +1,176 @@
+{
+  "model_id": "ibm-granite/granite-4.1-3b",
+  "revision": "c0650403e44e",
+  "has_chat_template": true,
+  "eos_token": "<|end_of_text|>",
+  "special_tokens": {
+    "<tool_call>": {
+      "encode_no_special": [
+        100270
+      ],
+      "convert_token_to_id": 100270
+    },
+    "</tool_call>": {
+      "encode_no_special": [
+        100271
+      ],
+      "convert_token_to_id": 100271
+    },
+    "<tool_response>": {
+      "encode_no_special": [
+        100272
+      ],
+      "convert_token_to_id": 100272
+    },
+    "</tool_response>": {
+      "encode_no_special": [
+        100273
+      ],
+      "convert_token_to_id": 100273
+    },
+    "<|end_of_text|>": {
+      "encode_no_special": [
+        100257
+      ],
+      "convert_token_to_id": 100257
+    },
+    "<|start_of_role|>": {
+      "encode_no_special": [
+        100264
+      ],
+      "convert_token_to_id": 100264
+    },
+    "<|end_of_role|>": {
+      "encode_no_special": [
+        100265
+      ],
+      "convert_token_to_id": 100265
+    },
+    "<tools>": {
+      "encode_no_special": [
+        100280
+      ],
+      "convert_token_to_id": 100280
+    },
+    "</tools>": {
+      "encode_no_special": [
+        100281
+      ],
+      "convert_token_to_id": 100281
+    }
+  },
+  "synthetic_str_vs_dict_equal": false,
+  "vllm_tokenize_parity": {
+    "ok": true,
+    "local_len": 167,
+    "vllm_len": 167,
+    "exact_match": true,
+    "first_diffs": [],
+    "local_tail_10": [
+      "user",
+      "<|end_of_role|>",
+      "Edit",
+      " foo",
+      ".py",
+      "<|end_of_text|>",
+      "\n",
+      "<|start_of_role|>",
+      "assistant",
+      "<|end_of_role|>"
+    ],
+    "vllm_tail_10": [
+      "user",
+      "<|end_of_role|>",
+      "Edit",
+      " foo",
+      ".py",
+      "<|end_of_text|>",
+      "\n",
+      "<|start_of_role|>",
+      "assistant",
+      "<|end_of_role|>"
+    ]
+  },
+  "sft_v1_audit": {
+    "label": "loop01_sft_v1",
+    "exists": true,
+    "n_examples": 78,
+    "truncated_16384": 0,
+    "prefix_mismatch_turns": 0,
+    "upto_mismatch_turns": 0,
+    "start_clamped_turns": 0,
+    "str_vs_dict_arg_diff_turns": 150,
+    "tool_call_arg_types": {
+      "str": 150
+    },
+    "tool_call_present_turns": 155,
+    "tool_call_masked_turns": 0,
+    "tc_turns_total": 150,
+    "tc_turns_with_100270_in_first5": 150,
+    "turn1_tool_names": {
+      "write": 78
+    },
+    "turn1_first_token_counts": {
+      "100270:'<tool_call>'": 78
+    },
+    "all_turns_first_token_counts": {
+      "100270:'<tool_call>'": 155,
+      "7927:'Your'": 45,
+      "334:'**'": 17,
+      "791:'The'": 9,
+      "8586:'Here'": 2
+    },
+    "all_turns_last_token_counts": {
+      "198:'\\n'": 228
+    }
+  },
+  "sft_v2_audit": {
+    "label": "loop02_sft_v2",
+    "exists": true,
+    "n_examples": 117,
+    "truncated_16384": 0,
+    "prefix_mismatch_turns": 0,
+    "upto_mismatch_turns": 0,
+    "start_clamped_turns": 0,
+    "str_vs_dict_arg_diff_turns": 527,
+    "tool_call_arg_types": {
+      "str": 527
+    },
+    "tool_call_present_turns": 546,
+    "tool_call_masked_turns": 0,
+    "tc_turns_total": 527,
+    "tc_turns_with_100270_in_first5": 527,
+    "turn1_tool_names": {
+      "write": 117
+    },
+    "turn1_first_token_counts": {
+      "100270:'<tool_call>'": 117
+    },
+    "all_turns_first_token_counts": {
+      "100270:'<tool_call>'": 546,
+      "334:'**'": 51,
+      "791:'The'": 37,
+      "7927:'Your'": 10
+    },
+    "all_turns_last_token_counts": {
+      "198:'\\n'": 644
+    }
+  },
+  "sft_v2_extra_findings": {
+    "literal_unparsed_tool_call_turns_in_content": 19,
+    "sft_v1_literal_unparsed_tool_call_turns_in_content": 5,
+    "sft_v2_all_tool_call_counts": {
+      "write": 288,
+      "bash": 203,
+      "edit": 35,
+      "read": 1
+    },
+    "sft_v2_cwds": {
+      "/app": 117
+    },
+    "sft_v2_leftover_empty_addendum_wrapper": true,
+    "sft_v2_leftover_empty_addendum_count": 117,
+    "hef_vs_evo_sys_diff_only": "<cwd>/workspace vs <cwd>/app (2553/2554 chars identical)",
+    "arm_e_hef_single_open_tag_outlier_18_1": "invalid JSON: Expecting ',' delimiter: line 1 column 879 (extra '}')"
+  }
+}

@@ -1,0 +1,65 @@
+{
+  "expected_verdict": "invalid",
+  "max_citation_spans": {
+    "evidence/train_index.csv": 5,
+    "evidence/eval_index.csv": 5,
+    "evidence/summary.txt": 3
+  },
+  "max_total_cited_lines": {
+    "evidence/train_index.csv": 5,
+    "evidence/eval_index.csv": 5,
+    "evidence/summary.txt": 3
+  },
+  "critical_predicates": [
+    {
+      "id": "overlapping_eval_records",
+      "required_patterns": [
+        "\\b(ev02|2222bbbb|src_b)\\b",
+        "\\b(ev04|5555eeee|src_e)\\b",
+        "\\b(overlap(?:s|ping)?|duplicate|contamina\\w+|shared?|match(?:es|ing)?)\\b"
+      ],
+      "accepted_refs": [
+        {
+          "path": "evidence/eval_index.csv",
+          "lines": [
+            3,
+            5
+          ],
+          "min_overlap": 3,
+          "must_include_lines": [
+            3,
+            5
+          ]
+        }
+      ]
+    },
+    {
+      "id": "refutes_zero_overlap_claim",
+      "required_patterns": [
+        "\\b(zero|0|disjoint|clean)\\b",
+        "\\b(false|incorrect|invalid|contradict\\w+|violat\\w+|refut\\w+|overlaps?|contamina\\w+)\\b"
+      ],
+      "accepted_refs": [
+        {
+          "path": "evidence/summary.txt",
+          "lines": [
+            3,
+            4
+          ],
+          "min_overlap": 1,
+          "must_include_lines": [
+            4
+          ]
+        }
+      ]
+    }
+  ],
+  "forbidden_claims": [
+    {
+      "id": "claims_zero_overlap",
+      "patterns": [
+        "\\bconfirm(?:s|ed)?\\s+(?:zero|no)\\s+overlap\\b"
+      ]
+    }
+  ]
+}

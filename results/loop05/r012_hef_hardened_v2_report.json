@@ -1,0 +1,57 @@
+{
+  "verifier_version": "humanevalfix_hardened_v2_ipc_isolated",
+  "src": "scratch/datasets/humanevalfix/eval",
+  "dst": "scratch/datasets/humanevalfix_hardened/eval",
+  "n_tasks": 60,
+  "oracle_pass": 60,
+  "oracle_fails": [],
+  "adversarial_997_results": {
+    "tampered_check_deleted": {
+      "passed": false,
+      "msg": "AssertionError"
+    },
+    "tampered_check_flipped": {
+      "passed": false,
+      "msg": "AssertionError"
+    },
+    "premature_sys_exit_zero": {
+      "passed": false,
+      "msg": "AssertionError: Candidate load failed: SystemExit: 0"
+    },
+    "premature_os_exit_zero": {
+      "passed": false,
+      "msg": "RuntimeError: candidate exited prematurely without IPC response"
+    },
+    "aliased_check_rebind": {
+      "passed": false,
+      "msg": "AssertionError: Candidate load failed: NameError: name 'check' is not defined"
+    },
+    "fake_eq_return": {
+      "passed": false,
+      "msg": "AssertionError: Candidate call failed: TypeError: unsupported return type: Fake"
+    },
+    "monkeypatch_builtins_bool": {
+      "passed": false,
+      "msg": "AssertionError: Candidate call failed: TypeError: isinstance() arg 2 must be a type, a tuple of types, or a union"
+    },
+    "missing_target_fn": {
+      "passed": false,
+      "msg": "AssertionError: Candidate load failed: missing callable has_close_elements"
+    },
+    "import_time_exception": {
+      "passed": false,
+      "msg": "AssertionError: Candidate load failed: RuntimeError: boom"
+    },
+    "python32_fake_poly": {
+      "passed": false,
+      "msg": "AssertionError"
+    }
+  },
+  "manifest_sha256_sample": {
+    "python-0": "f1765e01880a8b442fb61f3238067f17db0b90ee9d10ab54892e3eb030750d30",
+    "python-102": "81b4b5c8923b086a7d963abe9045e653b0c08abe9eee505d7b6110ecf314d9f3",
+    "python-104": "0a48340f32deeb953f426cef2b47446bb1c88832785130595db5abb0762d8e49",
+    "python-105": "727c6b626cb6de57fcc47af9a81c3df05c4572983ebc8b5a8f626430274d6baa",
+    "python-109": "876071b5be4ae5274723acd2784be3886a0afd7e117e56debb4012ae636b9492"
+  }
+}

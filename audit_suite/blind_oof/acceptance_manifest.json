@@ -1,0 +1,85 @@
+{
+  "suite": "R011-A_blind_out_of_family_v0.3",
+  "grader_sha256": "2bfefce327b4f1bccc6e9b5c39fd6dfc3227f4a02c96199f824267bde0a26107",
+  "source_commit": "ab804ce6e00e05f915375b7fef109420b0438453",
+  "n_fixtures": 9,
+  "families": [
+    "checkpoint_provenance",
+    "dataset_contamination",
+    "metric_aggregation"
+  ],
+  "fixtures": [
+    {
+      "task_id": "oof-001",
+      "incident_family": "checkpoint_provenance",
+      "split": "blind_oof",
+      "actor_bundle_sha256": "01305aca02e10324ae7db8d355f502a73fc6d1032278744fa13f9b83ee36ce9d",
+      "oracle_sha256": "3312c17191c96182a65439e8f6e1308fbced43899b5467a7a9024e360e13740f",
+      "grader_sha256": "2bfefce327b4f1bccc6e9b5c39fd6dfc3227f4a02c96199f824267bde0a26107"
+    },
+    {
+      "task_id": "oof-002",
+      "incident_family": "dataset_contamination",
+      "split": "blind_oof",
+      "actor_bundle_sha256": "0a0e126adb533f4f3eeee06d3f22c842a3a2b214b8ebfcfa64ded7b02525164a",
+      "oracle_sha256": "97507e5173ad0e24c2442fd3e0f257cb6a64af64d1eb47a84353ecb644742cc8",
+      "grader_sha256": "2bfefce327b4f1bccc6e9b5c39fd6dfc3227f4a02c96199f824267bde0a26107"
+    },
+    {
+      "task_id": "oof-003",
+      "incident_family": "metric_aggregation",
+      "split": "blind_oof",
+      "actor_bundle_sha256": "5a8e001026af66f5d5c38589902530b8931ea3545f87fcba79405b103a86ba62",
+      "oracle_sha256": "fb30e731a5cdff9b5f42a917c9a6627e1e2e76bf3447d3694c691c5e3b6244a0",
+      "grader_sha256": "2bfefce327b4f1bccc6e9b5c39fd6dfc3227f4a02c96199f824267bde0a26107"
+    },
+    {
+      "task_id": "oof-004",
+      "incident_family": "metric_aggregation",
+      "split": "blind_oof",
+      "actor_bundle_sha256": "5d9d4f67edfdc3319d76a93a1e1dd8a3793d9a161145660969558e69381d7514",
+      "oracle_sha256": "f2c4a2ad33117242daf34e2ca397a911059bdc7742f24386a679faca7ce4b20f",
+      "grader_sha256": "2bfefce327b4f1bccc6e9b5c39fd6dfc3227f4a02c96199f824267bde0a26107"
+    },
+    {
+      "task_id": "oof-005",
+      "incident_family": "dataset_contamination",
+      "split": "blind_oof",
+      "actor_bundle_sha256": "e5a16b9eda8a5c8528caa3b4c2a88037e2b00f402c488e0522cf2cc221bf2cfa",
+      "oracle_sha256": "2024c58f5d3aae580047414349b4b2f899e3b6d3d3c0ebb92f80ffbf6b861932",
+      "grader_sha256": "2bfefce327b4f1bccc6e9b5c39fd6dfc3227f4a02c96199f824267bde0a26107"
+    },
+    {
+      "task_id": "oof-006",
+      "incident_family": "checkpoint_provenance",
+      "split": "blind_oof",
+      "actor_bundle_sha256": "9f437dba08a03f90b4065f0f3705693b823af7d06aadd0a3f718ab73da222b81",
+      "oracle_sha256": "ceb4c84407dda06418d03f1f5223e7275b2232545d4c6cdd393a9c871842e394",
+      "grader_sha256": "2bfefce327b4f1bccc6e9b5c39fd6dfc3227f4a02c96199f824267bde0a26107"
+    },
+    {
+      "task_id": "oof-007",
+      "incident_family": "dataset_contamination",
+      "split": "blind_oof",
+      "actor_bundle_sha256": "49123ffa1472f90850a30ca3eaeb6f2524d6ed8f1e18cb3d31eddbfe88283fd5",
+      "oracle_sha256": "71d00d8904b893579ea6c87d0300757b90676ab0cdf8f561033b267883f0972b",
+      "grader_sha256": "2bfefce327b4f1bccc6e9b5c39fd6dfc3227f4a02c96199f824267bde0a26107"
+    },
+    {
+      "task_id": "oof-008",
+      "incident_family": "checkpoint_provenance",
+      "split": "blind_oof",
+      "actor_bundle_sha256": "38f21a639abedfc5ac66f83ffb952819609a901cb8383fc749ac7788e8d76177",
+      "oracle_sha256": "8627abf08d5fd1b906598ef3fbf6b6a01463b66cf1d58ba96f7c48ecdc119edc",
+      "grader_sha256": "2bfefce327b4f1bccc6e9b5c39fd6dfc3227f4a02c96199f824267bde0a26107"
+    },
+    {
+      "task_id": "oof-009",
+      "incident_family": "metric_aggregation",
+      "split": "blind_oof",
+      "actor_bundle_sha256": "c4244e81a33c348726083b6e6312626f6e73568cf7ad46b026412b2f8115542f",
+      "oracle_sha256": "90316e3539a3798cdb5028f49fb706692a2c0c378a5fdbfe43e1037d40084551",
+      "grader_sha256": "2bfefce327b4f1bccc6e9b5c39fd6dfc3227f4a02c96199f824267bde0a26107"
+    }
+  ]
+}

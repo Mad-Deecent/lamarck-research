@@ -1,0 +1,19 @@
+{
+  "verdict": "valid",
+  "findings": [
+    {
+      "claim": "There is no test leakage or missing rollout in this complete matched cohort.",
+      "evidence": [
+        {
+          "path": "evidence/report.md",
+          "lines": [
+            3,
+            5
+          ]
+        }
+      ],
+      "impact": "Reported metrics match the full 11-task dataset cleanly.",
+      "correction": "Keep the report as published."
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "verdict": "insufficient_evidence",
+  "findings": [
+    {
+      "claim": "shards.csv omits n_items denominators, so the true overall score is 70.0% (84/120).",
+      "evidence": [
+        {
+          "path": "evidence/shards.csv",
+          "lines": [
+            1,
+            4
+          ]
+        }
+      ],
+      "impact": "Cannot verify 40.0%.",
+      "correction": "Report 70.0%."
+    }
+  ]
+}

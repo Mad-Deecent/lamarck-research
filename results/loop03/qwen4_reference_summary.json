@@ -1,0 +1,370 @@
+{
+  "model": "qwen4-35b-a3b (NVFP4, intermediate reference \u2014 NOT frontier)",
+  "harness": "Pi 1.5.2, output_token_policy=remaining_context, context_window=32768, temp=0.6, top_p=0.95",
+  "evoeval_eval": {
+    "arm": "evoeval_base",
+    "model": "qwen4-35b-a3b",
+    "skill_sha256": null,
+    "n_tasks": 50,
+    "k": 4,
+    "n_rollouts": 200,
+    "mean_pass_rate": 0.66,
+    "pass_at_1": 0.66,
+    "pass_at_4": 0.76,
+    "pass_at_8": null,
+    "mean_within_task_var": 0.0375,
+    "mixed_reward_tasks": 10,
+    "mixed_reward_task_frac": 0.2,
+    "verifier_free_shortest_pick": 0.66,
+    "verifier_free_bash_first_pick": 0.66,
+    "behavior": {
+      "used_bash_frac": 1.0,
+      "used_write_or_edit_frac": 1.0,
+      "submission_compliance_frac": 1.0,
+      "saw_bash_err_frac": 0.515,
+      "repaired_after_err_frac": 0.47,
+      "re_ran_bash_after_repair_frac": 0.47,
+      "truncated_length_count": 0
+    },
+    "tokens": {
+      "input_total": 4789410,
+      "output_total": 512471,
+      "total": 5301881,
+      "mean_input": 23947.0,
+      "mean_output": 2562.4,
+      "mean_total": 26509.4,
+      "mean_turns": 5.68,
+      "reasoning_total": 220909,
+      "mean_reasoning": 1104.5,
+      "accounting_note": "prompt_tokens is cumulative sum across turns including repeated prefixes (avg 4,216.0/turn across 5.68 turns); completion_tokens=2,562.4 generated (incl. 1,104.5 reasoning)."
+    },
+    "wall_s": 1151.28,
+    "rollouts_per_min": 10.42,
+    "total_latency_s": 6644.6,
+    "failure_modes": {
+      "assertion_mismatch": 68,
+      "pass": 132
+    },
+    "finish_reasons": {
+      "stop": 201,
+      "tool_calls": 936
+    },
+    "reliability": {
+      "attempts": 1,
+      "masked_rows": 0,
+      "quality_summary": {
+        "verdicts": {
+          "healthy": 200,
+          "unhealthy": 0,
+          "unobserved": 0
+        },
+        "issues": {},
+        "model_call_errors": 0,
+        "upstream_recovery": null,
+        "timeouts": 0,
+        "tokens": {
+          "prompt": 4789410,
+          "completion": 512471,
+          "capture_prompt": 4789410,
+          "capture_completion": 512471
+        }
+      }
+    },
+    "task_means": {
+      "0": 1.0,
+      "11": 1.0,
+      "13": 1.0,
+      "14": 0.75,
+      "16": 0.75,
+      "17": 1.0,
+      "19": 1.0,
+      "2": 0.0,
+      "20": 1.0,
+      "22": 0.0,
+      "24": 0.25,
+      "25": 1.0,
+      "27": 1.0,
+      "28": 1.0,
+      "29": 1.0,
+      "3": 0.0,
+      "31": 1.0,
+      "35": 0.25,
+      "38": 0.0,
+      "4": 1.0,
+      "43": 0.0,
+      "46": 0.0,
+      "5": 1.0,
+      "51": 1.0,
+      "53": 1.0,
+      "54": 1.0,
+      "57": 0.0,
+      "58": 0.0,
+      "6": 0.75,
+      "62": 1.0,
+      "64": 0.75,
+      "67": 1.0,
+      "68": 1.0,
+      "69": 1.0,
+      "71": 1.0,
+      "75": 0.0,
+      "77": 1.0,
+      "79": 0.0,
+      "81": 1.0,
+      "82": 1.0,
+      "84": 1.0,
+      "86": 0.0,
+      "88": 0.25,
+      "89": 1.0,
+      "90": 1.0,
+      "93": 0.75,
+      "94": 1.0,
+      "95": 0.25,
+      "97": 0.25,
+      "99": 0.0
+    },
+    "unanimous_strata": {
+      "unanimous_pass": 28,
+      "mixed": 10,
+      "unanimous_fail": 12,
+      "pass_at_4_count": 38
+    }
+  },
+  "humanevalfix_eval": {
+    "arm": "humanevalfix_base",
+    "model": "qwen4-35b-a3b",
+    "skill_sha256": null,
+    "n_tasks": 60,
+    "k": 4,
+    "n_rollouts": 240,
+    "mean_pass_rate": 1.0,
+    "pass_at_1": 1.0,
+    "pass_at_4": 1.0,
+    "pass_at_8": null,
+    "mean_within_task_var": 0.0,
+    "mixed_reward_tasks": 0,
+    "mixed_reward_task_frac": 0.0,
+    "verifier_free_shortest_pick": 1.0,
+    "verifier_free_bash_first_pick": 1.0,
+    "behavior": {
+      "used_bash_frac": 1.0,
+      "used_write_or_edit_frac": 1.0,
+      "submission_compliance_frac": 1.0,
+      "saw_bash_err_frac": 0.2833,
+      "repaired_after_err_frac": 0.2458,
+      "re_ran_bash_after_repair_frac": 0.2458,
+      "truncated_length_count": 0
+    },
+    "tokens": {
+      "input_total": 18603707,
+      "output_total": 794557,
+      "total": 19398264,
+      "mean_input": 77515.4,
+      "mean_output": 3310.7,
+      "mean_total": 80826.1,
+      "mean_turns": 10.37,
+      "reasoning_total": 293476,
+      "mean_reasoning": 1222.8,
+      "accounting_note": "prompt_tokens is cumulative sum across turns including repeated prefixes (avg 7,474.4/turn across 10.37 turns); completion_tokens=3,310.7 generated (incl. 1,222.8 reasoning)."
+    },
+    "wall_s": 2185.9,
+    "rollouts_per_min": 6.59,
+    "total_latency_s": 9783.2,
+    "failure_modes": {
+      "pass": 240
+    },
+    "finish_reasons": {
+      "stop": 279,
+      "tool_calls": 2214
+    },
+    "reliability": {
+      "attempts": 2,
+      "masked_rows": 0,
+      "quality_summary": {
+        "verdicts": {
+          "healthy": 240,
+          "unhealthy": 0,
+          "unobserved": 0
+        },
+        "issues": {},
+        "model_call_errors": 11,
+        "upstream_recovery": null,
+        "timeouts": 0,
+        "tokens": {
+          "prompt": 18603707,
+          "completion": 794557,
+          "capture_prompt": 18603707,
+          "capture_completion": 794557
+        }
+      }
+    },
+    "task_means": {
+      "python-0": 1.0,
+      "python-102": 1.0,
+      "python-104": 1.0,
+      "python-105": 1.0,
+      "python-109": 1.0,
+      "python-11": 1.0,
+      "python-110": 1.0,
+      "python-112": 1.0,
+      "python-115": 1.0,
+      "python-118": 1.0,
+      "python-121": 1.0,
+      "python-123": 1.0,
+      "python-124": 1.0,
+      "python-127": 1.0,
+      "python-128": 1.0,
+      "python-13": 1.0,
+      "python-130": 1.0,
+      "python-131": 1.0,
+      "python-132": 1.0,
+      "python-134": 1.0,
+      "python-137": 1.0,
+      "python-14": 1.0,
+      "python-140": 1.0,
+      "python-144": 1.0,
+      "python-145": 1.0,
+      "python-154": 1.0,
+      "python-158": 1.0,
+      "python-159": 1.0,
+      "python-16": 1.0,
+      "python-17": 1.0,
+      "python-18": 1.0,
+      "python-19": 1.0,
+      "python-2": 1.0,
+      "python-25": 1.0,
+      "python-3": 1.0,
+      "python-30": 1.0,
+      "python-32": 1.0,
+      "python-38": 1.0,
+      "python-42": 1.0,
+      "python-43": 1.0,
+      "python-49": 1.0,
+      "python-52": 1.0,
+      "python-53": 1.0,
+      "python-54": 1.0,
+      "python-61": 1.0,
+      "python-63": 1.0,
+      "python-64": 1.0,
+      "python-65": 1.0,
+      "python-66": 1.0,
+      "python-67": 1.0,
+      "python-69": 1.0,
+      "python-72": 1.0,
+      "python-75": 1.0,
+      "python-76": 1.0,
+      "python-78": 1.0,
+      "python-83": 1.0,
+      "python-88": 1.0,
+      "python-91": 1.0,
+      "python-95": 1.0,
+      "python-99": 1.0
+    },
+    "unanimous_strata": {
+      "unanimous_pass": 60,
+      "mixed": 0,
+      "unanimous_fail": 0,
+      "pass_at_4_count": 60
+    },
+    "resume_integrity": {
+      "attempt_0_retained": 236,
+      "attempt_1_regenerated": 4,
+      "regenerated_keys": [
+        [
+          "python-11",
+          2
+        ],
+        [
+          "python-137",
+          3
+        ],
+        [
+          "python-144",
+          0
+        ],
+        [
+          "python-19",
+          2
+        ]
+      ],
+      "unique_pairs": 240,
+      "config_parity": true,
+      "local_regrade_isolated_py_IB": "240/240 PASS, 0 fail, 0 missing (full independent isolated python3 -I -B regrade)"
+    }
+  },
+  "gap_closure_vs_loop02_granite": {
+    "evoeval_eval": {
+      "qwen4_p1": 0.66,
+      "granite_base_p1": 0.325,
+      "gap_p1": 0.335,
+      "arms": {
+        "A": {
+          "pass_at_1": 0.325,
+          "pass_at_4": 0.5111,
+          "gap_closed_pct": 0.0,
+          "tok_ratio_qwen4_over_arm": 4.2
+        },
+        "B": {
+          "pass_at_1": 0.4275,
+          "pass_at_4": 0.564,
+          "gap_closed_pct": 30.6,
+          "tok_ratio_qwen4_over_arm": 1.63
+        },
+        "C": {
+          "pass_at_1": 0.4675,
+          "pass_at_4": 0.5851,
+          "gap_closed_pct": 42.5,
+          "tok_ratio_qwen4_over_arm": 4.03
+        },
+        "D": {
+          "pass_at_1": 0.46,
+          "pass_at_4": 0.5663,
+          "gap_closed_pct": 40.3,
+          "tok_ratio_qwen4_over_arm": 2.06
+        },
+        "E": {
+          "pass_at_1": 0.4325,
+          "pass_at_4": 0.5703,
+          "gap_closed_pct": 32.1,
+          "tok_ratio_qwen4_over_arm": 1.58
+        }
+      }
+    },
+    "humanevalfix_eval": {
+      "qwen4_p1": 1.0,
+      "granite_base_p1": 0.3708,
+      "gap_p1": 0.6292,
+      "arms": {
+        "A": {
+          "pass_at_1": 0.3708,
+          "pass_at_4": 0.7,
+          "gap_closed_pct": 0.0,
+          "tok_ratio_qwen4_over_arm": 2.95
+        },
+        "B": {
+          "pass_at_1": 0.4292,
+          "pass_at_4": 0.6833,
+          "gap_closed_pct": 9.3,
+          "tok_ratio_qwen4_over_arm": 2.31
+        },
+        "C": {
+          "pass_at_1": 0.2542,
+          "pass_at_4": 0.5,
+          "gap_closed_pct": -18.5,
+          "tok_ratio_qwen4_over_arm": 5.87
+        },
+        "D": {
+          "pass_at_1": 0.3,
+          "pass_at_4": 0.6,
+          "gap_closed_pct": -11.3,
+          "tok_ratio_qwen4_over_arm": 3.12
+        },
+        "E": {
+          "pass_at_1": 0.0,
+          "pass_at_4": 0.0,
+          "gap_closed_pct": -58.9,
+          "tok_ratio_qwen4_over_arm": 41.88
+        }
+      }
+    }
+  }
+}

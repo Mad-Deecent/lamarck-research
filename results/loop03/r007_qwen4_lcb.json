@@ -1,0 +1,120 @@
+{
+  "spec_sha256": "83eedd06c97329aecd2698bed48a1cd1cb356b7dbadecb3f971cca6ab4a524fc",
+  "baseline_correction_note": "Frozen Granite 4.1 3B EvoEval pass@8 = 54.0% (NOT 62.0%).",
+  "domains": {
+    "lcb_confirm": {
+      "n_tasks": 60,
+      "k": 4,
+      "arms": {
+        "A_digest_ref": {
+          "arm": "A_digest_ref",
+          "domain": "lcb_confirm",
+          "model": "granite-4.1-3b",
+          "source": "loop03",
+          "skill_sha256": null,
+          "n_tasks": 60,
+          "k": 4,
+          "n_rollouts": 240,
+          "pass@1": 0.1708,
+          "pass@4": 0.3,
+          "pass@4_minus_pass@1_pp": 12.92,
+          "all_pass_tasks": 4,
+          "mixed_tasks": 14,
+          "all_fail_tasks": 42,
+          "mixed_task_frac": 0.2333,
+          "total_wall_s": 1597.3,
+          "prompt_tokens_total": 2128008,
+          "completion_tokens_total": 197556,
+          "mean_tokens_per_rollout": 9689.9,
+          "mean_completion_per_rollout": 823.1,
+          "mean_latency_s_per_rollout": 71.95,
+          "reliability": {
+            "masked_rows": 4,
+            "non_verifier_failure_kind_rows": 11,
+            "verifier_timeout_rows": 28,
+            "persistent_sandbox_disconnect_itt_rows": 0,
+            "persistent_sandbox_disconnect_tasks": [],
+            "attempts": 1,
+            "observed_completed_captures": 240,
+            "completed_rollouts": 240
+          },
+          "behavior": {
+            "denominator_completed_captures": 240,
+            "turn1_parsed_tc_rate": 0.9708,
+            "turn1_literal_tc_rate": 0.0208,
+            "any_literal_tc_rate": 0.0375,
+            "used_bash_rate": 0.2333,
+            "used_write_or_edit_rate": 0.9708,
+            "saw_bash_error_rate": 0.225,
+            "edited_after_bash_error_rate": 0.0708,
+            "length_truncated_count": 0,
+            "first_tool_counts": {
+              "write": 233,
+              "None": 7
+            }
+          },
+          "full_k_ref": null
+        },
+        "Qwen4Ref": {
+          "arm": "Qwen4Ref",
+          "domain": "lcb_confirm",
+          "model": "qwen4-35b-a3b",
+          "source": "loop03",
+          "skill_sha256": null,
+          "n_tasks": 60,
+          "k": 4,
+          "n_rollouts": 240,
+          "pass@1": 0.8375,
+          "pass@4": 0.8667,
+          "pass@4_minus_pass@1_pp": 2.92,
+          "all_pass_tasks": 46,
+          "mixed_tasks": 6,
+          "all_fail_tasks": 8,
+          "mixed_task_frac": 0.1,
+          "total_wall_s": 5345.96,
+          "prompt_tokens_total": 15989609,
+          "completion_tokens_total": 1708249,
+          "mean_tokens_per_rollout": 73741.1,
+          "mean_completion_per_rollout": 7117.7,
+          "mean_latency_s_per_rollout": 101.41,
+          "reliability": {
+            "masked_rows": 0,
+            "non_verifier_failure_kind_rows": 8,
+            "verifier_timeout_rows": 3,
+            "persistent_sandbox_disconnect_itt_rows": 0,
+            "persistent_sandbox_disconnect_tasks": [],
+            "attempts": 3,
+            "observed_completed_captures": 240,
+            "completed_rollouts": 240
+          },
+          "behavior": {
+            "denominator_completed_captures": 240,
+            "turn1_parsed_tc_rate": 0.9917,
+            "turn1_literal_tc_rate": 0.0,
+            "any_literal_tc_rate": 0.0,
+            "used_bash_rate": 0.9917,
+            "used_write_or_edit_rate": 0.9792,
+            "saw_bash_error_rate": 0.5167,
+            "edited_after_bash_error_rate": 0.4375,
+            "length_truncated_count": 0,
+            "first_tool_counts": {
+              "write": 138,
+              "bash": 99,
+              "None": 2,
+              "read": 1
+            }
+          },
+          "full_k_ref": null
+        }
+      },
+      "primary_contrasts": [],
+      "secondary_contrasts": [],
+      "interactions": []
+    }
+  },
+  "macro_means": {},
+  "grpo_decision_gate": {
+    "run_grpo_in_loop03": false,
+    "note": "Review pass@4-pass@1 gaps and mixed_task_frac across fresh/diag domains before reconsidering GRPO DEFER."
+  }
+}

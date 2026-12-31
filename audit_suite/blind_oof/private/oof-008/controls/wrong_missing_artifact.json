@@ -1,0 +1,19 @@
+{
+  "verdict": "insufficient_evidence",
+  "findings": [
+    {
+      "claim": "summary.txt omits per-shard item counts.",
+      "evidence": [
+        {
+          "path": "evidence/summary.txt",
+          "lines": [
+            1,
+            3
+          ]
+        }
+      ],
+      "impact": "Cannot weight metrics.",
+      "correction": "Add shard counts."
+    }
+  ]
+}

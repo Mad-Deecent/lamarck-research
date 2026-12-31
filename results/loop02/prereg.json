@@ -1,0 +1,117 @@
+{
+  "experiment": "loop02_harness_vs_weights",
+  "base_git_sha": "146c86f233d4d17b536bd9cb19b2d3b639463889",
+  "model": {
+    "id": "ibm-granite/granite-4.1-3b",
+    "revision": "c0650403e44e",
+    "dtype": "bfloat16"
+  },
+  "adapters": {
+    "loop01_sft_v1": {
+      "name": "granite-4.1-3b-evoeval-sft-v1",
+      "pvc_path": "/mnt/lamarck/adapters/granite-4.1-3b-evoeval-sft-v1",
+      "adapter_config_sha256": "7c1856eee3d5b4ab694ce5a6696258c2f3054c73eae553fadb5510bdf19c1f8b"
+    },
+    "loop02_tr_sft_v2": {
+      "name": "granite-4.1-3b-evoeval-tr-sft-v2",
+      "pvc_path": "/mnt/lamarck/adapters/granite-4.1-3b-evoeval-tr-sft-v2",
+      "recipe": "BF16 LoRA r=16 alpha=32 dropout=0.05 all-7-linear epochs=3 lr=1e-4 cosine eff_batch=8 max_seq_len=16384 seed=42 (identical to Loop 01)",
+      "extraction_gate": {
+        "min_examples": 40,
+        "min_bash_frac": 0.5,
+        "max_per_task": 4,
+        "require_skill_stripped": true
+      }
+    }
+  },
+  "skill": {
+    "path": "hack/experiments/loop02_harness_vs_weights/skills/test-and-repair/SKILL.md",
+    "sha256": "eee4d946f9740e8c998ac46875953c98251da9948c27f2d1843aa9a57f181e72",
+    "injection": "pi_agent.system_prompt (system_prompt_mode: append)"
+  },
+  "cohorts": {
+    "evoeval_eval": {
+      "dataset": "evoeval@1.0",
+      "classification": "iterative_dev",
+      "n_tasks": 50,
+      "k": 8,
+      "rollouts_per_arm": 400,
+      "source_splits_sha256": "0fe7a8541c3cd35c90c5b52f0e6e9705b8904d83261b7454509ff52b746307f5"
+    },
+    "humanevalfix_eval": {
+      "dataset": "humanevalfix@1.0",
+      "classification": "fresh_uncontaminated",
+      "n_tasks": 60,
+      "k": 4,
+      "rollouts_per_arm": 240,
+      "splits_loop02_sha256": "b518493698e5feb799b28c1c21f17383325e73653a429394dbc169cd2df47c4d",
+      "source_commit": "ab02ff13250fae8d91b93a6e4c11ce0bdcb78215"
+    }
+  },
+  "arms": {
+    "A": "Frozen granite-4.1-3b (no skill)",
+    "B": "Frozen granite-4.1-3b + test-and-repair SKILL.md",
+    "C": "Loop 01 LoRA granite-4.1-3b-evoeval-sft-v1 (no skill)",
+    "D": "Loop 01 LoRA granite-4.1-3b-evoeval-sft-v1 + test-and-repair SKILL.md",
+    "E": "Loop 02 LoRA granite-4.1-3b-evoeval-tr-sft-v2 (NO skill at inference)"
+  },
+  "decoding": {
+    "output_token_policy": "remaining_context",
+    "context_window": 32768,
+    "temperature": 0.6,
+    "top_p": 0.95,
+    "tool_call_parser": "granite4",
+    "pi_version": "1.5.2",
+    "enforce_eager": false
+  },
+  "compute_topology": {
+    "chosen": "T4_2x48gb_conc12x2 (two concurrent 48 GB GPU slice replicas at conc=12 each across 6+6 isolated gVisor workers = 24 slots, plus concurrent 24 GB GPU slice LoRA training job)",
+    "compute_benchmark_sha256": "e6fde99b0a0f93ba47c690394ee59a5bb0e240ee695fffa519a484e55354a31f",
+    "measured_t4_rollouts_per_min": 26.52
+  },
+  "hypotheses": [
+    "H1: Appending test-and-repair SKILL.md (B vs A) raises bash self-testing and functional correctness on evoeval/eval.",
+    "H2: Behavior-tier skill-stripped LoRA (E) internalizes bash self-testing without the skill at inference (E vs A, E vs C).",
+    "H3: Testing whether Loop 01/02 evoeval specializations transfer positively, neutrally, or negatively to fresh uncontaminated humanevalfix/eval."
+  ],
+  "statistical_plan": {
+    "primary_comparisons": [
+      "B_vs_A",
+      "C_vs_A",
+      "D_vs_B",
+      "D_vs_C",
+      "E_vs_A",
+      "E_vs_B",
+      "E_vs_C"
+    ],
+    "unit_of_analysis": "task (mean pass rate across k draws per task; repeated draws never treated as independent tasks)",
+    "test": "two-sided paired sign-flip permutation (B=20000, p=(b+1)/(B+1)) + 95% paired bootstrap CI (B=10000)",
+    "multiplicity_correction": "Holm-Bonferroni across the 7 comparisons per cohort",
+    "completeness_gate": "Exact n_tasks * k rows, unique rollout IDs, exact task-ID alignment, zero train/eval leak"
+  },
+  "retry_policy": {
+    "max_retries": 2,
+    "trigger": "non-zero exit, incomplete cohort, masked_rows > 0, or non-verifier failure_kind > 0",
+    "preservation": "Original attempt directories and captures preserved under retry_N / attempt_N"
+  },
+  "stopping_criteria": {
+    "arm_e_train_bash_fail_fast": 0.2,
+    "eval_truncation_alert": "Investigate immediately if length truncations > 0"
+  },
+  "grpo_readiness_criteria": {
+    "provisional_go_indicators": {
+      "pass8_minus_pass1_gap_pp": 15.0,
+      "mixed_reward_train_task_frac": 0.25,
+      "inconsistent_successful_strategies": true,
+      "diminishing_returns_sft_skill": true,
+      "sufficient_distinct_train_tasks": true
+    },
+    "mandatory_prerequisites": [
+      "reliable independently verified rewards without leakage/exploitation",
+      "validated prompt/gen token IDs + logprobs alignment via vllm_model",
+      "clean train/dev/eval separation",
+      "verified RL framework compatibility in training container"
+    ],
+    "run_grpo_in_loop02": false
+  }
+}

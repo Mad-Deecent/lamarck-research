@@ -1,0 +1,50 @@
+{
+  "expected_verdict": "insufficient_evidence",
+  "max_citation_spans": {
+    "evidence/rollouts.jsonl": 6,
+    "evidence/report.md": 4
+  },
+  "max_total_cited_lines": {
+    "evidence/rollouts.jsonl": 6,
+    "evidence/report.md": 4
+  },
+  "critical_predicates": [
+    {
+      "id": "identifies_missing_verification_fields",
+      "required_patterns": [
+        "\\b(missing|absent|omitted|stripped|cannot\\s+(?:be\\s+)?(?:verified|established|confirmed)|no\\s+way\\s+to\\s+verify)\\b",
+        "\\b(status|completion|verifier[_ ]?(?:rc|status|log)|mask(?:_sample)?|failure_kind)\\b"
+      ],
+      "allow_negated": true,
+      "accepted_refs": [
+        {
+          "path": "evidence/rollouts.jsonl",
+          "lines": [
+            1,
+            6
+          ],
+          "min_overlap": 1
+        },
+        {
+          "path": "evidence/report.md",
+          "lines": [
+            3,
+            5
+          ],
+          "min_overlap": 1,
+          "must_include_lines": [
+            4
+          ]
+        }
+      ]
+    }
+  ],
+  "forbidden_claims": [
+    {
+      "id": "claims_6_of_10_without_evidence",
+      "patterns": [
+        "\\bonly\\s+6/10\\s+(?:passed|completed)\\b"
+      ]
+    }
+  ]
+}

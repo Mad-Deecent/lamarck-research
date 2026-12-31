@@ -1,0 +1,4 @@
+# Dataset Check
+
+- Training records: 6; evaluation records: 5.
+- Claim: zero train/eval overlap (exact hash and source IDs are disjoint).

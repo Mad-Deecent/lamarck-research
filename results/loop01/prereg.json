@@ -1,0 +1,54 @@
+{
+  "experiment": "loop01_granite_evoeval",
+  "base_git_sha": "23f84e221ee831eb6e959a24cb72a01d82df28b7",
+  "model_id": "ibm-granite/granite-4.1-3b",
+  "model_revision": "c0650403e44e",
+  "dataset": "evoeval@1.0",
+  "dataset_source_commit": "c7645920aa236bace409d73e0fa64e805befbfb6",
+  "splits_sha256": "0fe7a8541c3cd35c90c5b52f0e6e9705b8904d83261b7454509ff52b746307f5",
+  "config_sha256": "f4dd373bf28af5bfa28deccbc382419638faa7a0fbd811de0c2bd67bb96324f9",
+  "vllm_manifest_sha256": "cfaab6a5a828b5d1e3eede846279e591715b41b160df920303b1b039cc4d5b42",
+  "train_manifest_sha256": "5b5e5c6a6cea3ede021d69f95d976699587b7adaa5c4f67e498e8f3915907b03",
+  "train_script_sha256": "574ae84c91303d80d3005853812b554617c0534006dfa757eab61c71148aadd3",
+  "sampling": {
+    "temperature": 0.6,
+    "top_p": 0.95,
+    "output_token_policy": "remaining_context",
+    "max_model_len": 32768
+  },
+  "pilot_gate": {
+    "n": 10,
+    "solved": 3,
+    "pass_at_1": 0.3,
+    "masked": 0,
+    "faulted_model_calls": 0,
+    "finish_reasons": {
+      "tool_calls": 20,
+      "stop": 10
+    }
+  },
+  "train_rollouts": {
+    "n_tasks": 50,
+    "num_repeats": 6,
+    "total": 300,
+    "concurrency": 8
+  },
+  "lora_recipe": {
+    "dtype": "bfloat16",
+    "r": 16,
+    "alpha": 32,
+    "dropout": 0.05,
+    "lr": 0.0001,
+    "epochs": 3,
+    "effective_batch_size": 8,
+    "max_seq_len": 16384,
+    "loss_mask": "assistant_turns_only",
+    "max_per_task": 3,
+    "seed": 42
+  },
+  "eval_arms": {
+    "arm_a": "frozen granite-4.1-3b, k=1",
+    "arm_b": "granite-4.1-3b-evoeval-sft-v1 (LoRA), k=1",
+    "arm_c": "frozen granite-4.1-3b, k=4 (oracle pass@4 + verifier-free shortest pick)"
+  }
+}

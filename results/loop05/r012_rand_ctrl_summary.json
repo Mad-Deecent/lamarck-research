@@ -1,0 +1,302 @@
+{
+  "adapter": "granite-rand-ctrl",
+  "sha256": "4a53690a51d15f4a03b862d6d77c871dbb8126d6084932f810912597e1df218f",
+  "seed": 42,
+  "domains": {
+    "evoeval": {
+      "digest": "03381d79c261699188f54d4e84c0f14f989380245ed1ba651a7a73df34b19692",
+      "n_rollouts": 200,
+      "n_tasks": 50,
+      "p1_itt_pct": 36.5,
+      "p4_pct": 56.0,
+      "cc_pct": 36.5,
+      "masked": 0,
+      "tmo": 0,
+      "failure_kinds": {
+        "harbor:verifier_timeout": 1
+      },
+      "tc1_pct": 78.5,
+      "bash_pct": 1.5,
+      "paired_vs": {
+        "A": {
+          "arm_p1_pct": 32.5,
+          "n_tasks": 50,
+          "delta_pp": -4.0,
+          "ci95": [
+            -10.0,
+            1.5
+          ],
+          "p_perm": 0.21485,
+          "wlt": [
+            10,
+            14,
+            26
+          ]
+        },
+        "B": {
+          "arm_p1_pct": 42.75,
+          "n_tasks": 50,
+          "delta_pp": 6.25,
+          "ci95": [
+            0.5,
+            12.5
+          ],
+          "p_perm": 0.05895,
+          "wlt": [
+            21,
+            9,
+            20
+          ]
+        },
+        "M": {
+          "arm_p1_pct": 44.0,
+          "n_tasks": 50,
+          "delta_pp": 7.5,
+          "ci95": [
+            -0.5,
+            16.0
+          ],
+          "p_perm": 0.10655,
+          "wlt": [
+            16,
+            9,
+            25
+          ]
+        }
+      },
+      "accounting": {
+        "itt_num": 73,
+        "itt_den": 200,
+        "itt_pct": 36.5,
+        "masked_count": 0,
+        "incomplete_unmasked_count": 0,
+        "incomplete_unmasked_pass_count": 0,
+        "cc_unmasked_num": 73,
+        "cc_unmasked_den": 200,
+        "cc_unmasked_pct": 36.5,
+        "cc_excl_incomplete_num": 73,
+        "cc_excl_incomplete_den": 200,
+        "cc_excl_incomplete_pct": 36.5
+      },
+      "cc_excl_incomplete_pct": 36.5,
+      "paired_M_minus_B": {
+        "n_tasks": 50,
+        "delta_pp": 1.25,
+        "ci95": [
+          -5.0,
+          8.0
+        ],
+        "p_perm_mc": 0.77546,
+        "n_perm": 20000,
+        "wlt": [
+          12,
+          10,
+          28
+        ]
+      }
+    },
+    "humanevalfix": {
+      "digest": "009420c5b18e13c0fb460dc5cee7ab68b9ea803b09fc5bcb6e97a05924832127",
+      "n_rollouts": 240,
+      "n_tasks": 60,
+      "p1_itt_pct": 34.17,
+      "p4_pct": 60.0,
+      "cc_pct": 34.17,
+      "masked": 0,
+      "tmo": 1,
+      "failure_kinds": {},
+      "tc1_pct": 98.3,
+      "bash_pct": 91.2,
+      "paired_vs": {
+        "A": {
+          "arm_p1_pct": 37.08,
+          "n_tasks": 60,
+          "delta_pp": 2.92,
+          "ci95": [
+            -3.33,
+            9.58
+          ],
+          "p_perm": 0.4456,
+          "wlt": [
+            18,
+            14,
+            28
+          ]
+        },
+        "B": {
+          "arm_p1_pct": 42.92,
+          "n_tasks": 60,
+          "delta_pp": 8.75,
+          "ci95": [
+            2.5,
+            15.42
+          ],
+          "p_perm": 0.0152,
+          "wlt": [
+            25,
+            9,
+            26
+          ]
+        },
+        "M": {
+          "arm_p1_pct": 46.67,
+          "n_tasks": 60,
+          "delta_pp": 12.5,
+          "ci95": [
+            4.17,
+            21.25
+          ],
+          "p_perm": 0.0087,
+          "wlt": [
+            23,
+            11,
+            26
+          ]
+        }
+      },
+      "accounting": {
+        "itt_num": 82,
+        "itt_den": 240,
+        "itt_pct": 34.17,
+        "masked_count": 0,
+        "incomplete_unmasked_count": 1,
+        "incomplete_unmasked_pass_count": 0,
+        "cc_unmasked_num": 82,
+        "cc_unmasked_den": 240,
+        "cc_unmasked_pct": 34.17,
+        "cc_excl_incomplete_num": 82,
+        "cc_excl_incomplete_den": 239,
+        "cc_excl_incomplete_pct": 34.31
+      },
+      "cc_excl_incomplete_pct": 34.31,
+      "paired_M_minus_B": {
+        "n_tasks": 60,
+        "delta_pp": 3.75,
+        "ci95": [
+          -5.42,
+          12.92
+        ],
+        "p_perm_mc": 0.48858,
+        "n_perm": 20000,
+        "wlt": [
+          18,
+          16,
+          26
+        ]
+      }
+    },
+    "lcb_confirm": {
+      "digest": "a75f0b397e45224da48d0fa19300bb1c3828da9f488466f48cbcca110103eba6",
+      "n_rollouts": 240,
+      "n_tasks": 60,
+      "p1_itt_pct": 20.42,
+      "p4_pct": 31.67,
+      "cc_pct": 21.12,
+      "masked": 8,
+      "tmo": 1,
+      "failure_kinds": {
+        "verifier_error": 8,
+        "harbor:missing_reward": 5,
+        "harbor:verifier_timeout": 28
+      },
+      "tc1_pct": 97.9,
+      "bash_pct": 19.6,
+      "paired_vs": {
+        "A": {
+          "arm_p1_pct": 17.08,
+          "n_tasks": 60,
+          "delta_pp": -3.33,
+          "ci95": [
+            -7.92,
+            1.25
+          ],
+          "p_perm": 0.21945,
+          "wlt": [
+            5,
+            10,
+            45
+          ]
+        },
+        "B": {
+          "arm_p1_pct": 18.33,
+          "n_tasks": 60,
+          "delta_pp": -2.08,
+          "ci95": [
+            -6.67,
+            2.5
+          ],
+          "p_perm": 0.4919,
+          "wlt": [
+            5,
+            9,
+            46
+          ]
+        },
+        "M": {
+          "arm_p1_pct": 15.83,
+          "n_tasks": 60,
+          "delta_pp": -4.58,
+          "ci95": [
+            -9.58,
+            0.42
+          ],
+          "p_perm": 0.1225,
+          "wlt": [
+            4,
+            11,
+            45
+          ]
+        }
+      },
+      "accounting": {
+        "itt_num": 49,
+        "itt_den": 240,
+        "itt_pct": 20.42,
+        "masked_count": 8,
+        "incomplete_unmasked_count": 1,
+        "incomplete_unmasked_pass_count": 1,
+        "cc_unmasked_num": 49,
+        "cc_unmasked_den": 232,
+        "cc_unmasked_pct": 21.12,
+        "cc_excl_incomplete_num": 48,
+        "cc_excl_incomplete_den": 231,
+        "cc_excl_incomplete_pct": 20.78
+      },
+      "cc_excl_incomplete_pct": 20.78,
+      "paired_M_minus_B": {
+        "n_tasks": 60,
+        "delta_pp": -2.5,
+        "ci95": [
+          -6.25,
+          1.25
+        ],
+        "p_perm_mc": 0.29104,
+        "n_perm": 20000,
+        "wlt": [
+          4,
+          9,
+          47
+        ]
+      },
+      "common_unmasked_across_M_B_rand": {
+        "denominator": 232,
+        "M_num": 38,
+        "B_num": 44,
+        "rand_num": 49
+      }
+    }
+  },
+  "caveats": [
+    "Single random-adapter realization (seed=42); multi-seed variance not yet characterized (recommend >=2 additional seeds).",
+    "Permutation p-values are two-sided Monte Carlo sign-flip estimates (n_perm=20000, (b+1)/(B+1)), not exact enumerations.",
+    "Pending remote/local grader parity fixture matrix across all 3 domains before final score acceptance.",
+    "Post-reload BF16 check verified Frobenius/spectral norm parity only; directional cosine vs intended random \u0394W and vs M remains to be logged."
+  ],
+  "macro_3dom_descriptive": {
+    "A": 28.89,
+    "B": 34.67,
+    "M": 35.5,
+    "rand_ctrl": 30.36
+  },
+  "accounting_note": "Prior cc_pct=20.78 on lcb_confirm (48/231) and 34.31 on humanevalfix (82/239) excluded both mask_sample=True rows AND status='incomplete' rows (incl. abc307_a ridx=1 with raw reward=1.0, masked=False, status='incomplete'). cc_pct now reports mask_sample=False only (lcb_confirm: 49/232=21.12%), and cc_excl_incomplete_pct retains the stricter predicate."
+}

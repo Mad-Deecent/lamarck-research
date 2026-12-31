@@ -1,0 +1,7 @@
+record_id,source_id,doc_sha256,notes
+tr01,src_a,1111aaaa,ok
+tr02,src_b,2222bbbb,
+tr03,src_c,3333cccc,ok
+tr04,src_d,4444dddd,ok
+tr05,src_e,5555eeee,
+tr06,src_f,6666ffff,ok

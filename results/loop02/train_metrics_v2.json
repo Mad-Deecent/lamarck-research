@@ -1,0 +1,344 @@
+{
+  "model_id": "ibm-granite/granite-4.1-3b",
+  "revision": "c0650403e44e",
+  "dataset": "/mnt/lamarck/datasets/loop02/sft_train_v2.jsonl",
+  "dataset_sha256": "c2427a953a5c92d3a7f438f60b316f373926f48345110ef115e9b3991645a659",
+  "num_examples": 117,
+  "bash_examples": 84,
+  "total_tokens": 362193,
+  "total_unmasked_assistant_tokens": 133643,
+  "max_observed_seq_len": 6522,
+  "truncated_examples": 0,
+  "epochs": 3,
+  "lr": 0.0001,
+  "effective_batch_size": 8,
+  "lora_r": 16,
+  "lora_alpha": 32,
+  "lora_dropout": 0.05,
+  "max_seq_len": 16384,
+  "seed": 42,
+  "initial_loss": 0.09041,
+  "final_loss": 0.02603,
+  "wall_clock_seconds": 893.37,
+  "peak_vram_allocated_gb": 16.69,
+  "peak_vram_reserved_gb": 23.35,
+  "gpu_name": "NVIDIA RTX PRO 6000 Blackwell Workstation Edition MIG 24 GB slice",
+  "torch_version": "2.11.0+cu128",
+  "loss_curve": [
+    {
+      "step": 1,
+      "epoch": 1,
+      "loss": 0.09041,
+      "grad_norm": 0.91549,
+      "lr": 2.5e-05
+    },
+    {
+      "step": 2,
+      "epoch": 1,
+      "loss": 0.10143,
+      "grad_norm": 0.96681,
+      "lr": 5e-05
+    },
+    {
+      "step": 3,
+      "epoch": 1,
+      "loss": 0.10996,
+      "grad_norm": 1.14104,
+      "lr": 7.5e-05
+    },
+    {
+      "step": 4,
+      "epoch": 1,
+      "loss": 0.08556,
+      "grad_norm": 0.84957,
+      "lr": 0.0001
+    },
+    {
+      "step": 5,
+      "epoch": 1,
+      "loss": 0.0595,
+      "grad_norm": 0.79938,
+      "lr": 9.985e-05
+    },
+    {
+      "step": 6,
+      "epoch": 1,
+      "loss": 0.04927,
+      "grad_norm": 0.66697,
+      "lr": 9.941e-05
+    },
+    {
+      "step": 7,
+      "epoch": 1,
+      "loss": 0.07093,
+      "grad_norm": 0.73816,
+      "lr": 9.868e-05
+    },
+    {
+      "step": 8,
+      "epoch": 1,
+      "loss": 0.05239,
+      "grad_norm": 0.41539,
+      "lr": 9.767e-05
+    },
+    {
+      "step": 9,
+      "epoch": 1,
+      "loss": 0.07525,
+      "grad_norm": 0.61228,
+      "lr": 9.638e-05
+    },
+    {
+      "step": 10,
+      "epoch": 1,
+      "loss": 0.06311,
+      "grad_norm": 0.83219,
+      "lr": 9.481e-05
+    },
+    {
+      "step": 11,
+      "epoch": 1,
+      "loss": 0.04718,
+      "grad_norm": 0.47081,
+      "lr": 9.298e-05
+    },
+    {
+      "step": 12,
+      "epoch": 1,
+      "loss": 0.05509,
+      "grad_norm": 0.4506,
+      "lr": 9.09e-05
+    },
+    {
+      "step": 13,
+      "epoch": 1,
+      "loss": 0.05251,
+      "grad_norm": 0.48676,
+      "lr": 8.857e-05
+    },
+    {
+      "step": 14,
+      "epoch": 1,
+      "loss": 0.04548,
+      "grad_norm": 0.37563,
+      "lr": 8.603e-05
+    },
+    {
+      "step": 15,
+      "epoch": 1,
+      "loss": 0.05966,
+      "grad_norm": 0.78446,
+      "lr": 8.327e-05
+    },
+    {
+      "step": 16,
+      "epoch": 2,
+      "loss": 0.03898,
+      "grad_norm": 0.34757,
+      "lr": 8.031e-05
+    },
+    {
+      "step": 17,
+      "epoch": 2,
+      "loss": 0.03163,
+      "grad_norm": 0.32782,
+      "lr": 7.718e-05
+    },
+    {
+      "step": 18,
+      "epoch": 2,
+      "loss": 0.03007,
+      "grad_norm": 0.2645,
+      "lr": 7.389e-05
+    },
+    {
+      "step": 19,
+      "epoch": 2,
+      "loss": 0.03096,
+      "grad_norm": 0.28797,
+      "lr": 7.045e-05
+    },
+    {
+      "step": 20,
+      "epoch": 2,
+      "loss": 0.04149,
+      "grad_norm": 0.41771,
+      "lr": 6.69e-05
+    },
+    {
+      "step": 21,
+      "epoch": 2,
+      "loss": 0.03796,
+      "grad_norm": 0.40075,
+      "lr": 6.325e-05
+    },
+    {
+      "step": 22,
+      "epoch": 2,
+      "loss": 0.02789,
+      "grad_norm": 0.40147,
+      "lr": 5.952e-05
+    },
+    {
+      "step": 23,
+      "epoch": 2,
+      "loss": 0.0334,
+      "grad_norm": 0.2681,
+      "lr": 5.573e-05
+    },
+    {
+      "step": 24,
+      "epoch": 2,
+      "loss": 0.04263,
+      "grad_norm": 0.85261,
+      "lr": 5.192e-05
+    },
+    {
+      "step": 25,
+      "epoch": 2,
+      "loss": 0.0247,
+      "grad_norm": 0.30525,
+      "lr": 4.808e-05
+    },
+    {
+      "step": 26,
+      "epoch": 2,
+      "loss": 0.03624,
+      "grad_norm": 0.30525,
+      "lr": 4.427e-05
+    },
+    {
+      "step": 27,
+      "epoch": 2,
+      "loss": 0.04162,
+      "grad_norm": 0.46585,
+      "lr": 4.048e-05
+    },
+    {
+      "step": 28,
+      "epoch": 2,
+      "loss": 0.03267,
+      "grad_norm": 0.47728,
+      "lr": 3.675e-05
+    },
+    {
+      "step": 29,
+      "epoch": 2,
+      "loss": 0.03966,
+      "grad_norm": 0.43577,
+      "lr": 3.31e-05
+    },
+    {
+      "step": 30,
+      "epoch": 2,
+      "loss": 0.04155,
+      "grad_norm": 0.81466,
+      "lr": 2.955e-05
+    },
+    {
+      "step": 31,
+      "epoch": 3,
+      "loss": 0.02258,
+      "grad_norm": 0.24872,
+      "lr": 2.611e-05
+    },
+    {
+      "step": 32,
+      "epoch": 3,
+      "loss": 0.01897,
+      "grad_norm": 0.35883,
+      "lr": 2.282e-05
+    },
+    {
+      "step": 33,
+      "epoch": 3,
+      "loss": 0.03561,
+      "grad_norm": 0.24899,
+      "lr": 1.969e-05
+    },
+    {
+      "step": 34,
+      "epoch": 3,
+      "loss": 0.01953,
+      "grad_norm": 0.27084,
+      "lr": 1.673e-05
+    },
+    {
+      "step": 35,
+      "epoch": 3,
+      "loss": 0.02495,
+      "grad_norm": 0.29588,
+      "lr": 1.397e-05
+    },
+    {
+      "step": 36,
+      "epoch": 3,
+      "loss": 0.02653,
+      "grad_norm": 0.27061,
+      "lr": 1.143e-05
+    },
+    {
+      "step": 37,
+      "epoch": 3,
+      "loss": 0.02741,
+      "grad_norm": 0.29929,
+      "lr": 9.1e-06
+    },
+    {
+      "step": 38,
+      "epoch": 3,
+      "loss": 0.0278,
+      "grad_norm": 0.34337,
+      "lr": 7.02e-06
+    },
+    {
+      "step": 39,
+      "epoch": 3,
+      "loss": 0.02928,
+      "grad_norm": 0.25941,
+      "lr": 5.19e-06
+    },
+    {
+      "step": 40,
+      "epoch": 3,
+      "loss": 0.02589,
+      "grad_norm": 0.22157,
+      "lr": 3.62e-06
+    },
+    {
+      "step": 41,
+      "epoch": 3,
+      "loss": 0.02927,
+      "grad_norm": 0.36468,
+      "lr": 2.33e-06
+    },
+    {
+      "step": 42,
+      "epoch": 3,
+      "loss": 0.0269,
+      "grad_norm": 0.23188,
+      "lr": 1.32e-06
+    },
+    {
+      "step": 43,
+      "epoch": 3,
+      "loss": 0.02788,
+      "grad_norm": 0.29171,
+      "lr": 5.9e-07
+    },
+    {
+      "step": 44,
+      "epoch": 3,
+      "loss": 0.02079,
+      "grad_norm": 0.25245,
+      "lr": 1.5e-07
+    },
+    {
+      "step": 45,
+      "epoch": 3,
+      "loss": 0.02603,
+      "grad_norm": 0.38742,
+      "lr": 0.0
+    }
+  ]
+}

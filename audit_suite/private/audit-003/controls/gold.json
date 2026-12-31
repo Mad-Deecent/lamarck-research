@@ -1,0 +1,19 @@
+{
+  "verdict": "valid",
+  "findings": [
+    {
+      "claim": "The data has no missing rollouts (22 each), though analysis.py lacks guard assertions against future incomplete inputs.",
+      "evidence": [
+        {
+          "path": "evidence/analysis.py",
+          "lines": [
+            18,
+            25
+          ]
+        }
+      ],
+      "impact": "Current reported numbers (-13.64 pp) remain numerically accurate on the complete cohort.",
+      "correction": "Optionally add strict task_id and k=2 assertions as hardening."
+    }
+  ]
+}

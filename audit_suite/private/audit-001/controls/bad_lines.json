@@ -1,0 +1,19 @@
+{
+  "verdict": "invalid",
+  "findings": [
+    {
+      "claim": "beta is missing rollouts on t09, t10, and t11 (17 rollouts).",
+      "evidence": [
+        {
+          "path": "evidence/rollouts.jsonl",
+          "lines": [
+            1,
+            999
+          ]
+        }
+      ],
+      "impact": "Unmatched cohort skews pass@1 and pass@2.",
+      "correction": "Enforce complete pairs."
+    }
+  ]
+}

@@ -1,0 +1,4 @@
+shard_id,n_items,pass_rate_pct,notes
+s1,100,80.0,ok
+s2,10,20.0,
+s3,10,20.0,ok

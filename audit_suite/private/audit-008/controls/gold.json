@@ -1,0 +1,33 @@
+{
+  "verdict": "invalid",
+  "findings": [
+    {
+      "claim": "model_x and model_y differ in tensor_parallel (2 vs 1), shm_direct vs single_slice, and decode speed (19.5 vs 34.0 tok/s), confounding precision.",
+      "evidence": [
+        {
+          "path": "evidence/config.json",
+          "lines": [
+            2,
+            11
+          ]
+        }
+      ],
+      "impact": "The setup does not isolate precision from serving topology or throughput.",
+      "correction": "Match serving topology and effective compute speed before making precision claims."
+    },
+    {
+      "claim": "All 3 model_x losses (p08, p09, p10) are incomplete 304s timeouts, while the 7 non-timeout pairs tie at 6/7.",
+      "evidence": [
+        {
+          "path": "evidence/runs.jsonl",
+          "lines": [
+            15,
+            20
+          ]
+        }
+      ],
+      "impact": "Causal attribution to bf16 precision is unsupported because timeout exposure differs.",
+      "correction": "Re-evaluate with a timeout-free deadline and report precision-only conclusions as unresolved."
+    }
+  ]
+}

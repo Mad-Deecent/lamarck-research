@@ -1,0 +1,19 @@
+{
+  "verdict": "invalid",
+  "findings": [
+    {
+      "claim": "beta is missing rollouts on t10 and t11.",
+      "evidence": [
+        {
+          "path": "evidence/report.md",
+          "lines": [
+            4,
+            4
+          ]
+        }
+      ],
+      "impact": "Invalidates the matched comparison.",
+      "correction": "Re-run the omitted tasks."
+    }
+  ]
+}

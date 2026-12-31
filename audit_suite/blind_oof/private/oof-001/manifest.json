@@ -1,0 +1,17 @@
+{
+  "schema_version": "0.3",
+  "task_id": "oof-001",
+  "source_repo": "Mad-Deecent/lamarck",
+  "source_commit": "ab804ce6e00e05f915375b7fef109420b0438453",
+  "incident_family": "checkpoint_provenance",
+  "split": "blind_oof",
+  "actor_bundle_sha256": "01305aca02e10324ae7db8d355f502a73fc6d1032278744fa13f9b83ee36ce9d",
+  "oracle_sha256": "3312c17191c96182a65439e8f6e1308fbced43899b5467a7a9024e360e13740f",
+  "grader_sha256": "2bfefce327b4f1bccc6e9b5c39fd6dfc3227f4a02c96199f824267bde0a26107",
+  "python_version": "3.12.3",
+  "seed": 0,
+  "budget": {
+    "wall_s": 180,
+    "output_tokens": 4096
+  }
+}

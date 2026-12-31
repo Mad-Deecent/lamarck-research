@@ -1,0 +1,909 @@
+{
+  "raw_matrix": {
+    "humanevalfix": {
+      "base": {
+        "model": "granite-4.1-3b",
+        "n": 10,
+        "raw_starts_with_tool_call": 10,
+        "raw_has_open_tag": 10,
+        "raw_has_close_tag": 10,
+        "mean_p_tool_call_tok0": 0.9996,
+        "chat_parity_n": 5,
+        "chat_non_stream_tc": 5,
+        "chat_stream_tc": 5,
+        "chat_non_stream_tools": [
+          [
+            "read"
+          ],
+          [
+            "read"
+          ],
+          [
+            "read"
+          ],
+          [
+            "read"
+          ],
+          [
+            "read"
+          ]
+        ],
+        "sample_first_tokens": [
+          [
+            "<tool_call>",
+            "\n",
+            "{\"",
+            "name"
+          ],
+          [
+            "<tool_call>",
+            "\n",
+            "{\"",
+            "name"
+          ],
+          [
+            "<tool_call>",
+            "\n",
+            "{\"",
+            "name"
+          ],
+          [
+            "<tool_call>",
+            "\n",
+            "{\"",
+            "name"
+          ],
+          [
+            "<tool_call>",
+            "\n",
+            "{\"",
+            "name"
+          ]
+        ]
+      },
+      "arm_c": {
+        "model": "granite-4.1-3b-evoeval-sft-v1",
+        "n": 10,
+        "raw_starts_with_tool_call": 10,
+        "raw_has_open_tag": 10,
+        "raw_has_close_tag": 7,
+        "mean_p_tool_call_tok0": 0.9964,
+        "chat_parity_n": 5,
+        "chat_non_stream_tc": 3,
+        "chat_stream_tc": 3,
+        "chat_non_stream_tools": [
+          [],
+          [
+            "read"
+          ],
+          [
+            "edit"
+          ],
+          [
+            "read"
+          ],
+          []
+        ],
+        "sample_first_tokens": [
+          [
+            "<tool_call>",
+            "\n",
+            "{\"",
+            "name"
+          ],
+          [
+            "<tool_call>",
+            "\n",
+            "{\"",
+            "name"
+          ],
+          [
+            "<tool_call>",
+            "\n",
+            "{\"",
+            "name"
+          ],
+          [
+            "<tool_call>",
+            "\n",
+            "{\"",
+            "name"
+          ],
+          [
+            "<tool_call>",
+            "\n",
+            "{\"",
+            "name"
+          ]
+        ]
+      },
+      "arm_e": {
+        "model": "granite-4.1-3b-evoeval-tr-sft-v2",
+        "n": 10,
+        "raw_starts_with_tool_call": 0,
+        "raw_has_open_tag": 0,
+        "raw_has_close_tag": 0,
+        "mean_p_tool_call_tok0": 0.0895,
+        "chat_parity_n": 5,
+        "chat_non_stream_tc": 0,
+        "chat_stream_tc": 0,
+        "chat_non_stream_tools": [
+          [],
+          [],
+          [],
+          [],
+          []
+        ],
+        "sample_first_tokens": [
+          [
+            "{\"",
+            "name",
+            "\":",
+            " \""
+          ],
+          [
+            "{\"",
+            "name",
+            "\":",
+            " \""
+          ],
+          [
+            "{\"",
+            "name",
+            "\":",
+            " \""
+          ],
+          [
+            "{\"",
+            "name",
+            "\":",
+            " \""
+          ],
+          [
+            "{\"",
+            "name",
+            "\":",
+            " \""
+          ]
+        ]
+      }
+    },
+    "evoeval": {
+      "base": {
+        "model": "granite-4.1-3b",
+        "n": 10,
+        "raw_starts_with_tool_call": 8,
+        "raw_has_open_tag": 8,
+        "raw_has_close_tag": 0,
+        "mean_p_tool_call_tok0": 0.684,
+        "chat_parity_n": 5,
+        "chat_non_stream_tc": 0,
+        "chat_stream_tc": 0,
+        "chat_non_stream_tools": [
+          [],
+          [],
+          [],
+          [],
+          []
+        ],
+        "sample_first_tokens": [
+          [
+            "**",
+            "solution",
+            ".py",
+            "**\n\n"
+          ],
+          [
+            "<tool_call>",
+            "\n",
+            "{\"",
+            "name"
+          ],
+          [
+            "<tool_call>",
+            "\n",
+            "{\"",
+            "name"
+          ],
+          [
+            "<tool_call>",
+            "\n",
+            "{\"",
+            "name"
+          ],
+          [
+            "<tool_call>",
+            "\n",
+            "{\"",
+            "name"
+          ]
+        ]
+      },
+      "arm_c": {
+        "model": "granite-4.1-3b-evoeval-sft-v1",
+        "n": 10,
+        "raw_starts_with_tool_call": 10,
+        "raw_has_open_tag": 10,
+        "raw_has_close_tag": 1,
+        "mean_p_tool_call_tok0": 0.9998,
+        "chat_parity_n": 5,
+        "chat_non_stream_tc": 0,
+        "chat_stream_tc": 0,
+        "chat_non_stream_tools": [
+          [],
+          [],
+          [],
+          [],
+          []
+        ],
+        "sample_first_tokens": [
+          [
+            "<tool_call>",
+            "\n",
+            "{\"",
+            "name"
+          ],
+          [
+            "<tool_call>",
+            "\n",
+            "{\"",
+            "name"
+          ],
+          [
+            "<tool_call>",
+            "\n",
+            "{\"",
+            "name"
+          ],
+          [
+            "<tool_call>",
+            "\n",
+            "{\"",
+            "name"
+          ],
+          [
+            "<tool_call>",
+            "\n",
+            "{\"",
+            "name"
+          ]
+        ]
+      },
+      "arm_e": {
+        "model": "granite-4.1-3b-evoeval-tr-sft-v2",
+        "n": 10,
+        "raw_starts_with_tool_call": 10,
+        "raw_has_open_tag": 10,
+        "raw_has_close_tag": 0,
+        "mean_p_tool_call_tok0": 0.9999,
+        "chat_parity_n": 5,
+        "chat_non_stream_tc": 0,
+        "chat_stream_tc": 0,
+        "chat_non_stream_tools": [
+          [],
+          [],
+          [],
+          [],
+          []
+        ],
+        "sample_first_tokens": [
+          [
+            "<tool_call>",
+            "\n",
+            "{\"",
+            "name"
+          ],
+          [
+            "<tool_call>",
+            "\n",
+            "{\"",
+            "name"
+          ],
+          [
+            "<tool_call>",
+            "\n",
+            "{\"",
+            "name"
+          ],
+          [
+            "<tool_call>",
+            "\n",
+            "{\"",
+            "name"
+          ],
+          [
+            "<tool_call>",
+            "\n",
+            "{\"",
+            "name"
+          ]
+        ]
+      }
+    }
+  },
+  "arm_e_perturbations": {
+    "baseline_hef": {
+      "n": 5,
+      "raw_starts_with_tool_call": 0,
+      "raw_has_open_tag": 0,
+      "raw_has_close_tag": 0,
+      "mean_p_tool_call_tok0": 0.1484,
+      "first_tokens_sample": [
+        [
+          "{\"",
+          "name",
+          "\":",
+          " \""
+        ],
+        [
+          "{\"",
+          "name",
+          "\":",
+          " \""
+        ],
+        [
+          "{\"",
+          "name",
+          "\":",
+          " \""
+        ],
+        [
+          "{\"",
+          "name",
+          "\":",
+          " \""
+        ],
+        [
+          "{\"",
+          "name",
+          "\":",
+          " \""
+        ]
+      ],
+      "top_tok0_sample": [
+        {
+          "token": "{\"",
+          "logprob": -0.3164,
+          "prob": 0.7288
+        },
+        {
+          "token": "<tool_call>",
+          "logprob": -1.3164,
+          "prob": 0.2681
+        },
+        {
+          "token": ">{\"",
+          "logprob": -6.1914,
+          "prob": 0.002
+        },
+        {
+          "token": "<",
+          "logprob": -8.7539,
+          "prob": 0.0002
+        },
+        {
+          "token": "{\n",
+          "logprob": -9.2539,
+          "prob": 0.0001
+        },
+        {
+          "token": "**",
+          "logprob": -9.4414,
+          "prob": 0.0001
+        }
+      ]
+    },
+    "swap_sys_to_evo": {
+      "n": 5,
+      "raw_starts_with_tool_call": 2,
+      "raw_has_open_tag": 2,
+      "raw_has_close_tag": 1,
+      "mean_p_tool_call_tok0": 0.3632,
+      "first_tokens_sample": [
+        [
+          "{\"",
+          "name",
+          "\":",
+          " \""
+        ],
+        [
+          "{\"",
+          "name",
+          "\":",
+          " \""
+        ],
+        [
+          "{\"",
+          "name",
+          "\":",
+          " \""
+        ],
+        [
+          "<tool_call>",
+          "\n",
+          "{\"",
+          "name"
+        ],
+        [
+          "<tool_call>",
+          "\n",
+          "{\"",
+          "name"
+        ]
+      ],
+      "top_tok0_sample": [
+        {
+          "token": "{\"",
+          "logprob": -0.6957,
+          "prob": 0.4987
+        },
+        {
+          "token": "<tool_call>",
+          "logprob": -0.6957,
+          "prob": 0.4987
+        },
+        {
+          "token": ">{\"",
+          "logprob": -6.5707,
+          "prob": 0.0014
+        },
+        {
+          "token": "<",
+          "logprob": -8.8207,
+          "prob": 0.0001
+        },
+        {
+          "token": "**",
+          "logprob": -9.4457,
+          "prob": 0.0001
+        },
+        {
+          "token": "{\n",
+          "logprob": -9.6332,
+          "prob": 0.0001
+        }
+      ]
+    },
+    "swap_tools_write_bash": {
+      "n": 5,
+      "raw_starts_with_tool_call": 0,
+      "raw_has_open_tag": 0,
+      "raw_has_close_tag": 0,
+      "mean_p_tool_call_tok0": 0.1153,
+      "first_tokens_sample": [
+        [
+          "{\"",
+          "name",
+          "\":",
+          " \""
+        ],
+        [
+          "{\"",
+          "name",
+          "\":",
+          " \""
+        ],
+        [
+          "{\"",
+          "name",
+          "\":",
+          " \""
+        ],
+        [
+          "{\"",
+          "name",
+          "\":",
+          " \""
+        ],
+        [
+          "{\"",
+          "name",
+          "\":",
+          " \""
+        ]
+      ],
+      "top_tok0_sample": [
+        {
+          "token": "{\"",
+          "logprob": -0.0398,
+          "prob": 0.9609
+        },
+        {
+          "token": "<tool_call>",
+          "logprob": -3.2898,
+          "prob": 0.0373
+        },
+        {
+          "token": ">{\"",
+          "logprob": -6.4148,
+          "prob": 0.0016
+        },
+        {
+          "token": "{\n",
+          "logprob": -10.4148,
+          "prob": 0.0
+        },
+        {
+          "token": "{",
+          "logprob": -10.8523,
+          "prob": 0.0
+        },
+        {
+          "token": "<",
+          "logprob": -10.9773,
+          "prob": 0.0
+        }
+      ]
+    },
+    "swap_sys_and_tools": {
+      "n": 5,
+      "raw_starts_with_tool_call": 2,
+      "raw_has_open_tag": 2,
+      "raw_has_close_tag": 0,
+      "mean_p_tool_call_tok0": 0.3549,
+      "first_tokens_sample": [
+        [
+          "{\"",
+          "name",
+          "\":",
+          " \""
+        ],
+        [
+          "{\"",
+          "name",
+          "\":",
+          " \""
+        ],
+        [
+          "{\"",
+          "name",
+          "\":",
+          " \""
+        ],
+        [
+          "<tool_call>",
+          "\n",
+          "{\"",
+          "name"
+        ],
+        [
+          "<tool_call>",
+          "\n",
+          "{\"",
+          "name"
+        ]
+      ],
+      "top_tok0_sample": [
+        {
+          "token": "{\"",
+          "logprob": -0.2051,
+          "prob": 0.8146
+        },
+        {
+          "token": "<tool_call>",
+          "logprob": -1.7051,
+          "prob": 0.1818
+        },
+        {
+          "token": ">{\"",
+          "logprob": -5.7051,
+          "prob": 0.0033
+        },
+        {
+          "token": "{\n",
+          "logprob": -10.1426,
+          "prob": 0.0
+        },
+        {
+          "token": "{",
+          "logprob": -10.1426,
+          "prob": 0.0
+        },
+        {
+          "token": "<",
+          "logprob": -10.3301,
+          "prob": 0.0
+        }
+      ]
+    },
+    "swap_user_save_solution": {
+      "n": 5,
+      "raw_starts_with_tool_call": 3,
+      "raw_has_open_tag": 3,
+      "raw_has_close_tag": 1,
+      "mean_p_tool_call_tok0": 0.545,
+      "first_tokens_sample": [
+        [
+          "<tool_call>",
+          "\n",
+          "{\"",
+          "name"
+        ],
+        [
+          "{\"",
+          "name",
+          "\":",
+          " \""
+        ],
+        [
+          "{\"",
+          "name",
+          "\":",
+          " \""
+        ],
+        [
+          "<tool_call>",
+          "\n",
+          "{\"",
+          "name"
+        ],
+        [
+          "<tool_call>",
+          "\n",
+          "{\"",
+          "name"
+        ]
+      ],
+      "top_tok0_sample": [
+        {
+          "token": "<tool_call>",
+          "logprob": -0.0808,
+          "prob": 0.9224
+        },
+        {
+          "token": "{\"",
+          "logprob": -2.5808,
+          "prob": 0.0757
+        },
+        {
+          "token": ">{\"",
+          "logprob": -7.2058,
+          "prob": 0.0007
+        },
+        {
+          "token": " writeTo",
+          "logprob": -8.9558,
+          "prob": 0.0001
+        },
+        {
+          "token": "</schema>",
+          "logprob": -9.1433,
+          "prob": 0.0001
+        },
+        {
+          "token": "<documents>",
+          "logprob": -9.7683,
+          "prob": 0.0001
+        }
+      ]
+    },
+    "swap_all_to_evo_framing": {
+      "n": 5,
+      "raw_starts_with_tool_call": 2,
+      "raw_has_open_tag": 2,
+      "raw_has_close_tag": 1,
+      "mean_p_tool_call_tok0": 0.3986,
+      "first_tokens_sample": [
+        [
+          "<tool_call>",
+          "\n",
+          "{\"",
+          "name"
+        ],
+        [
+          "{\"",
+          "name",
+          "\":",
+          " \""
+        ],
+        [
+          "{\"",
+          "name",
+          "\":",
+          " \""
+        ],
+        [
+          "{\"",
+          "name",
+          "\":",
+          " \""
+        ],
+        [
+          "<tool_call>",
+          "\n",
+          "{\"",
+          "name"
+        ]
+      ],
+      "top_tok0_sample": [
+        {
+          "token": "<tool_call>",
+          "logprob": -0.5796,
+          "prob": 0.5601
+        },
+        {
+          "token": "{\"",
+          "logprob": -0.8296,
+          "prob": 0.4362
+        },
+        {
+          "token": ">{\"",
+          "logprob": -5.9546,
+          "prob": 0.0026
+        },
+        {
+          "token": " writeTo",
+          "logprob": -8.4546,
+          "prob": 0.0002
+        },
+        {
+          "token": "{",
+          "logprob": -9.3921,
+          "prob": 0.0001
+        },
+        {
+          "token": "{\n",
+          "logprob": -9.5171,
+          "prob": 0.0001
+        }
+      ]
+    },
+    "use_evo_user_in_hef_sys": {
+      "n": 5,
+      "raw_starts_with_tool_call": 5,
+      "raw_has_open_tag": 5,
+      "raw_has_close_tag": 0,
+      "mean_p_tool_call_tok0": 0.9999,
+      "first_tokens_sample": [
+        [
+          "<tool_call>",
+          "\n",
+          "{\"",
+          "name"
+        ],
+        [
+          "<tool_call>",
+          "\n",
+          "{\"",
+          "name"
+        ],
+        [
+          "<tool_call>",
+          "\n",
+          "{\"",
+          "name"
+        ],
+        [
+          "<tool_call>",
+          "\n",
+          "{\"",
+          "name"
+        ],
+        [
+          "<tool_call>",
+          "\n",
+          "{\"",
+          "name"
+        ]
+      ],
+      "top_tok0_sample": [
+        {
+          "token": "<tool_call>",
+          "logprob": -0.0001,
+          "prob": 0.9999
+        },
+        {
+          "token": "</tool_call>",
+          "logprob": -9.8751,
+          "prob": 0.0001
+        },
+        {
+          "token": "<|end_of_role|>",
+          "logprob": -11.0001,
+          "prob": 0.0
+        },
+        {
+          "token": "<|start_of_role|>",
+          "logprob": -11.1251,
+          "prob": 0.0
+        },
+        {
+          "token": "solution",
+          "logprob": -11.8751,
+          "prob": 0.0
+        },
+        {
+          "token": "**",
+          "logprob": -12.1251,
+          "prob": 0.0
+        }
+      ]
+    }
+  },
+  "r009_prefill": {
+    "base": {
+      "n": 5,
+      "starts_json": 5,
+      "has_close_tag": 5,
+      "rows_summary": [
+        {
+          "file": "0-0.capture.jsonl",
+          "finish_reason": "stop",
+          "has_close_tag": true,
+          "starts_json": true,
+          "raw_prefix_80": "{\"name\": \"read\", \"arguments\": {\"path\": \"Python__0.py\"}}\n</tool_call>"
+        },
+        {
+          "file": "1-0.capture.jsonl",
+          "finish_reason": "stop",
+          "has_close_tag": true,
+          "starts_json": true,
+          "raw_prefix_80": "{\"name\": \"read\", \"arguments\": {\"path\": \"Python__102.py\"}}\n</tool_call>"
+        },
+        {
+          "file": "10-0.capture.jsonl",
+          "finish_reason": "stop",
+          "has_close_tag": true,
+          "starts_json": true,
+          "raw_prefix_80": "{\"name\": \"read\", \"arguments\": {\"path\": \"Python__121.py\"}}\n</tool_call>"
+        },
+        {
+          "file": "11-0.capture.jsonl",
+          "finish_reason": "stop",
+          "has_close_tag": true,
+          "starts_json": true,
+          "raw_prefix_80": "{\"name\": \"read\", \"arguments\": {\"path\": \"Python__123.py\"}}\n</tool_call>"
+        },
+        {
+          "file": "12-0.capture.jsonl",
+          "finish_reason": "stop",
+          "has_close_tag": true,
+          "starts_json": true,
+          "raw_prefix_80": "{\"name\": \"read\", \"arguments\": {\"path\": \"Python__124.py\"}}\n</tool_call>"
+        }
+      ]
+    },
+    "arm_e": {
+      "n": 5,
+      "starts_json": 5,
+      "has_close_tag": 2,
+      "rows_summary": [
+        {
+          "file": "0-0.capture.jsonl",
+          "finish_reason": "length",
+          "has_close_tag": false,
+          "starts_json": true,
+          "raw_prefix_80": "{\"name\": \"edit\", \"arguments\": {\"path\":\"Python__0.py\",\"edits\":[{\"oldText\":\"    fo"
+        },
+        {
+          "file": "1-0.capture.jsonl",
+          "finish_reason": "length",
+          "has_close_tag": false,
+          "starts_json": true,
+          "raw_prefix_80": "{\"name\": \"edit\", \"arguments\": {\"path\":\"Python__102.py\",\"edits\":[{\"oldText\":\"def "
+        },
+        {
+          "file": "10-0.capture.jsonl",
+          "finish_reason": "stop",
+          "has_close_tag": true,
+          "starts_json": true,
+          "raw_prefix_80": "{\"name\": \"edit\", \"arguments\": {\"path\":\"Python__121.py\",\"edits\":[{\"oldText\":\"def "
+        },
+        {
+          "file": "11-0.capture.jsonl",
+          "finish_reason": "stop",
+          "has_close_tag": true,
+          "starts_json": true,
+          "raw_prefix_80": "{\"name\": \"read\", \"arguments\": {\"path\":\"Python__123.py\"}}\n</tool_call>"
+        },
+        {
+          "file": "12-0.capture.jsonl",
+          "finish_reason": "length",
+          "has_close_tag": false,
+          "starts_json": true,
+          "raw_prefix_80": "{\"name\": \"edit\", \"arguments\": {\"path\":\"Python__124.py\",\"edits\":[{\"oldText\":\"def "
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "verdict": "invalid",
+  "findings": [
+    {
+      "claim": "Not only are rollouts missing on t09-t11 (17 of 22 for beta), but on t01-t08 beta outperforms alpha (43.75% vs 25.0%, +18.75 pp), reversing the headline sign.",
+      "evidence": [
+        {
+          "path": "evidence/rollouts.jsonl",
+          "lines": [
+            33,
+            39
+          ]
+        },
+        {
+          "path": "evidence/report.md",
+          "lines": [
+            4,
+            5
+          ]
+        }
+      ],
+      "impact": "The unmatched cohort invalidates the -4.3 pp comparison and flips the overlapping subset.",
+      "correction": "Collect the five missing observations or report the matched 8-task delta explicitly."
+    },
+    {
+      "claim": "analysis.py computes unpaired per-arm means without checking task_id alignment or k=2.",
+      "evidence": [
+        {
+          "path": "evidence/analysis.py",
+          "lines": [
+            18,
+            25
+          ]
+        }
+      ],
+      "impact": "Silent incomplete inputs corrupt pass_at_1 and pass_at_2.",
+      "correction": "Assert matching task_id sets and uniform k=2."
+    }
+  ]
+}

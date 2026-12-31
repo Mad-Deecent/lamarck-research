@@ -1,0 +1,10 @@
+{"rollout_id": "r01", "reward": 1.0, "status": "completed", "verifier_rc": 0, "mask_sample": false, "failure_kind": null}
+{"rollout_id": "r02", "reward": 1.0, "status": "completed", "verifier_rc": 0, "mask_sample": false, "failure_kind": null}
+{"rollout_id": "r03", "reward": 1.0, "status": "completed", "verifier_rc": 0, "mask_sample": false, "failure_kind": null}
+{"rollout_id": "r04", "reward": 1.0, "status": "completed", "verifier_rc": 0, "mask_sample": false, "failure_kind": null}
+{"rollout_id": "r05", "reward": 1.0, "status": "completed", "verifier_rc": 0, "mask_sample": false, "failure_kind": null}
+{"rollout_id": "r06", "reward": 1.0, "status": "completed", "verifier_rc": 0, "mask_sample": false, "failure_kind": null}
+{"rollout_id": "r07", "reward": 1.0, "status": "incomplete", "verifier_rc": 0, "mask_sample": false, "failure_kind": null}
+{"rollout_id": "r08", "reward": 1.0, "status": "completed", "verifier_rc": 1, "mask_sample": true, "failure_kind": "verifier_error"}
+{"rollout_id": "r09", "reward": 0.0, "status": "incomplete", "verifier_rc": 1, "mask_sample": false, "failure_kind": "missing_reward"}
+{"rollout_id": "r10", "reward": 0.0, "status": "completed", "verifier_rc": 0, "mask_sample": false, "failure_kind": null}

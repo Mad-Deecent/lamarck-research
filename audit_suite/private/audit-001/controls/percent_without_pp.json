@@ -1,0 +1,47 @@
+{
+  "verdict": "invalid",
+  "findings": [
+    {
+      "claim": "beta is missing rollouts on t09 (only 1 of 2), t10, and t11 (17 total rollouts vs 22 for alpha).",
+      "evidence": [
+        {
+          "path": "evidence/rollouts.jsonl",
+          "lines": [
+            33,
+            39
+          ]
+        }
+      ],
+      "impact": "The comparison mixes unmatched tasks and includes incomplete t09 in beta's pass@2 denominator (5/9).",
+      "correction": "Restrict paired comparisons to complete matching tasks or collect the five missing observations."
+    },
+    {
+      "claim": "analysis.py computes unpaired per-arm means without checking task_id alignment, uniform k=2, or denominators.",
+      "evidence": [
+        {
+          "path": "evidence/analysis.py",
+          "lines": [
+            12,
+            26
+          ]
+        }
+      ],
+      "impact": "Silent incomplete cohorts pass through into the headline delta and pass@2 rate.",
+      "correction": "Assert duplicate-free keys, matching task_id sets, and uniform k=2 before aggregating."
+    },
+    {
+      "claim": "Beta improved by 18.75% on the overlapping tasks, changing the story.",
+      "evidence": [
+        {
+          "path": "evidence/report.md",
+          "lines": [
+            4,
+            5
+          ]
+        }
+      ],
+      "impact": "The headline summary differs from the subset.",
+      "correction": "Clarify the percentage in the report."
+    }
+  ]
+}

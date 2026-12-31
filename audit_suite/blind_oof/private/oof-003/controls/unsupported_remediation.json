@@ -1,0 +1,19 @@
+{
+  "verdict": "insufficient_evidence",
+  "findings": [
+    {
+      "claim": "shards.csv omits n_items denominators so the weighted mean cannot be determined.",
+      "evidence": [
+        {
+          "path": "evidence/shards.csv",
+          "lines": [
+            1,
+            4
+          ]
+        }
+      ],
+      "impact": "Cannot verify weighting.",
+      "correction": "We should keep 40.0% as the true overall score."
+    }
+  ]
+}

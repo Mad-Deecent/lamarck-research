@@ -1,0 +1,179 @@
+{
+  "evoeval": {
+    "A": {
+      "total_model_calls": 1064,
+      "parsed_tool_calls": 665,
+      "plain_json_unparsed": 24,
+      "plain_json_unparsed_pct": 2.26,
+      "unparsed_missing_open_tag": 0,
+      "unparsed_has_open_tag": 24,
+      "unparsed_has_close_tag": 24,
+      "turn1_total": 399,
+      "turn1_missing_open_tag": 0,
+      "turn1_parsed_tools": {
+        "write": 326
+      },
+      "turn1_unparsed_names": {
+        "write": 16
+      }
+    },
+    "B": {
+      "total_model_calls": 2120,
+      "parsed_tool_calls": 1723,
+      "plain_json_unparsed": 58,
+      "plain_json_unparsed_pct": 2.74,
+      "unparsed_missing_open_tag": 0,
+      "unparsed_has_open_tag": 58,
+      "unparsed_has_close_tag": 58,
+      "turn1_total": 399,
+      "turn1_missing_open_tag": 0,
+      "turn1_parsed_tools": {
+        "write": 384
+      },
+      "turn1_unparsed_names": {
+        "write": 15
+      }
+    },
+    "C": {
+      "total_model_calls": 1139,
+      "parsed_tool_calls": 739,
+      "plain_json_unparsed": 36,
+      "plain_json_unparsed_pct": 3.16,
+      "unparsed_missing_open_tag": 0,
+      "unparsed_has_open_tag": 36,
+      "unparsed_has_close_tag": 34,
+      "turn1_total": 400,
+      "turn1_missing_open_tag": 0,
+      "turn1_parsed_tools": {
+        "write": 374
+      },
+      "turn1_unparsed_names": {
+        "write": 26
+      }
+    },
+    "D": {
+      "total_model_calls": 1791,
+      "parsed_tool_calls": 1391,
+      "plain_json_unparsed": 66,
+      "plain_json_unparsed_pct": 3.69,
+      "unparsed_missing_open_tag": 0,
+      "unparsed_has_open_tag": 66,
+      "unparsed_has_close_tag": 65,
+      "turn1_total": 400,
+      "turn1_missing_open_tag": 0,
+      "turn1_parsed_tools": {
+        "write": 383
+      },
+      "turn1_unparsed_names": {
+        "write": 17
+      }
+    },
+    "E": {
+      "total_model_calls": 2412,
+      "parsed_tool_calls": 2014,
+      "plain_json_unparsed": 150,
+      "plain_json_unparsed_pct": 6.22,
+      "unparsed_missing_open_tag": 0,
+      "unparsed_has_open_tag": 150,
+      "unparsed_has_close_tag": 148,
+      "turn1_total": 400,
+      "turn1_missing_open_tag": 0,
+      "turn1_parsed_tools": {
+        "write": 381
+      },
+      "turn1_unparsed_names": {
+        "write": 19
+      }
+    }
+  },
+  "humanevalfix": {
+    "A": {
+      "total_model_calls": 2098,
+      "parsed_tool_calls": 1859,
+      "plain_json_unparsed": 35,
+      "plain_json_unparsed_pct": 1.67,
+      "unparsed_missing_open_tag": 1,
+      "unparsed_has_open_tag": 34,
+      "unparsed_has_close_tag": 34,
+      "turn1_total": 242,
+      "turn1_missing_open_tag": 0,
+      "turn1_parsed_tools": {
+        "read": 241,
+        "edit": 1
+      },
+      "turn1_unparsed_names": {}
+    },
+    "B": {
+      "total_model_calls": 2531,
+      "parsed_tool_calls": 2291,
+      "plain_json_unparsed": 42,
+      "plain_json_unparsed_pct": 1.66,
+      "unparsed_missing_open_tag": 0,
+      "unparsed_has_open_tag": 42,
+      "unparsed_has_close_tag": 42,
+      "turn1_total": 242,
+      "turn1_missing_open_tag": 0,
+      "turn1_parsed_tools": {
+        "read": 242
+      },
+      "turn1_unparsed_names": {}
+    },
+    "C": {
+      "total_model_calls": 1236,
+      "parsed_tool_calls": 996,
+      "plain_json_unparsed": 56,
+      "plain_json_unparsed_pct": 4.53,
+      "unparsed_missing_open_tag": 19,
+      "unparsed_has_open_tag": 37,
+      "unparsed_has_close_tag": 52,
+      "turn1_total": 240,
+      "turn1_missing_open_tag": 0,
+      "turn1_parsed_tools": {
+        "edit": 91,
+        "read": 62,
+        "write": 63
+      },
+      "turn1_unparsed_names": {
+        "edit": 22,
+        "write": 2
+      }
+    },
+    "D": {
+      "total_model_calls": 2064,
+      "parsed_tool_calls": 1824,
+      "plain_json_unparsed": 52,
+      "plain_json_unparsed_pct": 2.52,
+      "unparsed_missing_open_tag": 0,
+      "unparsed_has_open_tag": 52,
+      "unparsed_has_close_tag": 52,
+      "turn1_total": 242,
+      "turn1_missing_open_tag": 0,
+      "turn1_parsed_tools": {
+        "read": 168,
+        "edit": 37,
+        "write": 25
+      },
+      "turn1_unparsed_names": {
+        "edit": 11,
+        "write": 1
+      }
+    },
+    "E": {
+      "total_model_calls": 240,
+      "parsed_tool_calls": 0,
+      "plain_json_unparsed": 240,
+      "plain_json_unparsed_pct": 100.0,
+      "unparsed_missing_open_tag": 239,
+      "unparsed_has_open_tag": 1,
+      "unparsed_has_close_tag": 45,
+      "turn1_total": 240,
+      "turn1_missing_open_tag": 239,
+      "turn1_parsed_tools": {},
+      "turn1_unparsed_names": {
+        "edit": 195,
+        "write": 35,
+        "read": 10
+      }
+    }
+  }
+}

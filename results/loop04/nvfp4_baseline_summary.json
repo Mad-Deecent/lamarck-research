@@ -1,0 +1,637 @@
+{
+  "expected_k": 2,
+  "allow_partial": false,
+  "domains": {
+    "evoeval": {
+      "arms": {
+        "nvfp4": {
+          "n_rollouts": 100,
+          "n_tasks": 50,
+          "k_counts": [
+            2
+          ],
+          "pass1": 0.66,
+          "pass_numerator": 66,
+          "pass_at_k": 0.72,
+          "pass_at_k_numerator": 36,
+          "pass_pattern_k2": {
+            "double_pass": 30,
+            "single_pass": 6,
+            "double_fail": 14
+          },
+          "imputed_itt_zeros": 0,
+          "observed_only_pass1": null,
+          "masked": 0,
+          "truncated": 0,
+          "timeout_incomplete": 7,
+          "missing_reward": 0,
+          "raw_tag_leaks": 1,
+          "bash_rate": 0.99,
+          "tc1_rate": 0.99,
+          "tokens_in_mean": 29390.27,
+          "tokens_out_mean": 4039.52,
+          "tokens_reasoning_mean": 2122.42,
+          "tokens_non_reasoning_mean": 1917.1,
+          "tokens_total_mean": 33429.79,
+          "model_requests_mean": 5.92,
+          "latency_ms_mean": 119520.21449999999,
+          "dataset_digest": "03381d79c261699188f54d4e84c0f14f989380245ed1ba651a7a73df34b19692",
+          "wall_s": 1687.05
+        },
+        "Qwen4Ref": {
+          "n_rollouts": 200,
+          "n_tasks": 50,
+          "k_counts": [
+            4
+          ],
+          "pass1": 0.66,
+          "pass_numerator": 132,
+          "pass_at_k": 0.76,
+          "pass_at_k_numerator": 38,
+          "pass_pattern_k2": null,
+          "imputed_itt_zeros": 0,
+          "observed_only_pass1": null,
+          "masked": 0,
+          "truncated": 0,
+          "timeout_incomplete": null,
+          "missing_reward": null,
+          "raw_tag_leaks": null,
+          "bash_rate": 1.0,
+          "tc1_rate": null,
+          "tokens_in_mean": 23947.05,
+          "tokens_out_mean": 2562.355,
+          "tokens_reasoning_mean": null,
+          "tokens_non_reasoning_mean": null,
+          "tokens_total_mean": 26509.405,
+          "model_requests_mean": null,
+          "latency_ms_mean": null
+        },
+        "M": {
+          "n_rollouts": 200,
+          "n_tasks": 50,
+          "k_counts": [
+            4
+          ],
+          "pass1": 0.44,
+          "pass_numerator": 88,
+          "pass_at_k": 0.52,
+          "pass_at_k_numerator": 26,
+          "pass_pattern_k2": null,
+          "imputed_itt_zeros": 0,
+          "observed_only_pass1": null,
+          "masked": 0,
+          "truncated": 0,
+          "timeout_incomplete": null,
+          "missing_reward": null,
+          "raw_tag_leaks": null,
+          "bash_rate": null,
+          "tc1_rate": null,
+          "tokens_in_mean": 18856.41,
+          "tokens_out_mean": 1340.375,
+          "tokens_reasoning_mean": null,
+          "tokens_non_reasoning_mean": null,
+          "tokens_total_mean": 20196.785,
+          "model_requests_mean": null,
+          "latency_ms_mean": 36401.2685
+        },
+        "B": {
+          "n_rollouts": 400,
+          "n_tasks": 50,
+          "k_counts": [
+            8
+          ],
+          "pass1": 0.4275,
+          "pass_numerator": 171,
+          "pass_at_k": 0.62,
+          "pass_at_k_numerator": 31,
+          "pass_pattern_k2": null,
+          "imputed_itt_zeros": 0,
+          "observed_only_pass1": null,
+          "masked": 0,
+          "truncated": 0,
+          "timeout_incomplete": null,
+          "missing_reward": null,
+          "raw_tag_leaks": null,
+          "bash_rate": 0.565,
+          "tc1_rate": null,
+          "tokens_in_mean": 14950.41,
+          "tokens_out_mean": 1283.4325,
+          "tokens_reasoning_mean": null,
+          "tokens_non_reasoning_mean": null,
+          "tokens_total_mean": 16233.8425,
+          "model_requests_mean": null,
+          "latency_ms_mean": null
+        },
+        "A": {
+          "n_rollouts": 400,
+          "n_tasks": 50,
+          "k_counts": [
+            8
+          ],
+          "pass1": 0.325,
+          "pass_numerator": 130,
+          "pass_at_k": 0.54,
+          "pass_at_k_numerator": 27,
+          "pass_pattern_k2": null,
+          "imputed_itt_zeros": 0,
+          "observed_only_pass1": null,
+          "masked": 0,
+          "truncated": 0,
+          "timeout_incomplete": null,
+          "missing_reward": null,
+          "raw_tag_leaks": null,
+          "bash_rate": 0.0175,
+          "tc1_rate": null,
+          "tokens_in_mean": 5281.8025,
+          "tokens_out_mean": 1033.61,
+          "tokens_reasoning_mean": null,
+          "tokens_non_reasoning_mean": null,
+          "tokens_total_mean": 6315.4125,
+          "model_requests_mean": null,
+          "latency_ms_mean": null
+        }
+      },
+      "paired_deltas": {
+        "nvfp4_minus_Qwen4Ref": {
+          "n_tasks": 50,
+          "delta_pp": 0.0,
+          "ci95_pp": [
+            -8.0,
+            8.5
+          ],
+          "p_perm_two_sided": 1.0,
+          "task_wlt": [
+            6,
+            9,
+            35
+          ]
+        },
+        "nvfp4_minus_M": {
+          "n_tasks": 50,
+          "delta_pp": 22.0,
+          "ci95_pp": [
+            8.5,
+            35.0
+          ],
+          "p_perm_two_sided": 0.00335,
+          "task_wlt": [
+            19,
+            5,
+            26
+          ]
+        },
+        "nvfp4_minus_B": {
+          "n_tasks": 50,
+          "delta_pp": 23.25,
+          "ci95_pp": [
+            11.25,
+            35.0
+          ],
+          "p_perm_two_sided": 0.00045,
+          "task_wlt": [
+            26,
+            5,
+            19
+          ]
+        },
+        "nvfp4_minus_A": {
+          "n_tasks": 50,
+          "delta_pp": 33.5,
+          "ci95_pp": [
+            21.0,
+            45.5
+          ],
+          "p_perm_two_sided": 0.0001,
+          "task_wlt": [
+            33,
+            4,
+            13
+          ]
+        }
+      }
+    },
+    "humanevalfix": {
+      "arms": {
+        "nvfp4": {
+          "n_rollouts": 120,
+          "n_tasks": 60,
+          "k_counts": [
+            2
+          ],
+          "pass1": 0.95,
+          "pass_numerator": 114,
+          "pass_at_k": 0.9833333333333333,
+          "pass_at_k_numerator": 59,
+          "pass_pattern_k2": {
+            "double_pass": 55,
+            "single_pass": 4,
+            "double_fail": 1
+          },
+          "imputed_itt_zeros": 0,
+          "observed_only_pass1": null,
+          "masked": 0,
+          "truncated": 0,
+          "timeout_incomplete": 8,
+          "missing_reward": 0,
+          "raw_tag_leaks": 0,
+          "bash_rate": 1.0,
+          "tc1_rate": 1.0,
+          "tokens_in_mean": 26817.108333333334,
+          "tokens_out_mean": 2717.7916666666665,
+          "tokens_reasoning_mean": 1739.2916666666667,
+          "tokens_non_reasoning_mean": 978.5,
+          "tokens_total_mean": 29534.9,
+          "model_requests_mean": 5.708333333333333,
+          "latency_ms_mean": 88050.59125,
+          "dataset_digest": "009420c5b18e13c0fb460dc5cee7ab68b9ea803b09fc5bcb6e97a05924832127",
+          "wall_s": 2137.09
+        },
+        "Qwen4Ref": {
+          "n_rollouts": 240,
+          "n_tasks": 60,
+          "k_counts": [
+            4
+          ],
+          "pass1": 1.0,
+          "pass_numerator": 240,
+          "pass_at_k": 1.0,
+          "pass_at_k_numerator": 60,
+          "pass_pattern_k2": null,
+          "imputed_itt_zeros": 0,
+          "observed_only_pass1": null,
+          "masked": 0,
+          "truncated": 0,
+          "timeout_incomplete": null,
+          "missing_reward": null,
+          "raw_tag_leaks": null,
+          "bash_rate": 1.0,
+          "tc1_rate": null,
+          "tokens_in_mean": 77515.44583333333,
+          "tokens_out_mean": 3310.6541666666667,
+          "tokens_reasoning_mean": null,
+          "tokens_non_reasoning_mean": null,
+          "tokens_total_mean": 80826.1,
+          "model_requests_mean": null,
+          "latency_ms_mean": null
+        },
+        "M": {
+          "n_rollouts": 240,
+          "n_tasks": 60,
+          "k_counts": [
+            4
+          ],
+          "pass1": 0.4666666666666667,
+          "pass_numerator": 112,
+          "pass_at_k": 0.6666666666666666,
+          "pass_at_k_numerator": 40,
+          "pass_pattern_k2": null,
+          "imputed_itt_zeros": 4,
+          "observed_only_pass1": 0.4745762711864407,
+          "masked": 0,
+          "truncated": 0,
+          "timeout_incomplete": null,
+          "missing_reward": null,
+          "raw_tag_leaks": null,
+          "bash_rate": null,
+          "tc1_rate": null,
+          "tokens_in_mean": 43064.65677966102,
+          "tokens_out_mean": 1570.9745762711864,
+          "tokens_reasoning_mean": null,
+          "tokens_non_reasoning_mean": null,
+          "tokens_total_mean": 44635.6313559322,
+          "model_requests_mean": null,
+          "latency_ms_mean": 42242.93813559322
+        },
+        "B": {
+          "n_rollouts": 240,
+          "n_tasks": 60,
+          "k_counts": [
+            4
+          ],
+          "pass1": 0.42916666666666664,
+          "pass_numerator": 103,
+          "pass_at_k": 0.6833333333333333,
+          "pass_at_k_numerator": 41,
+          "pass_pattern_k2": null,
+          "imputed_itt_zeros": 0,
+          "observed_only_pass1": null,
+          "masked": 0,
+          "truncated": 0,
+          "timeout_incomplete": null,
+          "missing_reward": null,
+          "raw_tag_leaks": null,
+          "bash_rate": 0.9875,
+          "tc1_rate": null,
+          "tokens_in_mean": 33699.833333333336,
+          "tokens_out_mean": 1331.4791666666667,
+          "tokens_reasoning_mean": null,
+          "tokens_non_reasoning_mean": null,
+          "tokens_total_mean": 35031.3125,
+          "model_requests_mean": null,
+          "latency_ms_mean": null
+        },
+        "A": {
+          "n_rollouts": 240,
+          "n_tasks": 60,
+          "k_counts": [
+            4
+          ],
+          "pass1": 0.37083333333333335,
+          "pass_numerator": 89,
+          "pass_at_k": 0.7,
+          "pass_at_k_numerator": 42,
+          "pass_pattern_k2": null,
+          "imputed_itt_zeros": 0,
+          "observed_only_pass1": null,
+          "masked": 0,
+          "truncated": 0,
+          "timeout_incomplete": null,
+          "missing_reward": null,
+          "raw_tag_leaks": null,
+          "bash_rate": 0.9041666666666667,
+          "tc1_rate": null,
+          "tokens_in_mean": 26298.454166666666,
+          "tokens_out_mean": 1054.1375,
+          "tokens_reasoning_mean": null,
+          "tokens_non_reasoning_mean": null,
+          "tokens_total_mean": 27352.591666666667,
+          "model_requests_mean": null,
+          "latency_ms_mean": null
+        }
+      },
+      "paired_deltas": {
+        "nvfp4_minus_Qwen4Ref": {
+          "n_tasks": 60,
+          "delta_pp": -5.0,
+          "ci95_pp": [
+            -10.0,
+            -0.83
+          ],
+          "p_perm_two_sided": 0.0622,
+          "task_wlt": [
+            0,
+            5,
+            55
+          ]
+        },
+        "nvfp4_minus_M": {
+          "n_tasks": 60,
+          "delta_pp": 48.33,
+          "ci95_pp": [
+            37.5,
+            59.17
+          ],
+          "p_perm_two_sided": 5e-05,
+          "task_wlt": [
+            40,
+            1,
+            19
+          ]
+        },
+        "nvfp4_minus_B": {
+          "n_tasks": 60,
+          "delta_pp": 52.08,
+          "ci95_pp": [
+            42.08,
+            62.08
+          ],
+          "p_perm_two_sided": 5e-05,
+          "task_wlt": [
+            44,
+            1,
+            15
+          ]
+        },
+        "nvfp4_minus_A": {
+          "n_tasks": 60,
+          "delta_pp": 57.92,
+          "ci95_pp": [
+            48.75,
+            66.67
+          ],
+          "p_perm_two_sided": 5e-05,
+          "task_wlt": [
+            50,
+            0,
+            10
+          ]
+        }
+      }
+    },
+    "lcb_confirm": {
+      "arms": {
+        "nvfp4": {
+          "n_rollouts": 120,
+          "n_tasks": 60,
+          "k_counts": [
+            2
+          ],
+          "pass1": 0.775,
+          "pass_numerator": 93,
+          "pass_at_k": 0.8,
+          "pass_at_k_numerator": 48,
+          "pass_pattern_k2": {
+            "double_pass": 45,
+            "single_pass": 3,
+            "double_fail": 12
+          },
+          "imputed_itt_zeros": 0,
+          "observed_only_pass1": null,
+          "masked": 0,
+          "truncated": 0,
+          "timeout_incomplete": 28,
+          "missing_reward": 19,
+          "raw_tag_leaks": 1,
+          "bash_rate": 0.975,
+          "tc1_rate": 0.975,
+          "tokens_in_mean": 33518.683333333334,
+          "tokens_out_mean": 4385.225,
+          "tokens_reasoning_mean": 2892.116666666667,
+          "tokens_non_reasoning_mean": 1493.1083333333333,
+          "tokens_total_mean": 37903.90833333333,
+          "model_requests_mean": 6.091666666666667,
+          "latency_ms_mean": 141946.0158333333,
+          "dataset_digest": "a75f0b397e45224da48d0fa19300bb1c3828da9f488466f48cbcca110103eba6",
+          "wall_s": 3035.34
+        },
+        "Qwen4Ref": {
+          "n_rollouts": 240,
+          "n_tasks": 60,
+          "k_counts": [
+            4
+          ],
+          "pass1": 0.8375,
+          "pass_numerator": 201,
+          "pass_at_k": 0.8666666666666667,
+          "pass_at_k_numerator": 52,
+          "pass_pattern_k2": null,
+          "imputed_itt_zeros": 0,
+          "observed_only_pass1": null,
+          "masked": 0,
+          "truncated": 0,
+          "timeout_incomplete": null,
+          "missing_reward": null,
+          "raw_tag_leaks": null,
+          "bash_rate": null,
+          "tc1_rate": null,
+          "tokens_in_mean": 66623.37083333333,
+          "tokens_out_mean": 7117.704166666666,
+          "tokens_reasoning_mean": null,
+          "tokens_non_reasoning_mean": null,
+          "tokens_total_mean": 73741.075,
+          "model_requests_mean": null,
+          "latency_ms_mean": 101411.60875
+        },
+        "M": {
+          "n_rollouts": 240,
+          "n_tasks": 60,
+          "k_counts": [
+            4
+          ],
+          "pass1": 0.15833333333333333,
+          "pass_numerator": 38,
+          "pass_at_k": 0.31666666666666665,
+          "pass_at_k_numerator": 19,
+          "pass_pattern_k2": null,
+          "imputed_itt_zeros": 0,
+          "observed_only_pass1": null,
+          "masked": 4,
+          "truncated": 0,
+          "timeout_incomplete": null,
+          "missing_reward": null,
+          "raw_tag_leaks": null,
+          "bash_rate": null,
+          "tc1_rate": null,
+          "tokens_in_mean": 18189.7625,
+          "tokens_out_mean": 1283.4875,
+          "tokens_reasoning_mean": null,
+          "tokens_non_reasoning_mean": null,
+          "tokens_total_mean": 19473.25,
+          "model_requests_mean": null,
+          "latency_ms_mean": 85605.26458333334
+        },
+        "B": {
+          "n_rollouts": 240,
+          "n_tasks": 60,
+          "k_counts": [
+            4
+          ],
+          "pass1": 0.18333333333333332,
+          "pass_numerator": 44,
+          "pass_at_k": 0.3333333333333333,
+          "pass_at_k_numerator": 20,
+          "pass_pattern_k2": null,
+          "imputed_itt_zeros": 0,
+          "observed_only_pass1": null,
+          "masked": 1,
+          "truncated": 0,
+          "timeout_incomplete": null,
+          "missing_reward": null,
+          "raw_tag_leaks": null,
+          "bash_rate": null,
+          "tc1_rate": null,
+          "tokens_in_mean": 17906.241666666665,
+          "tokens_out_mean": 1220.3,
+          "tokens_reasoning_mean": null,
+          "tokens_non_reasoning_mean": null,
+          "tokens_total_mean": 19126.541666666668,
+          "model_requests_mean": null,
+          "latency_ms_mean": 73509.71083333335
+        },
+        "A": {
+          "n_rollouts": 240,
+          "n_tasks": 60,
+          "k_counts": [
+            4
+          ],
+          "pass1": 0.17083333333333334,
+          "pass_numerator": 41,
+          "pass_at_k": 0.3,
+          "pass_at_k_numerator": 18,
+          "pass_pattern_k2": null,
+          "imputed_itt_zeros": 0,
+          "observed_only_pass1": null,
+          "masked": 4,
+          "truncated": 0,
+          "timeout_incomplete": null,
+          "missing_reward": null,
+          "raw_tag_leaks": null,
+          "bash_rate": null,
+          "tc1_rate": null,
+          "tokens_in_mean": 8866.7,
+          "tokens_out_mean": 823.15,
+          "tokens_reasoning_mean": null,
+          "tokens_non_reasoning_mean": null,
+          "tokens_total_mean": 9689.85,
+          "model_requests_mean": null,
+          "latency_ms_mean": 71952.42874999999
+        }
+      },
+      "paired_deltas": {
+        "nvfp4_minus_Qwen4Ref": {
+          "n_tasks": 60,
+          "delta_pp": -6.25,
+          "ci95_pp": [
+            -14.58,
+            2.08
+          ],
+          "p_perm_two_sided": 0.18304,
+          "task_wlt": [
+            4,
+            9,
+            47
+          ]
+        },
+        "nvfp4_minus_M": {
+          "n_tasks": 60,
+          "delta_pp": 61.67,
+          "ci95_pp": [
+            50.0,
+            72.92
+          ],
+          "p_perm_two_sided": 5e-05,
+          "task_wlt": [
+            43,
+            1,
+            16
+          ]
+        },
+        "nvfp4_minus_B": {
+          "n_tasks": 60,
+          "delta_pp": 59.17,
+          "ci95_pp": [
+            47.5,
+            70.42
+          ],
+          "p_perm_two_sided": 5e-05,
+          "task_wlt": [
+            43,
+            1,
+            16
+          ]
+        },
+        "nvfp4_minus_A": {
+          "n_tasks": 60,
+          "delta_pp": 60.42,
+          "ci95_pp": [
+            49.17,
+            71.25
+          ],
+          "p_perm_two_sided": 5e-05,
+          "task_wlt": [
+            43,
+            1,
+            16
+          ]
+        }
+      }
+    }
+  },
+  "macro_pass1": {
+    "nvfp4": 0.7949999999999999,
+    "Qwen4Ref": 0.8325,
+    "M": 0.355,
+    "B": 0.3466666666666667,
+    "A": 0.2888888888888889
+  }
+}

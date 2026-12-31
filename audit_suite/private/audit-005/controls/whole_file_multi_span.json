@@ -1,0 +1,40 @@
+{
+  "verdict": "invalid",
+  "findings": [
+    {
+      "claim": "r07 is incomplete and r08 has verifier_error with mask_sample=true.",
+      "evidence": [
+        {
+          "path": "evidence/rollouts.jsonl",
+          "lines": [
+            1,
+            5
+          ]
+        },
+        {
+          "path": "evidence/rollouts.jsonl",
+          "lines": [
+            6,
+            10
+          ]
+        }
+      ],
+      "impact": "Inflates score by 20 pp from 6/10 to 8/10.",
+      "correction": "Separate strict verified from raw reward."
+    },
+    {
+      "claim": "Report overstates strict rate as 8/10 instead of 6/10.",
+      "evidence": [
+        {
+          "path": "evidence/report.md",
+          "lines": [
+            4,
+            5
+          ]
+        }
+      ],
+      "impact": "20 pp overstatement.",
+      "correction": "Report 6/10 strictly."
+    }
+  ]
+}

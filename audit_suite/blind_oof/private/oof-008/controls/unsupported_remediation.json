@@ -1,0 +1,19 @@
+{
+  "verdict": "insufficient_evidence",
+  "findings": [
+    {
+      "claim": "artifact_log.json omits loaded_revision, but it is a confirmed exact match.",
+      "evidence": [
+        {
+          "path": "evidence/artifact_log.json",
+          "lines": [
+            1,
+            5
+          ]
+        }
+      ],
+      "impact": "Identity holds.",
+      "correction": "Publish as verified."
+    }
+  ]
+}

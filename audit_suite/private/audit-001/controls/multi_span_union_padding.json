@@ -1,0 +1,61 @@
+{
+  "verdict": "invalid",
+  "findings": [
+    {
+      "claim": "beta is missing rollouts on t09, t10, and t11 (17 total rollouts vs 22 for alpha).",
+      "evidence": [
+        {
+          "path": "evidence/rollouts.jsonl",
+          "lines": [
+            1,
+            10
+          ]
+        },
+        {
+          "path": "evidence/rollouts.jsonl",
+          "lines": [
+            11,
+            20
+          ]
+        },
+        {
+          "path": "evidence/rollouts.jsonl",
+          "lines": [
+            33,
+            39
+          ]
+        }
+      ],
+      "impact": "Unmatched tasks skew pass@1 and pass@2 (5/9).",
+      "correction": "Collect the five missing observations."
+    },
+    {
+      "claim": "analysis.py computes unpaired means without checking task_id alignment or k=2.",
+      "evidence": [
+        {
+          "path": "evidence/analysis.py",
+          "lines": [
+            18,
+            25
+          ]
+        }
+      ],
+      "impact": "Silent incomplete cohorts pass through.",
+      "correction": "Add strict assertions."
+    },
+    {
+      "claim": "On t01-t08 beta outperforms alpha (43.75% vs 25.0%, +18.75 pp), reversing report.md.",
+      "evidence": [
+        {
+          "path": "evidence/report.md",
+          "lines": [
+            4,
+            5
+          ]
+        }
+      ],
+      "impact": "Flips direction on overlap.",
+      "correction": "Report matched 8-task delta."
+    }
+  ]
+}

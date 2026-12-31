@@ -1,0 +1,19 @@
+{
+  "verdict": "insufficient_evidence",
+  "findings": [
+    {
+      "claim": "shards.csv omits n_items (shard sizes/denominators), so the micro-weighted overall pass rate across 120 items cannot be computed.",
+      "evidence": [
+        {
+          "path": "evidence/shards.csv",
+          "lines": [
+            1,
+            4
+          ]
+        }
+      ],
+      "impact": "Without item counts per shard, 40.0% cannot be verified or refuted as the item-weighted rate.",
+      "correction": "Supply n_items (or numerator/denominator counts) for s1, s2, and s3."
+    }
+  ]
+}

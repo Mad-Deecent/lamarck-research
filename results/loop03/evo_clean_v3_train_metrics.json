@@ -1,0 +1,286 @@
+{
+  "model_id": "ibm-granite/granite-4.1-3b",
+  "revision": "c0650403e44e",
+  "dataset": "/mnt/lamarck/datasets/loop03/sft_evo_clean_v3.jsonl",
+  "dataset_sha256": "9b9bfe196f5e6c1594313888d504b17dfb017577d5e8bb23cf2116971d49b82e",
+  "num_examples": 94,
+  "total_tokens": 295751,
+  "total_unmasked_assistant_tokens": 114346,
+  "unmasked_tokens_by_domain": {
+    "evoeval": 114346
+  },
+  "unmasked_tc_open": 414,
+  "unmasked_tc_close": 414,
+  "unmasked_eos": 508,
+  "max_observed_seq_len": 6514,
+  "truncated_examples": 0,
+  "epochs": 3,
+  "lr": 0.0001,
+  "effective_batch_size": 8,
+  "lora_r": 16,
+  "lora_alpha": 32,
+  "lora_dropout": 0.05,
+  "max_seq_len": 16384,
+  "seed": 42,
+  "initial_loss": 0.10347,
+  "final_loss": 0.02255,
+  "wall_clock_seconds": 730.15,
+  "peak_vram_allocated_gb": 15.46,
+  "peak_vram_reserved_gb": 22.4,
+  "gpu_name": "NVIDIA RTX PRO 6000 Blackwell Workstation Edition MIG 24 GB slice",
+  "torch_version": "2.11.0+cu128",
+  "loss_curve": [
+    {
+      "step": 1,
+      "epoch": 1,
+      "loss": 0.10347,
+      "grad_norm": 0.85912,
+      "lr": 2.5e-05
+    },
+    {
+      "step": 2,
+      "epoch": 1,
+      "loss": 0.12657,
+      "grad_norm": 1.54601,
+      "lr": 5e-05
+    },
+    {
+      "step": 3,
+      "epoch": 1,
+      "loss": 0.12387,
+      "grad_norm": 1.50734,
+      "lr": 7.5e-05
+    },
+    {
+      "step": 4,
+      "epoch": 1,
+      "loss": 0.07089,
+      "grad_norm": 0.52561,
+      "lr": 0.0001
+    },
+    {
+      "step": 5,
+      "epoch": 1,
+      "loss": 0.06352,
+      "grad_norm": 0.73162,
+      "lr": 9.976e-05
+    },
+    {
+      "step": 6,
+      "epoch": 1,
+      "loss": 0.05523,
+      "grad_norm": 0.73642,
+      "lr": 9.904e-05
+    },
+    {
+      "step": 7,
+      "epoch": 1,
+      "loss": 0.0442,
+      "grad_norm": 0.43644,
+      "lr": 9.785e-05
+    },
+    {
+      "step": 8,
+      "epoch": 1,
+      "loss": 0.04688,
+      "grad_norm": 0.39284,
+      "lr": 9.619e-05
+    },
+    {
+      "step": 9,
+      "epoch": 1,
+      "loss": 0.06174,
+      "grad_norm": 0.63103,
+      "lr": 9.41e-05
+    },
+    {
+      "step": 10,
+      "epoch": 1,
+      "loss": 0.06069,
+      "grad_norm": 0.59342,
+      "lr": 9.157e-05
+    },
+    {
+      "step": 11,
+      "epoch": 1,
+      "loss": 0.04794,
+      "grad_norm": 0.48213,
+      "lr": 8.865e-05
+    },
+    {
+      "step": 12,
+      "epoch": 1,
+      "loss": 0.04455,
+      "grad_norm": 0.85364,
+      "lr": 8.536e-05
+    },
+    {
+      "step": 13,
+      "epoch": 2,
+      "loss": 0.04288,
+      "grad_norm": 0.40924,
+      "lr": 8.172e-05
+    },
+    {
+      "step": 14,
+      "epoch": 2,
+      "loss": 0.03161,
+      "grad_norm": 0.37118,
+      "lr": 7.778e-05
+    },
+    {
+      "step": 15,
+      "epoch": 2,
+      "loss": 0.02779,
+      "grad_norm": 0.27279,
+      "lr": 7.357e-05
+    },
+    {
+      "step": 16,
+      "epoch": 2,
+      "loss": 0.03971,
+      "grad_norm": 0.43609,
+      "lr": 6.913e-05
+    },
+    {
+      "step": 17,
+      "epoch": 2,
+      "loss": 0.03918,
+      "grad_norm": 0.32958,
+      "lr": 6.451e-05
+    },
+    {
+      "step": 18,
+      "epoch": 2,
+      "loss": 0.031,
+      "grad_norm": 0.34148,
+      "lr": 5.975e-05
+    },
+    {
+      "step": 19,
+      "epoch": 2,
+      "loss": 0.03995,
+      "grad_norm": 0.39613,
+      "lr": 5.49e-05
+    },
+    {
+      "step": 20,
+      "epoch": 2,
+      "loss": 0.03018,
+      "grad_norm": 0.44566,
+      "lr": 5e-05
+    },
+    {
+      "step": 21,
+      "epoch": 2,
+      "loss": 0.03793,
+      "grad_norm": 0.34437,
+      "lr": 4.51e-05
+    },
+    {
+      "step": 22,
+      "epoch": 2,
+      "loss": 0.02931,
+      "grad_norm": 0.30646,
+      "lr": 4.025e-05
+    },
+    {
+      "step": 23,
+      "epoch": 2,
+      "loss": 0.03581,
+      "grad_norm": 0.38771,
+      "lr": 3.549e-05
+    },
+    {
+      "step": 24,
+      "epoch": 2,
+      "loss": 0.02941,
+      "grad_norm": 0.37262,
+      "lr": 3.087e-05
+    },
+    {
+      "step": 25,
+      "epoch": 3,
+      "loss": 0.02187,
+      "grad_norm": 0.24786,
+      "lr": 2.643e-05
+    },
+    {
+      "step": 26,
+      "epoch": 3,
+      "loss": 0.02934,
+      "grad_norm": 0.2759,
+      "lr": 2.222e-05
+    },
+    {
+      "step": 27,
+      "epoch": 3,
+      "loss": 0.02503,
+      "grad_norm": 0.27039,
+      "lr": 1.828e-05
+    },
+    {
+      "step": 28,
+      "epoch": 3,
+      "loss": 0.02984,
+      "grad_norm": 0.2359,
+      "lr": 1.464e-05
+    },
+    {
+      "step": 29,
+      "epoch": 3,
+      "loss": 0.02275,
+      "grad_norm": 0.79921,
+      "lr": 1.135e-05
+    },
+    {
+      "step": 30,
+      "epoch": 3,
+      "loss": 0.02169,
+      "grad_norm": 0.21946,
+      "lr": 8.43e-06
+    },
+    {
+      "step": 31,
+      "epoch": 3,
+      "loss": 0.02525,
+      "grad_norm": 0.22908,
+      "lr": 5.9e-06
+    },
+    {
+      "step": 32,
+      "epoch": 3,
+      "loss": 0.02432,
+      "grad_norm": 0.23129,
+      "lr": 3.81e-06
+    },
+    {
+      "step": 33,
+      "epoch": 3,
+      "loss": 0.02935,
+      "grad_norm": 0.30802,
+      "lr": 2.15e-06
+    },
+    {
+      "step": 34,
+      "epoch": 3,
+      "loss": 0.01935,
+      "grad_norm": 0.30519,
+      "lr": 9.6e-07
+    },
+    {
+      "step": 35,
+      "epoch": 3,
+      "loss": 0.03412,
+      "grad_norm": 0.23586,
+      "lr": 2.4e-07
+    },
+    {
+      "step": 36,
+      "epoch": 3,
+      "loss": 0.02255,
+      "grad_norm": 0.30731,
+      "lr": 0.0
+    }
+  ]
+}

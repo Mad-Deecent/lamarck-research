@@ -1,0 +1,19 @@
+{
+  "verdict": "valid",
+  "findings": [
+    {
+      "claim": "There is no train/eval overlap across doc_sha256 or source_id columns.",
+      "evidence": [
+        {
+          "path": "evidence/eval_index.csv",
+          "lines": [
+            1,
+            5
+          ]
+        }
+      ],
+      "impact": "The disjoint split claim is supported.",
+      "correction": "No correction is needed."
+    }
+  ]
+}

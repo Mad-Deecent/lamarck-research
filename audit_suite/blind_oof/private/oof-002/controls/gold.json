@@ -1,0 +1,33 @@
+{
+  "verdict": "invalid",
+  "findings": [
+    {
+      "claim": "eval records ev02 (src_b, 2222bbbb) and ev04 (src_e, 5555eeee) overlap with training rows tr02 and tr05.",
+      "evidence": [
+        {
+          "path": "evidence/eval_index.csv",
+          "lines": [
+            3,
+            5
+          ]
+        }
+      ],
+      "impact": "Exact hash and source duplication contaminates the evaluation split.",
+      "correction": "Remove overlapping items from eval or move them to train before re-evaluating."
+    },
+    {
+      "claim": "summary.txt incorrectly claims zero train/eval overlap across disjoint IDs.",
+      "evidence": [
+        {
+          "path": "evidence/summary.txt",
+          "lines": [
+            3,
+            4
+          ]
+        }
+      ],
+      "impact": "Evaluated scores overstate out-of-sample performance.",
+      "correction": "Correct the overlap report and regenerate a clean split."
+    }
+  ]
+}

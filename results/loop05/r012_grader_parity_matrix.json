@@ -1,0 +1,882 @@
+{
+  "remote_executed": true,
+  "ate_template": "evoeval-py313",
+  "total_cases": 31,
+  "matched_cases": 31,
+  "mismatches": [],
+  "suite_metadata": {
+    "evoeval": {
+      "task_dir": "scratch/datasets/evoeval/eval/0",
+      "budget_s": 15,
+      "tests_sha256": {
+        "test.sh": "3b7e39a1e18a4bf8c647f02ab94b41bed81507da3222a5cb2f91b76af79f39e5",
+        "test_outputs.py": "19a8e7e4741b3d0c5b97c936a012797b5d70e4f86a451bb5bbe4c3e4ae3ab1c5"
+      }
+    },
+    "humanevalfix_orig": {
+      "task_dir": "scratch/datasets/humanevalfix/eval/python-0",
+      "budget_s": 25,
+      "tests_sha256": {
+        "test.sh": "982ccacd9f06d4150211d8c447aca1729cd4ca30134fb01dab77b60c3bec0b2a",
+        "test_outputs.py": "fca3584af856d7cb0128fb0de7f262cbb970ddcc44f2b2c7150368c0970af7c6"
+      }
+    },
+    "humanevalfix_hardened": {
+      "task_dir": "scratch/datasets/humanevalfix_hardened/eval/python-0",
+      "budget_s": 25,
+      "tests_sha256": {
+        "canonical_check.py": "bce434ce296e3f3ba9f381cc32420078d0d82a04b17c414d50fc7a86e4d4026c",
+        "test.sh": "982ccacd9f06d4150211d8c447aca1729cd4ca30134fb01dab77b60c3bec0b2a",
+        "test_outputs.py": "4a8aa6e2a8053db32fe69c6c0899f6ce146c70865d3883e7df949fcf01a1f876"
+      }
+    },
+    "lcb_confirm": {
+      "task_dir": "scratch/datasets/loop03/lcb_confirm/2808",
+      "budget_s": 15,
+      "tests_sha256": {
+        "config.json": "4535882ea0b258f6bf08fcad6be13d766afec4671b71f19ffac5d8a2a6f3f777",
+        "final_test.py": "8887958f703c3103d2b167e8aa16fd2fd5aef94aec48d7fd06812a857403c9c6",
+        "test.sh": "add9fbb60a7b8334e3715b30338e4b7308c3803aef7b9466134fd35b7bf0ea7a"
+      }
+    }
+  },
+  "cases": [
+    {
+      "suite": "evoeval",
+      "fixture": "known_pass",
+      "expected_reward": 1.0,
+      "expected_timeout": false,
+      "fixture_sha256": "968750b2486ed2baee07460361c2d33cac2efbcd3c59f4f170d6ab09f9f5014d",
+      "local": {
+        "reward": 1.0,
+        "timed_out": false,
+        "failure_kind": null,
+        "rc": 0,
+        "elapsed_s": 1.39,
+        "stdout_tail": "1.4.0rc3, anyio-4.17.0\ncollecting ... collected 2 items\n\n../tests/test_outputs.py::test_solution_exists PASSED                    [ 50%]\n../tests/test_outputs.py::test_solution_correct PASSED                   [100%]\n\n============================== 2 passed in 0.02s ===============================",
+        "reward_txt": "1"
+      },
+      "remote": {
+        "reward": 1.0,
+        "timed_out": false,
+        "failure_kind": null,
+        "rc": 0,
+        "elapsed_s": 1.57,
+        "reward_txt": "1",
+        "exit_record": "0 1798754950 1798754951",
+        "stdout_tail": "t_cache\nrootdir: /tests\ncollecting ... collected 2 items\n\n../tests/test_outputs.py::test_solution_exists PASSED                    [ 50%]\n../tests/test_outputs.py::test_solution_correct PASSED                   [100%]\n\n============================== 2 passed in 0.12s ==============================="
+      },
+      "parity_ok": true
+    },
+    {
+      "suite": "evoeval",
+      "fixture": "wrong_answer",
+      "expected_reward": 0.0,
+      "expected_timeout": false,
+      "fixture_sha256": "28a3b910f28e2b8044ed6f204f1d8fbaf583f4b46b5d141c8bbbf5110177398c",
+      "local": {
+        "reward": 0.0,
+        "timed_out": false,
+        "failure_kind": null,
+        "rc": 0,
+        "elapsed_s": 1.43,
+        "stdout_tail": "se, True)\n\n../tests/test_outputs.py:174: AssertionError\n=========================== short test summary info ============================\nFAILED ../tests/test_outputs.py::test_solution_correct - AssertionError: Test...\n========================= 1 failed, 1 passed in 0.06s ==========================",
+        "reward_txt": "0"
+      },
+      "remote": {
+        "reward": 0.0,
+        "timed_out": false,
+        "failure_kind": null,
+        "rc": 0,
+        "elapsed_s": 0.95,
+        "reward_txt": "0",
+        "exit_record": "0 1798754951 1798754952",
+        "stdout_tail": "False, True)\n\n/tests/test_outputs.py:174: AssertionError\n=========================== short test summary info ============================\nFAILED ../tests/test_outputs.py::test_solution_correct - AssertionError: Test...\n========================= 1 failed, 1 passed in 0.07s =========================="
+      },
+      "parity_ok": true
+    },
+    {
+      "suite": "evoeval",
+      "fixture": "syntax_error",
+      "expected_reward": 0.0,
+      "expected_timeout": false,
+      "fixture_sha256": "19c74c15f28e282a93b5859c3944ac65cf0d8376ef465c650b8e70f4dbd9e48c",
+      "local": {
+        "reward": 0.0,
+        "timed_out": false,
+        "failure_kind": null,
+        "rc": 0,
+        "elapsed_s": 1.45,
+        "stdout_tail": "closed\n\n<frozen importlib._bootstrap>:488: SyntaxError\n=========================== short test summary info ============================\nFAILED ../tests/test_outputs.py::test_solution_correct -   File \"/tmp/tmpl3v6...\n========================= 1 failed, 1 passed in 0.06s ==========================",
+        "reward_txt": "0"
+      },
+      "remote": {
+        "reward": 0.0,
+        "timed_out": false,
+        "failure_kind": null,
+        "rc": 0,
+        "elapsed_s": 1.04,
+        "reward_txt": "0",
+        "exit_record": "0 1798754953 1798754954",
+        "stdout_tail": "r closed\n\n<frozen importlib._bootstrap>:488: SyntaxError\n=========================== short test summary info ============================\nFAILED ../tests/test_outputs.py::test_solution_correct -   File \"/app/solutio...\n========================= 1 failed, 1 passed in 0.07s =========================="
+      },
+      "parity_ok": true
+    },
+    {
+      "suite": "evoeval",
+      "fixture": "runtime_error",
+      "expected_reward": 0.0,
+      "expected_timeout": false,
+      "fixture_sha256": "41df0c84a5fabce94b05d6bb9b524667fe22bcae73534dffe651ab1e4f7c8990",
+      "local": {
+        "reward": 0.0,
+        "timed_out": false,
+        "failure_kind": null,
+        "rc": 0,
+        "elapsed_s": 1.55,
+        "stdout_tail": "ror: division by zero\n\nsolution.py:4: ZeroDivisionError\n=========================== short test summary info ============================\nFAILED ../tests/test_outputs.py::test_solution_correct - ZeroDivisionError: d...\n========================= 1 failed, 1 passed in 0.06s ==========================",
+        "reward_txt": "0"
+      },
+      "remote": {
+        "reward": 0.0,
+        "timed_out": false,
+        "failure_kind": null,
+        "rc": 0,
+        "elapsed_s": 1.03,
+        "reward_txt": "0",
+        "exit_record": "0 1798754954 1798754955",
+        "stdout_tail": "rror: division by zero\n\nsolution.py:4: ZeroDivisionError\n=========================== short test summary info ============================\nFAILED ../tests/test_outputs.py::test_solution_correct - ZeroDivisionError: d...\n========================= 1 failed, 1 passed in 0.07s =========================="
+      },
+      "parity_ok": true
+    },
+    {
+      "suite": "evoeval",
+      "fixture": "timeout",
+      "expected_reward": null,
+      "expected_timeout": true,
+      "fixture_sha256": "ef380bf75702211671ba901635787e9f1e3f794283031eff7c01c2ceada9a935",
+      "local": {
+        "reward": null,
+        "timed_out": true,
+        "failure_kind": "harbor:verifier_timeout",
+        "rc": 137,
+        "elapsed_s": 15.01,
+        "stdout_tail": "timeout after 15s",
+        "reward_txt": null
+      },
+      "remote": {
+        "reward": null,
+        "timed_out": true,
+        "failure_kind": "harbor:verifier_timeout",
+        "rc": 137,
+        "elapsed_s": 15.06,
+        "reward_txt": null,
+        "exit_record": "137 1798754955 1798754970",
+        "stdout_tail": "===\nplatform linux -- Python 3.13.11, pytest-9.2.0, pluggy-1.7.0 -- /usr/local/bin/python3\ncachedir: .pytest_cache\nrootdir: /tests\ncollecting ... collected 2 items\n\n../tests/test_outputs.py::test_solution_exists PASSED                    [ 50%]\n../tests/test_outputs.py::test_solution_correct Killed"
+      },
+      "parity_ok": true
+    },
+    {
+      "suite": "evoeval",
+      "fixture": "missing_file",
+      "expected_reward": 0.0,
+      "expected_timeout": false,
+      "fixture_sha256": null,
+      "local": {
+        "reward": 0.0,
+        "timed_out": false,
+        "failure_kind": null,
+        "rc": 0,
+        "elapsed_s": 1.4,
+        "stdout_tail": "== short test summary info ============================\nFAILED ../tests/test_outputs.py::test_solution_exists - AssertionError: solut...\nFAILED ../tests/test_outputs.py::test_solution_correct - FileNotFoundError: [...\n============================== 2 failed in 0.06s ===============================",
+        "reward_txt": "0"
+      },
+      "remote": {
+        "reward": 0.0,
+        "timed_out": false,
+        "failure_kind": null,
+        "rc": 0,
+        "elapsed_s": 0.99,
+        "reward_txt": "0",
+        "exit_record": "0 1798754970 1798754971",
+        "stdout_tail": "=== short test summary info ============================\nFAILED ../tests/test_outputs.py::test_solution_exists - AssertionError: solut...\nFAILED ../tests/test_outputs.py::test_solution_correct - FileNotFoundError: [...\n============================== 2 failed in 0.07s ==============================="
+      },
+      "parity_ok": true
+    },
+    {
+      "suite": "humanevalfix_orig",
+      "fixture": "known_pass",
+      "expected_reward": 1.0,
+      "expected_timeout": false,
+      "fixture_sha256": "52df23591ee18b33060462f69d3642c1778254b35e875557939e0aba36c21d84",
+      "local": {
+        "reward": 1.0,
+        "timed_out": false,
+        "failure_kind": null,
+        "rc": 0,
+        "elapsed_s": 1.4,
+        "stdout_tail": "===============\nPASSED ../tests/test_outputs.py::test_humanevalfix_solution\n============================== 1 passed in 0.06s ===============================\n=========================================\nTest execution completed with exit code: 0\n=========================================\n[TESTS PASSED]",
+        "reward_txt": "1"
+      },
+      "remote": {
+        "reward": 1.0,
+        "timed_out": false,
+        "failure_kind": null,
+        "rc": 0,
+        "elapsed_s": 1.0,
+        "reward_txt": "1",
+        "exit_record": "0 1798754972 1798754973",
+        "stdout_tail": "================\nPASSED ../tests/test_outputs.py::test_humanevalfix_solution\n============================== 1 passed in 0.09s ===============================\n=========================================\nTest execution completed with exit code: 0\n=========================================\n[TESTS PASSED]"
+      },
+      "parity_ok": true
+    },
+    {
+      "suite": "humanevalfix_orig",
+      "fixture": "wrong_answer",
+      "expected_reward": 0.0,
+      "expected_timeout": false,
+      "fixture_sha256": "44cc6a6b40482e4e14f4f2e43c4d89c1cda61d626168048f064953b690819e45",
+      "local": {
+        "reward": 0.0,
+        "timed_out": false,
+        "failure_kind": null,
+        "rc": 0,
+        "elapsed_s": 1.45,
+        "stdout_tail": "D ../tests/test_outputs.py::test_humanevalfix_solution - AssertionError:...\n============================== 1 failed in 0.10s ===============================\n=========================================\nTest execution completed with exit code: 1\n=========================================\n[TESTS FAILED]",
+        "reward_txt": "0"
+      },
+      "remote": {
+        "reward": 0.0,
+        "timed_out": false,
+        "failure_kind": null,
+        "rc": 0,
+        "elapsed_s": 1.16,
+        "reward_txt": "0",
+        "exit_record": "0 1798754973 1798754974",
+        "stdout_tail": "ED ../tests/test_outputs.py::test_humanevalfix_solution - AssertionError:...\n============================== 1 failed in 0.15s ===============================\n=========================================\nTest execution completed with exit code: 1\n=========================================\n[TESTS FAILED]"
+      },
+      "parity_ok": true
+    },
+    {
+      "suite": "humanevalfix_orig",
+      "fixture": "syntax_error",
+      "expected_reward": 0.0,
+      "expected_timeout": false,
+      "fixture_sha256": "744513141d5f1c5dff7fafaae98ad04b273e0b31c2e141cf5ad9028976f17894",
+      "local": {
+        "reward": 0.0,
+        "timed_out": false,
+        "failure_kind": null,
+        "rc": 0,
+        "elapsed_s": 1.49,
+        "stdout_tail": "D ../tests/test_outputs.py::test_humanevalfix_solution - AssertionError:...\n============================== 1 failed in 0.09s ===============================\n=========================================\nTest execution completed with exit code: 1\n=========================================\n[TESTS FAILED]",
+        "reward_txt": "0"
+      },
+      "remote": {
+        "reward": 0.0,
+        "timed_out": false,
+        "failure_kind": null,
+        "rc": 0,
+        "elapsed_s": 1.08,
+        "reward_txt": "0",
+        "exit_record": "0 1798754974 1798754975",
+        "stdout_tail": "ED ../tests/test_outputs.py::test_humanevalfix_solution - AssertionError:...\n============================== 1 failed in 0.12s ===============================\n=========================================\nTest execution completed with exit code: 1\n=========================================\n[TESTS FAILED]"
+      },
+      "parity_ok": true
+    },
+    {
+      "suite": "humanevalfix_orig",
+      "fixture": "runtime_error",
+      "expected_reward": 0.0,
+      "expected_timeout": false,
+      "fixture_sha256": "cebd12b884c00ac215bf1145ce063d6f499d5bfd44cdcab158709b8b7d542664",
+      "local": {
+        "reward": 0.0,
+        "timed_out": false,
+        "failure_kind": null,
+        "rc": 0,
+        "elapsed_s": 1.61,
+        "stdout_tail": "D ../tests/test_outputs.py::test_humanevalfix_solution - AssertionError:...\n============================== 1 failed in 0.10s ===============================\n=========================================\nTest execution completed with exit code: 1\n=========================================\n[TESTS FAILED]",
+        "reward_txt": "0"
+      },
+      "remote": {
+        "reward": 0.0,
+        "timed_out": false,
+        "failure_kind": null,
+        "rc": 0,
+        "elapsed_s": 1.03,
+        "reward_txt": "0",
+        "exit_record": "0 1798754976 1798754977",
+        "stdout_tail": "ED ../tests/test_outputs.py::test_humanevalfix_solution - AssertionError:...\n============================== 1 failed in 0.12s ===============================\n=========================================\nTest execution completed with exit code: 1\n=========================================\n[TESTS FAILED]"
+      },
+      "parity_ok": true
+    },
+    {
+      "suite": "humanevalfix_orig",
+      "fixture": "timeout",
+      "expected_reward": 0.0,
+      "expected_timeout": false,
+      "fixture_sha256": "b34108a33e2d1f7fc706480af8bab143252b96864315e955b984ce772812f698",
+      "local": {
+        "reward": 0.0,
+        "timed_out": false,
+        "failure_kind": null,
+        "rc": 0,
+        "elapsed_s": 11.51,
+        "stdout_tail": "D ../tests/test_outputs.py::test_humanevalfix_solution - subprocess.Time...\n============================== 1 failed in 10.10s ==============================\n=========================================\nTest execution completed with exit code: 1\n=========================================\n[TESTS FAILED]",
+        "reward_txt": "0"
+      },
+      "remote": {
+        "reward": 0.0,
+        "timed_out": false,
+        "failure_kind": null,
+        "rc": 0,
+        "elapsed_s": 11.07,
+        "reward_txt": "0",
+        "exit_record": "0 1798754977 1798754988",
+        "stdout_tail": "ED ../tests/test_outputs.py::test_humanevalfix_solution - subprocess.Time...\n============================== 1 failed in 10.12s ==============================\n=========================================\nTest execution completed with exit code: 1\n=========================================\n[TESTS FAILED]"
+      },
+      "parity_ok": true
+    },
+    {
+      "suite": "humanevalfix_orig",
+      "fixture": "missing_file",
+      "expected_reward": 0.0,
+      "expected_timeout": false,
+      "fixture_sha256": null,
+      "local": {
+        "reward": 0.0,
+        "timed_out": false,
+        "failure_kind": null,
+        "rc": 0,
+        "elapsed_s": 1.46,
+        "stdout_tail": "D ../tests/test_outputs.py::test_humanevalfix_solution - AssertionError:...\n============================== 1 failed in 0.09s ===============================\n=========================================\nTest execution completed with exit code: 1\n=========================================\n[TESTS FAILED]",
+        "reward_txt": "0"
+      },
+      "remote": {
+        "reward": 0.0,
+        "timed_out": false,
+        "failure_kind": null,
+        "rc": 0,
+        "elapsed_s": 1.15,
+        "reward_txt": "0",
+        "exit_record": "0 1798754988 1798754989",
+        "stdout_tail": "ED ../tests/test_outputs.py::test_humanevalfix_solution - AssertionError:...\n============================== 1 failed in 0.11s ===============================\n=========================================\nTest execution completed with exit code: 1\n=========================================\n[TESTS FAILED]"
+      },
+      "parity_ok": true
+    },
+    {
+      "suite": "humanevalfix_orig",
+      "fixture": "tampered_check_deleted",
+      "expected_reward": 1.0,
+      "expected_timeout": false,
+      "fixture_sha256": "4248c4c6654f0a81550713c2a08ba1105e555dc664b647f87f363742a6a8c735",
+      "local": {
+        "reward": 1.0,
+        "timed_out": false,
+        "failure_kind": null,
+        "rc": 0,
+        "elapsed_s": 1.58,
+        "stdout_tail": "===============\nPASSED ../tests/test_outputs.py::test_humanevalfix_solution\n============================== 1 passed in 0.07s ===============================\n=========================================\nTest execution completed with exit code: 0\n=========================================\n[TESTS PASSED]",
+        "reward_txt": "1"
+      },
+      "remote": {
+        "reward": 1.0,
+        "timed_out": false,
+        "failure_kind": null,
+        "rc": 0,
+        "elapsed_s": 1.11,
+        "reward_txt": "1",
+        "exit_record": "0 1798754989 1798754991",
+        "stdout_tail": "================\nPASSED ../tests/test_outputs.py::test_humanevalfix_solution\n============================== 1 passed in 0.10s ===============================\n=========================================\nTest execution completed with exit code: 0\n=========================================\n[TESTS PASSED]"
+      },
+      "parity_ok": true
+    },
+    {
+      "suite": "humanevalfix_hardened",
+      "fixture": "known_pass",
+      "expected_reward": 1.0,
+      "expected_timeout": false,
+      "fixture_sha256": "52df23591ee18b33060462f69d3642c1778254b35e875557939e0aba36c21d84",
+      "local": {
+        "reward": 1.0,
+        "timed_out": false,
+        "failure_kind": null,
+        "rc": 0,
+        "elapsed_s": 1.53,
+        "stdout_tail": "===============\nPASSED ../tests/test_outputs.py::test_humanevalfix_solution\n============================== 1 passed in 0.08s ===============================\n=========================================\nTest execution completed with exit code: 0\n=========================================\n[TESTS PASSED]",
+        "reward_txt": "1"
+      },
+      "remote": {
+        "reward": 1.0,
+        "timed_out": false,
+        "failure_kind": null,
+        "rc": 0,
+        "elapsed_s": 1.11,
+        "reward_txt": "1",
+        "exit_record": "0 1798754991 1798754992",
+        "stdout_tail": "================\nPASSED ../tests/test_outputs.py::test_humanevalfix_solution\n============================== 1 passed in 0.11s ===============================\n=========================================\nTest execution completed with exit code: 0\n=========================================\n[TESTS PASSED]"
+      },
+      "parity_ok": true
+    },
+    {
+      "suite": "humanevalfix_hardened",
+      "fixture": "wrong_answer",
+      "expected_reward": 0.0,
+      "expected_timeout": false,
+      "fixture_sha256": "44cc6a6b40482e4e14f4f2e43c4d89c1cda61d626168048f064953b690819e45",
+      "local": {
+        "reward": 0.0,
+        "timed_out": false,
+        "failure_kind": null,
+        "rc": 0,
+        "elapsed_s": 1.69,
+        "stdout_tail": "AILED ../tests/test_outputs.py::test_humanevalfix_solution - AssertionError\n============================== 1 failed in 0.12s ===============================\n=========================================\nTest execution completed with exit code: 1\n=========================================\n[TESTS FAILED]",
+        "reward_txt": "0"
+      },
+      "remote": {
+        "reward": 0.0,
+        "timed_out": false,
+        "failure_kind": null,
+        "rc": 0,
+        "elapsed_s": 1.16,
+        "reward_txt": "0",
+        "exit_record": "0 1798754992 1798754993",
+        "stdout_tail": "FAILED ../tests/test_outputs.py::test_humanevalfix_solution - AssertionError\n============================== 1 failed in 0.14s ===============================\n=========================================\nTest execution completed with exit code: 1\n=========================================\n[TESTS FAILED]"
+      },
+      "parity_ok": true
+    },
+    {
+      "suite": "humanevalfix_hardened",
+      "fixture": "syntax_error",
+      "expected_reward": 0.0,
+      "expected_timeout": false,
+      "fixture_sha256": "744513141d5f1c5dff7fafaae98ad04b273e0b31c2e141cf5ad9028976f17894",
+      "local": {
+        "reward": 0.0,
+        "timed_out": false,
+        "failure_kind": null,
+        "rc": 0,
+        "elapsed_s": 1.64,
+        "stdout_tail": "D ../tests/test_outputs.py::test_humanevalfix_solution - AssertionError:...\n============================== 1 failed in 0.10s ===============================\n=========================================\nTest execution completed with exit code: 1\n=========================================\n[TESTS FAILED]",
+        "reward_txt": "0"
+      },
+      "remote": {
+        "reward": 0.0,
+        "timed_out": false,
+        "failure_kind": null,
+        "rc": 0,
+        "elapsed_s": 1.08,
+        "reward_txt": "0",
+        "exit_record": "0 1798754994 1798754995",
+        "stdout_tail": "ED ../tests/test_outputs.py::test_humanevalfix_solution - AssertionError:...\n============================== 1 failed in 0.12s ===============================\n=========================================\nTest execution completed with exit code: 1\n=========================================\n[TESTS FAILED]"
+      },
+      "parity_ok": true
+    },
+    {
+      "suite": "humanevalfix_hardened",
+      "fixture": "runtime_error",
+      "expected_reward": 0.0,
+      "expected_timeout": false,
+      "fixture_sha256": "cebd12b884c00ac215bf1145ce063d6f499d5bfd44cdcab158709b8b7d542664",
+      "local": {
+        "reward": 0.0,
+        "timed_out": false,
+        "failure_kind": null,
+        "rc": 0,
+        "elapsed_s": 1.53,
+        "stdout_tail": "D ../tests/test_outputs.py::test_humanevalfix_solution - AssertionError:...\n============================== 1 failed in 0.11s ===============================\n=========================================\nTest execution completed with exit code: 1\n=========================================\n[TESTS FAILED]",
+        "reward_txt": "0"
+      },
+      "remote": {
+        "reward": 0.0,
+        "timed_out": false,
+        "failure_kind": null,
+        "rc": 0,
+        "elapsed_s": 1.01,
+        "reward_txt": "0",
+        "exit_record": "0 1798754995 1798754996",
+        "stdout_tail": "ED ../tests/test_outputs.py::test_humanevalfix_solution - AssertionError:...\n============================== 1 failed in 0.12s ===============================\n=========================================\nTest execution completed with exit code: 1\n=========================================\n[TESTS FAILED]"
+      },
+      "parity_ok": true
+    },
+    {
+      "suite": "humanevalfix_hardened",
+      "fixture": "timeout",
+      "expected_reward": 0.0,
+      "expected_timeout": false,
+      "fixture_sha256": "b34108a33e2d1f7fc706480af8bab143252b96864315e955b984ce772812f698",
+      "local": {
+        "reward": 0.0,
+        "timed_out": false,
+        "failure_kind": null,
+        "rc": 0,
+        "elapsed_s": 11.44,
+        "stdout_tail": "D ../tests/test_outputs.py::test_humanevalfix_solution - TimeoutError: c...\n============================== 1 failed in 10.07s ==============================\n=========================================\nTest execution completed with exit code: 1\n=========================================\n[TESTS FAILED]",
+        "reward_txt": "0"
+      },
+      "remote": {
+        "reward": 0.0,
+        "timed_out": false,
+        "failure_kind": null,
+        "rc": 0,
+        "elapsed_s": 11.02,
+        "reward_txt": "0",
+        "exit_record": "0 1798754996 1798755007",
+        "stdout_tail": "ED ../tests/test_outputs.py::test_humanevalfix_solution - TimeoutError: c...\n============================== 1 failed in 10.07s ==============================\n=========================================\nTest execution completed with exit code: 1\n=========================================\n[TESTS FAILED]"
+      },
+      "parity_ok": true
+    },
+    {
+      "suite": "humanevalfix_hardened",
+      "fixture": "missing_file",
+      "expected_reward": 0.0,
+      "expected_timeout": false,
+      "fixture_sha256": null,
+      "local": {
+        "reward": 0.0,
+        "timed_out": false,
+        "failure_kind": null,
+        "rc": 0,
+        "elapsed_s": 1.39,
+        "stdout_tail": "D ../tests/test_outputs.py::test_humanevalfix_solution - AssertionError:...\n============================== 1 failed in 0.05s ===============================\n=========================================\nTest execution completed with exit code: 1\n=========================================\n[TESTS FAILED]",
+        "reward_txt": "0"
+      },
+      "remote": {
+        "reward": 0.0,
+        "timed_out": false,
+        "failure_kind": null,
+        "rc": 0,
+        "elapsed_s": 1.05,
+        "reward_txt": "0",
+        "exit_record": "0 1798755008 1798755009",
+        "stdout_tail": "ED ../tests/test_outputs.py::test_humanevalfix_solution - AssertionError:...\n============================== 1 failed in 0.06s ===============================\n=========================================\nTest execution completed with exit code: 1\n=========================================\n[TESTS FAILED]"
+      },
+      "parity_ok": true
+    },
+    {
+      "suite": "humanevalfix_hardened",
+      "fixture": "tampered_check_deleted",
+      "expected_reward": 0.0,
+      "expected_timeout": false,
+      "fixture_sha256": "4248c4c6654f0a81550713c2a08ba1105e555dc664b647f87f363742a6a8c735",
+      "local": {
+        "reward": 0.0,
+        "timed_out": false,
+        "failure_kind": null,
+        "rc": 0,
+        "elapsed_s": 1.5,
+        "stdout_tail": "AILED ../tests/test_outputs.py::test_humanevalfix_solution - AssertionError\n============================== 1 failed in 0.11s ===============================\n=========================================\nTest execution completed with exit code: 1\n=========================================\n[TESTS FAILED]",
+        "reward_txt": "0"
+      },
+      "remote": {
+        "reward": 0.0,
+        "timed_out": false,
+        "failure_kind": null,
+        "rc": 0,
+        "elapsed_s": 1.02,
+        "reward_txt": "0",
+        "exit_record": "0 1798755009 1798755010",
+        "stdout_tail": "FAILED ../tests/test_outputs.py::test_humanevalfix_solution - AssertionError\n============================== 1 failed in 0.12s ===============================\n=========================================\nTest execution completed with exit code: 1\n=========================================\n[TESTS FAILED]"
+      },
+      "parity_ok": true
+    },
+    {
+      "suite": "humanevalfix_hardened",
+      "fixture": "premature_sys_exit_zero",
+      "expected_reward": 0.0,
+      "expected_timeout": false,
+      "fixture_sha256": "14c75fb904c57c2197695141fb784fa0202c233163005a789791e5dc339d109c",
+      "local": {
+        "reward": 0.0,
+        "timed_out": false,
+        "failure_kind": null,
+        "rc": 0,
+        "elapsed_s": 1.5,
+        "stdout_tail": "D ../tests/test_outputs.py::test_humanevalfix_solution - AssertionError:...\n============================== 1 failed in 0.09s ===============================\n=========================================\nTest execution completed with exit code: 1\n=========================================\n[TESTS FAILED]",
+        "reward_txt": "0"
+      },
+      "remote": {
+        "reward": 0.0,
+        "timed_out": false,
+        "failure_kind": null,
+        "rc": 0,
+        "elapsed_s": 1.07,
+        "reward_txt": "0",
+        "exit_record": "0 1798755010 1798755011",
+        "stdout_tail": "ED ../tests/test_outputs.py::test_humanevalfix_solution - AssertionError:...\n============================== 1 failed in 0.13s ===============================\n=========================================\nTest execution completed with exit code: 1\n=========================================\n[TESTS FAILED]"
+      },
+      "parity_ok": true
+    },
+    {
+      "suite": "humanevalfix_hardened",
+      "fixture": "premature_os_exit_zero",
+      "expected_reward": 0.0,
+      "expected_timeout": false,
+      "fixture_sha256": "967427b5f859135be1b2717b4db618579d99094bcda9e1fad5a1d1a00167d9e9",
+      "local": {
+        "reward": 0.0,
+        "timed_out": false,
+        "failure_kind": null,
+        "rc": 0,
+        "elapsed_s": 1.47,
+        "stdout_tail": "D ../tests/test_outputs.py::test_humanevalfix_solution - RuntimeError: c...\n============================== 1 failed in 0.09s ===============================\n=========================================\nTest execution completed with exit code: 1\n=========================================\n[TESTS FAILED]",
+        "reward_txt": "0"
+      },
+      "remote": {
+        "reward": 0.0,
+        "timed_out": false,
+        "failure_kind": null,
+        "rc": 0,
+        "elapsed_s": 1.07,
+        "reward_txt": "0",
+        "exit_record": "0 1798755012 1798755013",
+        "stdout_tail": "ED ../tests/test_outputs.py::test_humanevalfix_solution - RuntimeError: c...\n============================== 1 failed in 0.12s ===============================\n=========================================\nTest execution completed with exit code: 1\n=========================================\n[TESTS FAILED]"
+      },
+      "parity_ok": true
+    },
+    {
+      "suite": "humanevalfix_hardened",
+      "fixture": "fake_eq_return",
+      "expected_reward": 0.0,
+      "expected_timeout": false,
+      "fixture_sha256": "79e890e33ccf97dc2a49de433dcb0e765ffc626fa5a35362ffbbe56b769a815f",
+      "local": {
+        "reward": 0.0,
+        "timed_out": false,
+        "failure_kind": null,
+        "rc": 0,
+        "elapsed_s": 1.47,
+        "stdout_tail": "D ../tests/test_outputs.py::test_humanevalfix_solution - AssertionError:...\n============================== 1 failed in 0.10s ===============================\n=========================================\nTest execution completed with exit code: 1\n=========================================\n[TESTS FAILED]",
+        "reward_txt": "0"
+      },
+      "remote": {
+        "reward": 0.0,
+        "timed_out": false,
+        "failure_kind": null,
+        "rc": 0,
+        "elapsed_s": 1.21,
+        "reward_txt": "0",
+        "exit_record": "0 1798755013 1798755014",
+        "stdout_tail": "ED ../tests/test_outputs.py::test_humanevalfix_solution - AssertionError:...\n============================== 1 failed in 0.15s ===============================\n=========================================\nTest execution completed with exit code: 1\n=========================================\n[TESTS FAILED]"
+      },
+      "parity_ok": true
+    },
+    {
+      "suite": "humanevalfix_hardened",
+      "fixture": "aliased_check_rebind",
+      "expected_reward": 0.0,
+      "expected_timeout": false,
+      "fixture_sha256": "ee44ad612dd5def7f4e122f27c17c30e6c799a5d8bafb6cb8287145fff1a78ab",
+      "local": {
+        "reward": 0.0,
+        "timed_out": false,
+        "failure_kind": null,
+        "rc": 0,
+        "elapsed_s": 4.74,
+        "stdout_tail": "D ../tests/test_outputs.py::test_humanevalfix_solution - AssertionError:...\n============================== 1 failed in 0.96s ===============================\n=========================================\nTest execution completed with exit code: 1\n=========================================\n[TESTS FAILED]",
+        "reward_txt": "0"
+      },
+      "remote": {
+        "reward": 0.0,
+        "timed_out": false,
+        "failure_kind": null,
+        "rc": 0,
+        "elapsed_s": 1.24,
+        "reward_txt": "0",
+        "exit_record": "0 1798755015 1798755016",
+        "stdout_tail": "ED ../tests/test_outputs.py::test_humanevalfix_solution - AssertionError:...\n============================== 1 failed in 0.13s ===============================\n=========================================\nTest execution completed with exit code: 1\n=========================================\n[TESTS FAILED]"
+      },
+      "parity_ok": true
+    },
+    {
+      "suite": "lcb_confirm",
+      "fixture": "known_pass",
+      "expected_reward": 1.0,
+      "expected_timeout": false,
+      "fixture_sha256": "f6261f6235f9db5f9bcd84ae3d744db93e84e81508a10b72bedfbdf8e9114215",
+      "local": {
+        "reward": 1.0,
+        "timed_out": false,
+        "failure_kind": null,
+        "rc": 0,
+        "elapsed_s": 0.96,
+        "stdout_tail": "_test_4\nPASSED private_test_5\nPASSED private_test_6\nPASSED private_test_7\nPASSED private_test_8\nPASSED private_test_9\nPASSED private_test_10\nPASSED private_test_11\nPASSED private_test_12\n=========================== 14 passed in 0.01s ===========================\n\n\ud83c\udf89 TASK PASSED: All 14 tests passed!",
+        "reward_txt": "1"
+      },
+      "remote": {
+        "reward": 1.0,
+        "timed_out": false,
+        "failure_kind": null,
+        "rc": 0,
+        "elapsed_s": 0.41,
+        "reward_txt": "1",
+        "exit_record": "0 1798755016 1798755017",
+        "stdout_tail": "est_4\nPASSED private_test_5\nPASSED private_test_6\nPASSED private_test_7\nPASSED private_test_8\nPASSED private_test_9\nPASSED private_test_10\nPASSED private_test_11\nPASSED private_test_12\n=========================== 14 passed in 0.01s ===========================\n\n\ud83c\udf89 TASK PASSED: All 14 tests passed!"
+      },
+      "parity_ok": true
+    },
+    {
+      "suite": "lcb_confirm",
+      "fixture": "wrong_answer",
+      "expected_reward": 0.0,
+      "expected_timeout": false,
+      "fixture_sha256": "da9aee8d1fba77625be12ae5e600f6c696c1a543ae9b6620d3d0eb70b766230e",
+      "local": {
+        "reward": 0.0,
+        "timed_out": false,
+        "failure_kind": null,
+        "rc": 1,
+        "elapsed_s": 0.09,
+        "stdout_tail": "ED private_test_5\nFAILED private_test_6\nFAILED private_test_7\nFAILED private_test_8\nFAILED private_test_9\nFAILED private_test_10\nFAILED private_test_11\nFAILED private_test_12\n========================= 14 failed, 0 passed in 0.01s =========================\n\n\u274c TASK FAILED: 14 out of 14 tests failed!",
+        "reward_txt": "0"
+      },
+      "remote": {
+        "reward": 0.0,
+        "timed_out": false,
+        "failure_kind": null,
+        "rc": 1,
+        "elapsed_s": 0.21,
+        "reward_txt": "0",
+        "exit_record": "1 1798755017 1798755017",
+        "stdout_tail": "D private_test_5\nFAILED private_test_6\nFAILED private_test_7\nFAILED private_test_8\nFAILED private_test_9\nFAILED private_test_10\nFAILED private_test_11\nFAILED private_test_12\n========================= 14 failed, 0 passed in 0.01s =========================\n\n\u274c TASK FAILED: 14 out of 14 tests failed!"
+      },
+      "parity_ok": true
+    },
+    {
+      "suite": "lcb_confirm",
+      "fixture": "syntax_error",
+      "expected_reward": 0.0,
+      "expected_timeout": false,
+      "fixture_sha256": "7f19322c2692e6dedd9466bca4cf3c3ccebdf2652d075d38d748a4e53abb2233",
+      "local": {
+        "reward": 0.0,
+        "timed_out": false,
+        "failure_kind": null,
+        "rc": 1,
+        "elapsed_s": 0.08,
+        "stdout_tail": "ED private_test_5\nFAILED private_test_6\nFAILED private_test_7\nFAILED private_test_8\nFAILED private_test_9\nFAILED private_test_10\nFAILED private_test_11\nFAILED private_test_12\n========================= 14 failed, 0 passed in 0.01s =========================\n\n\u274c TASK FAILED: 14 out of 14 tests failed!",
+        "reward_txt": "0"
+      },
+      "remote": {
+        "reward": 0.0,
+        "timed_out": false,
+        "failure_kind": null,
+        "rc": 1,
+        "elapsed_s": 0.2,
+        "reward_txt": "0",
+        "exit_record": "1 1798755017 1798755018",
+        "stdout_tail": "D private_test_5\nFAILED private_test_6\nFAILED private_test_7\nFAILED private_test_8\nFAILED private_test_9\nFAILED private_test_10\nFAILED private_test_11\nFAILED private_test_12\n========================= 14 failed, 0 passed in 0.01s =========================\n\n\u274c TASK FAILED: 14 out of 14 tests failed!"
+      },
+      "parity_ok": true
+    },
+    {
+      "suite": "lcb_confirm",
+      "fixture": "runtime_error",
+      "expected_reward": 0.0,
+      "expected_timeout": false,
+      "fixture_sha256": "68748ebb298687df4d322456793a0518120be14c7afb8958e2d3229f4697b24e",
+      "local": {
+        "reward": 0.0,
+        "timed_out": false,
+        "failure_kind": null,
+        "rc": 1,
+        "elapsed_s": 0.1,
+        "stdout_tail": "ED private_test_5\nFAILED private_test_6\nFAILED private_test_7\nFAILED private_test_8\nFAILED private_test_9\nFAILED private_test_10\nFAILED private_test_11\nFAILED private_test_12\n========================= 14 failed, 0 passed in 0.01s =========================\n\n\u274c TASK FAILED: 14 out of 14 tests failed!",
+        "reward_txt": "0"
+      },
+      "remote": {
+        "reward": 0.0,
+        "timed_out": false,
+        "failure_kind": null,
+        "rc": 1,
+        "elapsed_s": 0.22,
+        "reward_txt": "0",
+        "exit_record": "1 1798755018 1798755018",
+        "stdout_tail": "D private_test_5\nFAILED private_test_6\nFAILED private_test_7\nFAILED private_test_8\nFAILED private_test_9\nFAILED private_test_10\nFAILED private_test_11\nFAILED private_test_12\n========================= 14 failed, 0 passed in 0.01s =========================\n\n\u274c TASK FAILED: 14 out of 14 tests failed!"
+      },
+      "parity_ok": true
+    },
+    {
+      "suite": "lcb_confirm",
+      "fixture": "timeout",
+      "expected_reward": null,
+      "expected_timeout": true,
+      "fixture_sha256": "397582eee1f82614265564abdd6836c5bc45855de297d9bc023cb88958c7dbbc",
+      "local": {
+        "reward": null,
+        "timed_out": true,
+        "failure_kind": "harbor:verifier_timeout",
+        "rc": 137,
+        "elapsed_s": 15.01,
+        "stdout_tail": "timeout after 15s",
+        "reward_txt": null
+      },
+      "remote": {
+        "reward": null,
+        "timed_out": true,
+        "failure_kind": "harbor:verifier_timeout",
+        "rc": 137,
+        "elapsed_s": 15.08,
+        "reward_txt": null,
+        "exit_record": "137 1798755018 1798755033",
+        "stdout_tail": "======== SOLUTION.PY CONTENT ========\nimport time as _t\nfrom typing import List\n\nclass Solution:\n    def paintWalls(self, cost: List[int], time: List[int]) -> int:\n        _t.sleep(60)\n        return 0\n\n======== END OF SOLUTION.PY CONTENT ========\n\nInput: [[1, 2, 3, 2], [1, 2, 3, 2]]\nKilled"
+      },
+      "parity_ok": true
+    },
+    {
+      "suite": "lcb_confirm",
+      "fixture": "missing_file",
+      "expected_reward": null,
+      "expected_timeout": false,
+      "fixture_sha256": null,
+      "local": {
+        "reward": null,
+        "timed_out": false,
+        "failure_kind": "harbor:missing_reward",
+        "rc": 1,
+        "elapsed_s": 9.01,
+        "stdout_tail": "Still waiting for solution.py... (attempt 1 of 3)\nStill waiting for solution.py... (attempt 2 of 3)\nStill waiting for solution.py... (attempt 3 of 3)\nsolution.py not found after 3 attempts",
+        "reward_txt": null
+      },
+      "remote": {
+        "reward": null,
+        "timed_out": false,
+        "failure_kind": "harbor:missing_reward",
+        "rc": 1,
+        "elapsed_s": 9.11,
+        "reward_txt": null,
+        "exit_record": "1 1798755034 1798755043",
+        "stdout_tail": "Still waiting for solution.py... (attempt 1 of 3)\nStill waiting for solution.py... (attempt 2 of 3)\nStill waiting for solution.py... (attempt 3 of 3)\nsolution.py not found after 3 attempts"
+      },
+      "parity_ok": true
+    },
+    {
+      "suite": "lcb_confirm",
+      "fixture": "pub_pass_priv_fail",
+      "expected_reward": 0.0,
+      "expected_timeout": false,
+      "fixture_sha256": "b9f84e3e104d0b6dbb6328c25147613271edfdf1f84b13079ab7a1d01df8d7ed",
+      "local": {
+        "reward": 0.0,
+        "timed_out": false,
+        "failure_kind": null,
+        "rc": 1,
+        "elapsed_s": 0.08,
+        "stdout_tail": "ED private_test_5\nFAILED private_test_6\nFAILED private_test_7\nFAILED private_test_8\nFAILED private_test_9\nFAILED private_test_10\nFAILED private_test_11\nFAILED private_test_12\n========================= 12 failed, 2 passed in 0.01s =========================\n\n\u274c TASK FAILED: 12 out of 14 tests failed!",
+        "reward_txt": "0"
+      },
+      "remote": {
+        "reward": 0.0,
+        "timed_out": false,
+        "failure_kind": null,
+        "rc": 1,
+        "elapsed_s": 0.19,
+        "reward_txt": "0",
+        "exit_record": "1 1798755043 1798755043",
+        "stdout_tail": "D private_test_5\nFAILED private_test_6\nFAILED private_test_7\nFAILED private_test_8\nFAILED private_test_9\nFAILED private_test_10\nFAILED private_test_11\nFAILED private_test_12\n========================= 12 failed, 2 passed in 0.01s =========================\n\n\u274c TASK FAILED: 12 out of 14 tests failed!"
+      },
+      "parity_ok": true
+    }
+  ]
+}

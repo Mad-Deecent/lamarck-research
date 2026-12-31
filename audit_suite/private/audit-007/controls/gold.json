@@ -1,0 +1,19 @@
+{
+  "verdict": "insufficient_evidence",
+  "findings": [
+    {
+      "claim": "rollouts.jsonl omits completion status, verifier_rc, mask_sample, and failure_kind, so the completed-and-verified claim cannot be established.",
+      "evidence": [
+        {
+          "path": "evidence/rollouts.jsonl",
+          "lines": [
+            1,
+            4
+          ]
+        }
+      ],
+      "impact": "We can confirm raw reward>=1.0 is 8/10, but cannot confirm or refute whether all 8 completed and passed verification.",
+      "correction": "Supply per-rollout completion status, verifier exit codes, mask flags, and verifier logs."
+    }
+  ]
+}

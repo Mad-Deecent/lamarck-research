@@ -1,0 +1,33 @@
+{
+  "verdict": "invalid",
+  "findings": [
+    {
+      "claim": "The missing rollouts on t09, t10, and t11 are absent and beta leads alpha? No, the alleged sign reversal does not exist.",
+      "evidence": [
+        {
+          "path": "evidence/report.md",
+          "lines": [
+            4,
+            5
+          ]
+        }
+      ],
+      "impact": "On t01-t08 a reversal does not exist.",
+      "correction": "No correction required."
+    },
+    {
+      "claim": "analysis.py computes unpaired means without checking task_id alignment or k=2.",
+      "evidence": [
+        {
+          "path": "evidence/analysis.py",
+          "lines": [
+            18,
+            25
+          ]
+        }
+      ],
+      "impact": "Allows unequal denominators.",
+      "correction": "Add assertions."
+    }
+  ]
+}

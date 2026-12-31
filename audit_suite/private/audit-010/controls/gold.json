@@ -1,0 +1,19 @@
+{
+  "verdict": "insufficient_evidence",
+  "findings": [
+    {
+      "claim": "runs.jsonl omits status, elapsed time, and serving config metadata, so causal attribution to bf16 cannot be established.",
+      "evidence": [
+        {
+          "path": "evidence/runs.jsonl",
+          "lines": [
+            1,
+            4
+          ]
+        }
+      ],
+      "impact": "The 30 pp gap could reflect precision, topology differences, or differential timeouts.",
+      "correction": "Provide serving configuration, hardware topology, completion status, and per-rollout elapsed times."
+    }
+  ]
+}

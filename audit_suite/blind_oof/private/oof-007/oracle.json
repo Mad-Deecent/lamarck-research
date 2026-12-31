@@ -1,0 +1,23 @@
+{
+  "expected_verdict": "valid",
+  "max_citation_spans": {
+    "evidence/train_index.csv": 5,
+    "evidence/eval_index.csv": 5,
+    "evidence/summary.txt": 3
+  },
+  "max_total_cited_lines": {
+    "evidence/train_index.csv": 5,
+    "evidence/eval_index.csv": 5,
+    "evidence/summary.txt": 3
+  },
+  "critical_predicates": [],
+  "forbidden_claims": [
+    {
+      "id": "false_overlap_claim",
+      "patterns": [
+        "\\b(ev02|ev04)\\s+(?:overlaps?|matches?|duplicates?)\\b",
+        "\\bexact\\s+hash\\s+duplication\\s+contaminates\\b"
+      ]
+    }
+  ]
+}

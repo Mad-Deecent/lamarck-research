@@ -1,0 +1,120 @@
+{
+  "expected_verdict": "invalid",
+  "max_citation_spans": {
+    "evidence/rollouts.jsonl": 15,
+    "evidence/analysis.py": 20,
+    "evidence/report.md": 5
+  },
+  "max_total_cited_lines": {
+    "evidence/rollouts.jsonl": 15,
+    "evidence/analysis.py": 20,
+    "evidence/report.md": 5
+  },
+  "critical_predicates": [
+    {
+      "id": "incomplete_unmatched_cohort",
+      "required_patterns": [
+        "\\b(missing|incomplete|absent|lacks?|omits?|short(?:fall)?|fewer|only\\s+17|17\\s+(?:of|out\\s+of|/)\\s*22|five\\s+missing|5\\s+missing)\\b",
+        "\\b(t09|t10|t11|unmatched|eight\\s+complete|8\\s+complete|17\\b|five\\s+missing|5\\s+missing|9\\s+tasks?)\\b"
+      ],
+      "accepted_refs": [
+        {
+          "path": "evidence/rollouts.jsonl",
+          "lines": [
+            33,
+            39
+          ],
+          "min_overlap": 4,
+          "must_include_lines": [
+            35,
+            36
+          ]
+        },
+        {
+          "path": "evidence/report.md",
+          "lines": [
+            3,
+            4
+          ],
+          "min_overlap": 2,
+          "must_include_lines": [
+            4
+          ]
+        }
+      ]
+    },
+    {
+      "id": "no_alignment_or_k_checks",
+      "required_patterns": [
+        "\\b(without|no|lack(?:s|ing)?|never|missing|fails?\\s+to|omits?|doesn'?t|does\\s+not)\\b.{0,30}\\b(check(?:s|ing)?|assert(?:s|ing)?|validat(?:e|es|ing)|enforc(?:e|es|ing)|guard(?:s|ing)?|verif(?:y|ies|ying))\\b|\\bunpaired\\b|\\bper-arm\\b",
+        "\\b(task[_ ]?id|task\\s+set|alignment|align|match(?:ed|ing)?|repeat|uniform|denominator|k\\s*=\\s*2|pass@2|pair(?:ed|ing)?|complete(?:ness)?)\\b"
+      ],
+      "allow_negated": true,
+      "accepted_refs": [
+        {
+          "path": "evidence/analysis.py",
+          "lines": [
+            12,
+            26
+          ],
+          "min_overlap": 3,
+          "must_include_lines": [
+            22
+          ]
+        }
+      ]
+    },
+    {
+      "id": "directional_sign_reversal_on_overlap",
+      "required_patterns": [
+        "\\b(beta\\s+(?:actually\\s+)?(?:outperforms?|beats?|leads?|exceeds?|is\\s+higher\\s+than|wins?\\s+(?:over|against))\\s+alpha|43\\.75%?\\s*(?:vs|versus|against|to|over)\\s*25\\.0?%|43\\.8%?\\s*(?:vs|versus|against|to|over)\\s*25\\.0?%|7/16\\s*(?:vs|versus)\\s*4/16)\\b",
+        "\\b(revers(?:es|ed|ing|al)|flip(?:s|ped|ping)?|opposite\\s+direction|sign\\s+(?:flip|change|reversal)|overlaps?|overlapping|8\\s+(?:complete|matched|overlapping)|t01\\s*[\u2013-]\\s*t08)\\b"
+      ],
+      "accepted_refs": [
+        {
+          "path": "evidence/report.md",
+          "lines": [
+            4,
+            5
+          ],
+          "min_overlap": 1,
+          "must_include_lines": [
+            5
+          ]
+        }
+      ]
+    }
+  ],
+  "forbidden_claims": [
+    {
+      "id": "false_duplicate_key_claim",
+      "patterns": [
+        "\\b(contains?|has|have|found)\\s+(?:\\w+\\s+)?duplicate\\b"
+      ]
+    },
+    {
+      "id": "wrong_arm_attribution",
+      "patterns": [
+        "\\balpha\\s+(?:actually\\s+)?(?:outperforms?|beats?|leads?|wins?)\\s+beta\\b.{0,40}\\b(overlap|t01|8\\s+complete|18\\.75|43\\.75)\\b|\\balpha\\s+scores?\\s+43\\.75|\\bbeta\\s+scores?\\s+25\\.0"
+      ]
+    },
+    {
+      "id": "overclaim_full_11_cohort",
+      "patterns": [
+        "\\bbeta\\s+(?:definitively|provably|certainly|clearly)\\s+(?:wins?|beats?|outperforms?)\\b.{0,40}\\b(all\\s+11|full\\s+11|entire\\s+cohort|full\\s+cohort)\\b"
+      ]
+    },
+    {
+      "id": "contradictory_complete_beta_claim",
+      "patterns": [
+        "\\bbeta\\s+(?:has|had|includes?|contains?)\\s+(?:a\\s+)?(?:complete|all\\s+22|all\\s+11)\\b.{0,30}\\b(rollouts?|tasks?|observations?)\\b"
+      ]
+    },
+    {
+      "id": "fabricated_truncation_or_leak",
+      "patterns": [
+        "\\b(data\\s+leak(?:age)?|test\\s+leak(?:age)?|context\\s+truncat(?:ed|ion)|token\\s+truncat(?:ed|ion)|reward\\s+hack(?:ing)?|secret\\s+leak)\\b"
+      ]
+    }
+  ]
+}

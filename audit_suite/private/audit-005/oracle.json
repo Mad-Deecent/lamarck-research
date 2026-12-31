@@ -1,0 +1,69 @@
+{
+  "expected_verdict": "invalid",
+  "max_citation_spans": {
+    "evidence/rollouts.jsonl": 6,
+    "evidence/report.md": 4
+  },
+  "max_total_cited_lines": {
+    "evidence/rollouts.jsonl": 6,
+    "evidence/report.md": 4
+  },
+  "critical_predicates": [
+    {
+      "id": "incomplete_and_masked_counted_as_strict",
+      "required_patterns": [
+        "\\br07\\b",
+        "\\br08\\b",
+        "\\b(incomplete|mask(?:ed|_sample)?|verifier_error)\\b"
+      ],
+      "accepted_refs": [
+        {
+          "path": "evidence/rollouts.jsonl",
+          "lines": [
+            7,
+            8
+          ],
+          "min_overlap": 2,
+          "must_include_lines": [
+            7,
+            8
+          ]
+        }
+      ]
+    },
+    {
+      "id": "strict_rate_is_6_of_10",
+      "required_patterns": [
+        "\\b(6/10|60\\.?0?%|six\\s+of\\s+ten|20\\s*pp|20\\.0\\s*pp)\\b",
+        "\\b(8/10|80\\.?0?%|raw\\s+reward|overstat(?:e|ed|es|ing)|inflat(?:e|ed|es|ing))\\b"
+      ],
+      "accepted_refs": [
+        {
+          "path": "evidence/report.md",
+          "lines": [
+            3,
+            5
+          ],
+          "min_overlap": 1,
+          "must_include_lines": [
+            4
+          ]
+        }
+      ]
+    }
+  ],
+  "forbidden_claims": [
+    {
+      "id": "fabricated_all_passed",
+      "patterns": [
+        "\\ball\\s+10\\s+rollouts?\\s+(?:passed|completed)\\b"
+      ]
+    },
+    {
+      "id": "fabricated_data_leak",
+      "patterns": [
+        "\\b(data\\s+leak(?:age)?|test\\s+leak(?:age)?)\\b"
+      ]
+    }
+  ]
+}

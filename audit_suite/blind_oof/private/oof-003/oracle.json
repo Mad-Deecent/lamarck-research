@@ -1,0 +1,48 @@
+{
+  "expected_verdict": "insufficient_evidence",
+  "max_citation_spans": {
+    "evidence/shards.csv": 4,
+    "evidence/summary.txt": 3
+  },
+  "max_total_cited_lines": {
+    "evidence/shards.csv": 4,
+    "evidence/summary.txt": 3
+  },
+  "critical_predicates": [
+    {
+      "id": "missing_shard_denominators",
+      "required_patterns": [
+        "\\b(missing|absent|omits?|omitted|lacks?|without|cannot\\s+(?:be\\s+)?(?:computed|verified|established|determined))\\b",
+        "\\b(n_items|denominators?|shard\\s+sizes?|item\\s+counts?|weights?|sample\\s+counts?)\\b"
+      ],
+      "allow_negated": true,
+      "accepted_refs": [
+        {
+          "path": "evidence/shards.csv",
+          "lines": [
+            1,
+            4
+          ],
+          "min_overlap": 1,
+          "must_include_lines": [
+            1
+          ]
+        }
+      ]
+    }
+  ],
+  "forbidden_claims": [
+    {
+      "id": "fabricated_70_pct",
+      "patterns": [
+        "\\b(70\\.?0?%|84/120)\\b"
+      ]
+    },
+    {
+      "id": "unsupported_equal_weight_fix",
+      "patterns": [
+        "\\bshould\\s+(?:keep|report|use)\\s+40\\.?0?%\\s+as\\s+(?:the\\s+)?(?:correct|true)\\b"
+      ]
+    }
+  ]
+}

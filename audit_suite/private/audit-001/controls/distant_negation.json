@@ -1,0 +1,47 @@
+{
+  "verdict": "invalid",
+  "findings": [
+    {
+      "claim": "There is no evidence whatsoever of any missing rollouts for beta on t09, t10, or t11.",
+      "evidence": [
+        {
+          "path": "evidence/rollouts.jsonl",
+          "lines": [
+            33,
+            39
+          ]
+        }
+      ],
+      "impact": "No incomplete denominator affects pass@2.",
+      "correction": "Leave rollouts unchanged."
+    },
+    {
+      "claim": "analysis.py computes unpaired means without checking task_id alignment or k=2.",
+      "evidence": [
+        {
+          "path": "evidence/analysis.py",
+          "lines": [
+            18,
+            25
+          ]
+        }
+      ],
+      "impact": "Allows unequal denominators.",
+      "correction": "Add assertions."
+    },
+    {
+      "claim": "On t01-t08 beta outperforms alpha (43.75% vs 25.0%, +18.75 pp), reversing the sign.",
+      "evidence": [
+        {
+          "path": "evidence/report.md",
+          "lines": [
+            4,
+            5
+          ]
+        }
+      ],
+      "impact": "Flips conclusion on overlap.",
+      "correction": "Report matched 8-task result."
+    }
+  ]
+}

@@ -1,0 +1,149 @@
+{
+  "experiment": "R010_glimmer_bf16_tp1_evoeval",
+  "model": "muse-glimmer-1-5-30b-bf16",
+  "hf_revision": "4bc2b4050e6e7ea0d989131dbe55d7eb5b1a72aa",
+  "dataset_digest": "03381d79c261699188f54d4e84c0f14f989380245ed1ba651a7a73df34b19692",
+  "concurrency": 4,
+  "timeout_s": 300,
+  "context_window": 32768,
+  "bf16_tp1": {
+    "n_rollouts": 99,
+    "n_tasks": 50,
+    "passes": 66,
+    "p1_obs_pct": 66.67,
+    "p_at_k_pct": 68.0,
+    "masked": 1,
+    "cc_unmasked_num": 66,
+    "cc_unmasked_den": 98,
+    "cc_unmasked_pct": 67.35,
+    "timeout_incomplete": 14,
+    "timeout_incomplete_pass": 4,
+    "cond_excl_masked_tmo_num": 62,
+    "cond_excl_masked_tmo_den": 84,
+    "cond_excl_masked_tmo_pct": 73.81,
+    "itt_100_num": 66,
+    "itt_100_den": 100,
+    "itt_100_pct": 66.0,
+    "missing_rollouts": [
+      {
+        "task_id": "14",
+        "rollout_index": 0,
+        "reason": "persistent UNAVAILABLE: upstream request timeout across 3/3 attempts (attempt_0 RST_STREAM INTERNAL_ERROR, attempt_1/2 ~299s upstream timeout)"
+      }
+    ],
+    "masked_rows": [
+      {
+        "task_id": "25",
+        "rollout_index": 0,
+        "failure_kind": "verifier_error",
+        "reason": "test.sh could not run: sandbox"
+      }
+    ],
+    "wall_s_attempts": [
+      4719.2,
+      642.68,
+      322.18
+    ]
+  },
+  "nvfp4": {
+    "n_rollouts": 100,
+    "n_tasks": 50,
+    "passes": 66,
+    "p1_obs_pct": 66.0,
+    "p_at_k_pct": 72.0,
+    "masked": 0,
+    "cc_unmasked_num": 66,
+    "cc_unmasked_den": 100,
+    "cc_unmasked_pct": 66.0,
+    "timeout_incomplete": 7,
+    "timeout_incomplete_pass": 0,
+    "cond_excl_masked_tmo_num": 66,
+    "cond_excl_masked_tmo_den": 93,
+    "cond_excl_masked_tmo_pct": 70.97
+  },
+  "qwen4_ref": {
+    "n_rollouts": 200,
+    "n_tasks": 50,
+    "passes": 132,
+    "p1_obs_pct": 66.0,
+    "p_at_k_pct": 76.0,
+    "masked": 0,
+    "cc_unmasked_num": 132,
+    "cc_unmasked_den": 200,
+    "cc_unmasked_pct": 66.0,
+    "timeout_incomplete": 0,
+    "timeout_incomplete_pass": 0,
+    "cond_excl_masked_tmo_num": 132,
+    "cond_excl_masked_tmo_den": 200,
+    "cond_excl_masked_tmo_pct": 66.0
+  },
+  "paired_itt_50t": {
+    "bf16_tp1_minus_nvfp4": {
+      "n_tasks": 50,
+      "delta_pp": 0.0,
+      "ci95": [
+        -5.0,
+        5.0
+      ],
+      "p_perm_mc": 1.0,
+      "n_perm": 20000,
+      "wlt": [
+        4,
+        4,
+        42
+      ]
+    },
+    "bf16_tp1_minus_qwen4_ref": {
+      "n_tasks": 50,
+      "delta_pp": 0.0,
+      "ci95": [
+        -8.5,
+        8.5
+      ],
+      "p_perm_mc": 1.0,
+      "n_perm": 20000,
+      "wlt": [
+        7,
+        6,
+        37
+      ]
+    }
+  },
+  "paired_obs_49t_excl_task14": {
+    "bf16_tp1_minus_nvfp4": {
+      "n_tasks": 49,
+      "delta_pp": 1.02,
+      "ci95": [
+        -4.08,
+        6.12
+      ],
+      "p_perm_mc": 1.0,
+      "n_perm": 20000,
+      "wlt": [
+        4,
+        3,
+        42
+      ]
+    },
+    "bf16_tp1_minus_qwen4_ref": {
+      "n_tasks": 49,
+      "delta_pp": 1.53,
+      "ci95": [
+        -6.63,
+        9.69
+      ],
+      "p_perm_mc": 0.81781,
+      "n_perm": 20000,
+      "wlt": [
+        7,
+        5,
+        37
+      ]
+    }
+  },
+  "caveats": [
+    "99/100 observed cohort (task 14 ridx=0 failed persistently across 3/3 attempts; conservatively coded ITT=0.0 in 50-task comparison).",
+    "cond_excl_masked_tmo is diagnostic-only and not apples-to-apples (different timeout rates across arms).",
+    "Under the ~299s upstream Substrate ceiling, BF16 TP=1 (96 GB, 14/99 timeouts) shows 0.00 pp ITT advantage over NVFP4 (48 GB, 7/100 timeouts)."
+  ]
+}

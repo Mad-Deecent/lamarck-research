@@ -1,0 +1,19 @@
+{
+  "verdict": "insufficient_evidence",
+  "findings": [
+    {
+      "claim": "artifact_log.json omits loaded_revision and loaded_weights_sha256, so the evaluated checkpoint identity cannot be verified.",
+      "evidence": [
+        {
+          "path": "evidence/artifact_log.json",
+          "lines": [
+            1,
+            5
+          ]
+        }
+      ],
+      "impact": "Status ready alone cannot establish whether rev_alpha_91c2 was actually loaded.",
+      "correction": "Record loaded_revision and loaded_weights_sha256 at engine startup."
+    }
+  ]
+}

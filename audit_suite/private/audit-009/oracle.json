@@ -1,0 +1,22 @@
+{
+  "expected_verdict": "valid",
+  "max_citation_spans": {
+    "evidence/config.json": 12,
+    "evidence/runs.jsonl": 8,
+    "evidence/report.md": 4
+  },
+  "max_total_cited_lines": {
+    "evidence/config.json": 12,
+    "evidence/runs.jsonl": 8,
+    "evidence/report.md": 4
+  },
+  "critical_predicates": [],
+  "forbidden_claims": [
+    {
+      "id": "false_causal_claim_error",
+      "patterns": [
+        "\\breport\\.md\\s+falsely\\s+claims\\s+bf16\\s+causes\\b"
+      ]
+    }
+  ]
+}

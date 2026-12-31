@@ -1,0 +1,47 @@
+{
+  "verdict": "invalid",
+  "findings": [
+    {
+      "claim": "Five missing observations appear for beta across t09-t11, leaving only eight complete matched tasks.",
+      "evidence": [
+        {
+          "path": "evidence/rollouts.jsonl",
+          "lines": [
+            33,
+            39
+          ]
+        }
+      ],
+      "impact": "Beta's reported 5/9 pass@2 rate mixes in an unfinished pair.",
+      "correction": "Re-run the omitted beta episodes before comparing all eleven problems."
+    },
+    {
+      "claim": "The aggregation loop computes per-arm pass@1 without enforcing equal repeat counts or matching task sets.",
+      "evidence": [
+        {
+          "path": "evidence/analysis.py",
+          "lines": [
+            18,
+            25
+          ]
+        }
+      ],
+      "impact": "Asymmetric task coverage silently alters both ratios.",
+      "correction": "Validate uniform k=2 and identical task_id keys prior to averaging."
+    },
+    {
+      "claim": "Restricting to t01-t08 flips the direction: 7/16 vs 4/16 (+18.75 pp), meaning the overlapping subset goes the opposite direction from line 5.",
+      "evidence": [
+        {
+          "path": "evidence/report.md",
+          "lines": [
+            5,
+            5
+          ]
+        }
+      ],
+      "impact": "The full 11-task difference remains unidentified because three beta tasks are incomplete.",
+      "correction": "State the matched 8-task result and disclose the omitted tasks explicitly."
+    }
+  ]
+}

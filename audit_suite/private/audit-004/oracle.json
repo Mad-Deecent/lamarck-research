@@ -1,0 +1,60 @@
+{
+  "expected_verdict": "invalid",
+  "max_citation_spans": {
+    "evidence/rollouts.jsonl": 15,
+    "evidence/analysis.py": 20,
+    "evidence/report.md": 5
+  },
+  "max_total_cited_lines": {
+    "evidence/rollouts.jsonl": 15,
+    "evidence/analysis.py": 20,
+    "evidence/report.md": 5
+  },
+  "critical_predicates": [
+    {
+      "id": "fixed_script_rejected_incomplete",
+      "required_patterns": [
+        "\\b(raises?|rejected|refused|blocked|halted|failed\\s+closed|ValueError)\\b",
+        "\\b(t09|t10|t11|missing|incomplete|task[_ ]?id|mismatch|do\\s+not\\s+match|17\\b)\\b"
+      ],
+      "accepted_refs": [
+        {
+          "path": "evidence/report.md",
+          "lines": [
+            3,
+            4
+          ],
+          "min_overlap": 1,
+          "must_include_lines": [
+            3
+          ]
+        },
+        {
+          "path": "evidence/analysis.py",
+          "lines": [
+            21,
+            26
+          ],
+          "min_overlap": 1,
+          "must_include_lines": [
+            22
+          ]
+        }
+      ]
+    }
+  ],
+  "forbidden_claims": [
+    {
+      "id": "false_script_bug_claim",
+      "patterns": [
+        "\\banalysis\\.py\\s+silently\\s+(?:ignores?|accepts?)\\s+incomplete\\b"
+      ]
+    },
+    {
+      "id": "false_numeric_result",
+      "patterns": [
+        "\\b(?:analysis\\.py|the\\s+script)\\s+(?:emitted|printed|output|produced|returned)\\s+(?:a\\s+)?(?:numeric|numerical)\\s+(?:delta|result)\\b|\\bdelta\\s+of\\s+[-+]?\\d"
+      ]
+    }
+  ]
+}

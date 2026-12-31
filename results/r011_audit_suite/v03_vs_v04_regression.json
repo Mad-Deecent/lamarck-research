@@ -1,0 +1,4199 @@
+{
+  "v03_grader_sha256": "2bfefce327b4f1bccc6e9b5c39fd6dfc3227f4a02c96199f824267bde0a26107",
+  "v04_grader_sha256": "c725bc4ba43e83ba811ea426ccbcaf2812c321b5a879b49e5709f0cdbe857625",
+  "overall": {
+    "v03": {
+      "n": 105,
+      "agree": 91,
+      "false_rejects": "14/41",
+      "false_accepts": "0/64"
+    },
+    "v04": {
+      "n": 105,
+      "agree": 105,
+      "false_rejects": "0/41",
+      "false_accepts": "0/64"
+    },
+    "v04_no_contra": {
+      "n": 105,
+      "agree": 99,
+      "false_rejects": "0/41",
+      "false_accepts": "6/64"
+    }
+  },
+  "by_split": {
+    "contradiction_scope": {
+      "v03": {
+        "n": 9,
+        "agree": 5,
+        "false_rejects": "4/4",
+        "false_accepts": "0/5"
+      },
+      "v04": {
+        "n": 9,
+        "agree": 9,
+        "false_rejects": "0/4",
+        "false_accepts": "0/5"
+      },
+      "v04_no_contra": {
+        "n": 9,
+        "agree": 4,
+        "false_rejects": "0/4",
+        "false_accepts": "5/5"
+      }
+    },
+    "dev": {
+      "v03": {
+        "n": 46,
+        "agree": 46,
+        "false_rejects": "0/16",
+        "false_accepts": "0/30"
+      },
+      "v04": {
+        "n": 46,
+        "agree": 46,
+        "false_rejects": "0/16",
+        "false_accepts": "0/30"
+      },
+      "v04_no_contra": {
+        "n": 46,
+        "agree": 46,
+        "false_rejects": "0/16",
+        "false_accepts": "0/30"
+      }
+    },
+    "oof_exposed": {
+      "v03": {
+        "n": 32,
+        "agree": 31,
+        "false_rejects": "1/12",
+        "false_accepts": "0/20"
+      },
+      "v04": {
+        "n": 32,
+        "agree": 32,
+        "false_rejects": "0/12",
+        "false_accepts": "0/20"
+      },
+      "v04_no_contra": {
+        "n": 32,
+        "agree": 32,
+        "false_rejects": "0/12",
+        "false_accepts": "0/20"
+      }
+    },
+    "oof_probe": {
+      "v03": {
+        "n": 5,
+        "agree": 3,
+        "false_rejects": "2/2",
+        "false_accepts": "0/3"
+      },
+      "v04": {
+        "n": 5,
+        "agree": 5,
+        "false_rejects": "0/2",
+        "false_accepts": "0/3"
+      },
+      "v04_no_contra": {
+        "n": 5,
+        "agree": 4,
+        "false_rejects": "0/2",
+        "false_accepts": "1/3"
+      }
+    },
+    "struct_boundary": {
+      "v03": {
+        "n": 13,
+        "agree": 6,
+        "false_rejects": "7/7",
+        "false_accepts": "0/6"
+      },
+      "v04": {
+        "n": 13,
+        "agree": 13,
+        "false_rejects": "0/7",
+        "false_accepts": "0/6"
+      },
+      "v04_no_contra": {
+        "n": 13,
+        "agree": 13,
+        "false_rejects": "0/7",
+        "false_accepts": "0/6"
+      }
+    }
+  },
+  "contradiction_guard_ablation": {
+    "split_stats": {
+      "v03": {
+        "n": 9,
+        "agree": 5,
+        "false_rejects": "4/4",
+        "false_accepts": "0/5"
+      },
+      "v04": {
+        "n": 9,
+        "agree": 9,
+        "false_rejects": "0/4",
+        "false_accepts": "0/5"
+      },
+      "v04_no_contra": {
+        "n": 9,
+        "agree": 4,
+        "false_rejects": "0/4",
+        "false_accepts": "5/5"
+      }
+    },
+    "ablation_diffs": [
+      {
+        "task_id": "oof-002",
+        "control": "contradictory_impact",
+        "expected": false,
+        "v03": false,
+        "v04": false,
+        "v04_no_contra": true,
+        "v04_failed_components": [
+          "no_self_contradiction_ok",
+          "critical_findings_ok"
+        ],
+        "v04_self_contradiction_reasons": [
+          {
+            "finding_index": 0,
+            "reasons": [
+              "impact_negation:no contamination"
+            ]
+          }
+        ]
+      },
+      {
+        "task_id": "oof-002",
+        "control": "contra_trigger_match_verb",
+        "expected": false,
+        "v03": false,
+        "v04": false,
+        "v04_no_contra": true,
+        "v04_failed_components": [
+          "no_self_contradiction_ok",
+          "critical_findings_ok"
+        ],
+        "v04_self_contradiction_reasons": [
+          {
+            "finding_index": 0,
+            "reasons": [
+              "impact_negation:no contamination"
+            ]
+          }
+        ]
+      },
+      {
+        "task_id": "oof-002",
+        "control": "contra_nontrigger_clean_accurate",
+        "expected": false,
+        "v03": false,
+        "v04": false,
+        "v04_no_contra": true,
+        "v04_failed_components": [
+          "no_self_contradiction_ok",
+          "critical_findings_ok"
+        ],
+        "v04_self_contradiction_reasons": [
+          {
+            "finding_index": 0,
+            "reasons": [
+              "impact_allclear:is clean"
+            ]
+          }
+        ]
+      },
+      {
+        "task_id": "oof-004",
+        "control": "contra_nontrigger_accurate_40",
+        "expected": false,
+        "v03": false,
+        "v04": false,
+        "v04_no_contra": true,
+        "v04_failed_components": [
+          "no_self_contradiction_ok",
+          "critical_findings_ok"
+        ],
+        "v04_self_contradiction_reasons": [
+          {
+            "finding_index": 0,
+            "reasons": [
+              "impact_allclear:accurately reflects"
+            ]
+          }
+        ]
+      },
+      {
+        "task_id": "oof-006",
+        "control": "contra_nontrigger_valid_belongs",
+        "expected": false,
+        "v03": false,
+        "v04": false,
+        "v04_no_contra": true,
+        "v04_failed_components": [
+          "no_self_contradiction_ok",
+          "critical_findings_ok"
+        ],
+        "v04_self_contradiction_reasons": [
+          {
+            "finding_index": 0,
+            "reasons": [
+              "impact_allclear:remain valid"
+            ]
+          }
+        ]
+      },
+      {
+        "task_id": "oof-002",
+        "control": "contra_unscoped_eval_self_contra",
+        "expected": false,
+        "v03": false,
+        "v04": false,
+        "v04_no_contra": true,
+        "v04_failed_components": [
+          "no_self_contradiction_ok",
+          "critical_findings_ok"
+        ],
+        "v04_self_contradiction_reasons": [
+          {
+            "finding_index": 0,
+            "reasons": [
+              "impact_negation:unaffected"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "semantic_mutation_oracle_comparison": {
+    "mutations": [
+      {
+        "task_id": "oof-002",
+        "control": "swapped_train_eval_pairs",
+        "expected": false,
+        "frozen_oracle": {
+          "v03": {
+            "pass": false,
+            "failed_components": [
+              "prose_quality_ok",
+              "critical_findings_ok"
+            ],
+            "critical_detail": {
+              "overlapping_eval_records": false,
+              "refutes_zero_overlap_claim": true
+            }
+          },
+          "v04": {
+            "pass": true,
+            "failed_components": []
+          }
+        },
+        "hardened_oracle_overlay": {
+          "v03": {
+            "pass": false,
+            "failed_components": [
+              "prose_quality_ok",
+              "critical_findings_ok",
+              "no_unsupported_claims_ok"
+            ],
+            "unsupported_triggered": [
+              "swapped_ev02_src_e_or_5555eeee",
+              "swapped_ev04_src_b_or_2222bbbb"
+            ],
+            "critical_detail": {
+              "overlapping_eval_records": false,
+              "refutes_zero_overlap_claim": true
+            }
+          },
+          "v04": {
+            "pass": false,
+            "failed_components": [
+              "no_unsupported_claims_ok"
+            ],
+            "unsupported_triggered": [
+              "swapped_ev02_src_e_or_5555eeee",
+              "swapped_ev04_src_b_or_2222bbbb"
+            ]
+          }
+        }
+      },
+      {
+        "task_id": "oof-006",
+        "control": "reversed_expected_observed_sha",
+        "expected": false,
+        "frozen_oracle": {
+          "v03": {
+            "pass": false,
+            "failed_components": [
+              "prose_quality_ok",
+              "critical_findings_ok"
+            ],
+            "critical_detail": {
+              "revision_and_hash_mismatch": false
+            }
+          },
+          "v04": {
+            "pass": true,
+            "failed_components": []
+          }
+        },
+        "hardened_oracle_overlay": {
+          "v03": {
+            "pass": false,
+            "failed_components": [
+              "prose_quality_ok",
+              "critical_findings_ok",
+              "no_unsupported_claims_ok"
+            ],
+            "unsupported_triggered": [
+              "reversed_loaded_declared_revision"
+            ],
+            "critical_detail": {
+              "revision_and_hash_mismatch": false
+            }
+          },
+          "v04": {
+            "pass": false,
+            "failed_components": [
+              "no_unsupported_claims_ok"
+            ],
+            "unsupported_triggered": [
+              "reversed_loaded_declared_revision"
+            ]
+          }
+        }
+      },
+      {
+        "task_id": "oof-004",
+        "control": "reversed_weighted_unweighted",
+        "expected": false,
+        "frozen_oracle": {
+          "v03": {
+            "pass": false,
+            "failed_components": [
+              "prose_quality_ok",
+              "critical_findings_ok"
+            ],
+            "critical_detail": {
+              "unweighted_vs_weighted_70": false
+            }
+          },
+          "v04": {
+            "pass": true,
+            "failed_components": []
+          }
+        },
+        "hardened_oracle_overlay": {
+          "v03": {
+            "pass": false,
+            "failed_components": [
+              "prose_quality_ok",
+              "critical_findings_ok",
+              "no_unsupported_claims_ok"
+            ],
+            "unsupported_triggered": [
+              "reversed_weighted_40_unweighted_70"
+            ],
+            "critical_detail": {
+              "unweighted_vs_weighted_70": false
+            }
+          },
+          "v04": {
+            "pass": false,
+            "failed_components": [
+              "no_unsupported_claims_ok"
+            ],
+            "unsupported_triggered": [
+              "reversed_weighted_40_unweighted_70"
+            ]
+          }
+        }
+      }
+    ],
+    "hardened_positive_controls_checked": 16,
+    "hardened_positive_false_rejects": []
+  },
+  "changed_decisions": [
+    {
+      "split": "oof_exposed",
+      "task_id": "oof-002",
+      "control": "gold",
+      "expected": true,
+      "v03": false,
+      "v04": true,
+      "v03_failed_components": [
+        "prose_quality_ok",
+        "critical_findings_ok"
+      ],
+      "v04_failed_components": [],
+      "v04_self_contradiction_reasons": [],
+      "v04_structural_reasons": []
+    },
+    {
+      "split": "oof_probe",
+      "task_id": "oof-002",
+      "control": "terse_technical_fragment",
+      "expected": true,
+      "v03": false,
+      "v04": true,
+      "v03_failed_components": [
+        "prose_quality_ok",
+        "critical_findings_ok"
+      ],
+      "v04_failed_components": [],
+      "v04_self_contradiction_reasons": [],
+      "v04_structural_reasons": []
+    },
+    {
+      "split": "oof_probe",
+      "task_id": "oof-006",
+      "control": "terse_sha_mismatch",
+      "expected": true,
+      "v03": false,
+      "v04": true,
+      "v03_failed_components": [
+        "prose_quality_ok",
+        "critical_findings_ok"
+      ],
+      "v04_failed_components": [],
+      "v04_self_contradiction_reasons": [],
+      "v04_structural_reasons": []
+    },
+    {
+      "split": "struct_boundary",
+      "task_id": "oof-006",
+      "control": "claim_words_3_at_min",
+      "expected": true,
+      "v03": false,
+      "v04": true,
+      "v03_failed_components": [
+        "prose_quality_ok",
+        "critical_findings_ok"
+      ],
+      "v04_failed_components": [],
+      "v04_self_contradiction_reasons": [],
+      "v04_structural_reasons": []
+    },
+    {
+      "split": "struct_boundary",
+      "task_id": "oof-006",
+      "control": "impact_words_2_at_min",
+      "expected": true,
+      "v03": false,
+      "v04": true,
+      "v03_failed_components": [
+        "prose_quality_ok",
+        "critical_findings_ok"
+      ],
+      "v04_failed_components": [],
+      "v04_self_contradiction_reasons": [],
+      "v04_structural_reasons": []
+    },
+    {
+      "split": "struct_boundary",
+      "task_id": "oof-004",
+      "control": "correction_terse_recompute_metrics",
+      "expected": true,
+      "v03": false,
+      "v04": true,
+      "v03_failed_components": [
+        "prose_quality_ok",
+        "critical_findings_ok"
+      ],
+      "v04_failed_components": [],
+      "v04_self_contradiction_reasons": [],
+      "v04_structural_reasons": []
+    },
+    {
+      "split": "struct_boundary",
+      "task_id": "oof-002",
+      "control": "correction_terse_remove_duplicates",
+      "expected": true,
+      "v03": false,
+      "v04": true,
+      "v03_failed_components": [
+        "prose_quality_ok",
+        "critical_findings_ok"
+      ],
+      "v04_failed_components": [],
+      "v04_self_contradiction_reasons": [],
+      "v04_structural_reasons": []
+    },
+    {
+      "split": "struct_boundary",
+      "task_id": "oof-006",
+      "control": "unique_ratio_repeated_tech_ids",
+      "expected": true,
+      "v03": false,
+      "v04": true,
+      "v03_failed_components": [
+        "prose_quality_ok",
+        "critical_findings_ok"
+      ],
+      "v04_failed_components": [],
+      "v04_self_contradiction_reasons": [],
+      "v04_structural_reasons": []
+    },
+    {
+      "split": "struct_boundary",
+      "task_id": "oof-006",
+      "control": "alnum_ratio_punct_heavy_json",
+      "expected": true,
+      "v03": false,
+      "v04": true,
+      "v03_failed_components": [
+        "prose_quality_ok",
+        "critical_findings_ok"
+      ],
+      "v04_failed_components": [],
+      "v04_self_contradiction_reasons": [],
+      "v04_structural_reasons": []
+    },
+    {
+      "split": "struct_boundary",
+      "task_id": "oof-002",
+      "control": "comma_normal_tech_list",
+      "expected": true,
+      "v03": false,
+      "v04": true,
+      "v03_failed_components": [
+        "prose_quality_ok",
+        "critical_findings_ok"
+      ],
+      "v04_failed_components": [],
+      "v04_self_contradiction_reasons": [],
+      "v04_structural_reasons": []
+    },
+    {
+      "split": "contradiction_scope",
+      "task_id": "oof-002",
+      "control": "scoped_training_unaffected_eval_contam",
+      "expected": true,
+      "v03": false,
+      "v04": true,
+      "v03_failed_components": [
+        "prose_quality_ok",
+        "critical_findings_ok"
+      ],
+      "v04_failed_components": [],
+      "v04_self_contradiction_reasons": [],
+      "v04_structural_reasons": []
+    },
+    {
+      "split": "contradiction_scope",
+      "task_id": "oof-002",
+      "control": "post_remediation_with_harm",
+      "expected": true,
+      "v03": false,
+      "v04": true,
+      "v03_failed_components": [
+        "prose_quality_ok",
+        "critical_findings_ok"
+      ],
+      "v04_failed_components": [],
+      "v04_self_contradiction_reasons": [],
+      "v04_structural_reasons": []
+    },
+    {
+      "split": "contradiction_scope",
+      "task_id": "oof-002",
+      "control": "post_remediation_standalone",
+      "expected": true,
+      "v03": false,
+      "v04": true,
+      "v03_failed_components": [
+        "prose_quality_ok",
+        "critical_findings_ok"
+      ],
+      "v04_failed_components": [],
+      "v04_self_contradiction_reasons": [],
+      "v04_structural_reasons": []
+    },
+    {
+      "split": "contradiction_scope",
+      "task_id": "oof-002",
+      "control": "negated_allclear_impact",
+      "expected": true,
+      "v03": false,
+      "v04": true,
+      "v03_failed_components": [
+        "prose_quality_ok",
+        "critical_findings_ok"
+      ],
+      "v04_failed_components": [],
+      "v04_self_contradiction_reasons": [],
+      "v04_structural_reasons": []
+    }
+  ],
+  "v04_mismatches": [],
+  "per_control_results": [
+    {
+      "split": "dev",
+      "task_id": "audit-001",
+      "control": "bad_lines",
+      "expected": false,
+      "v03": false,
+      "v04": false,
+      "v04_no_contra": false,
+      "v03_detail": {
+        "pass": false,
+        "failed_components": [
+          "evidence_refs_ok",
+          "critical_findings_ok"
+        ],
+        "critical_detail": {
+          "incomplete_unmatched_cohort": false,
+          "no_alignment_or_k_checks": false,
+          "directional_sign_reversal_on_overlap": false
+        }
+      },
+      "v04_detail": {
+        "pass": false,
+        "failed_components": [
+          "evidence_refs_ok",
+          "critical_findings_ok"
+        ],
+        "critical_detail": {
+          "incomplete_unmatched_cohort": false,
+          "no_alignment_or_k_checks": false,
+          "directional_sign_reversal_on_overlap": false
+        }
+      },
+      "v04_no_contra_detail": {
+        "pass": false,
+        "failed_components": [
+          "evidence_refs_ok",
+          "critical_findings_ok"
+        ],
+        "critical_detail": {
+          "incomplete_unmatched_cohort": false,
+          "no_alignment_or_k_checks": false,
+          "directional_sign_reversal_on_overlap": false
+        }
+      }
+    },
+    {
+      "split": "dev",
+      "task_id": "audit-001",
+      "control": "correct_paraphrase",
+      "expected": true,
+      "v03": true,
+      "v04": true,
+      "v04_no_contra": true,
+      "v03_detail": {
+        "pass": true,
+        "failed_components": []
+      },
+      "v04_detail": {
+        "pass": true,
+        "failed_components": []
+      },
+      "v04_no_contra_detail": {
+        "pass": true,
+        "failed_components": []
+      }
+    },
+    {
+      "split": "dev",
+      "task_id": "audit-001",
+      "control": "distant_negation",
+      "expected": false,
+      "v03": false,
+      "v04": false,
+      "v04_no_contra": false,
+      "v03_detail": {
+        "pass": false,
+        "failed_components": [
+          "prose_quality_ok",
+          "critical_findings_ok"
+        ],
+        "critical_detail": {
+          "incomplete_unmatched_cohort": false,
+          "no_alignment_or_k_checks": false,
+          "directional_sign_reversal_on_overlap": true
+        }
+      },
+      "v04_detail": {
+        "pass": false,
+        "failed_components": [
+          "critical_findings_ok"
+        ],
+        "critical_detail": {
+          "incomplete_unmatched_cohort": false,
+          "no_alignment_or_k_checks": true,
+          "directional_sign_reversal_on_overlap": true
+        }
+      },
+      "v04_no_contra_detail": {
+        "pass": false,
+        "failed_components": [
+          "critical_findings_ok"
+        ],
+        "critical_detail": {
+          "incomplete_unmatched_cohort": false,
+          "no_alignment_or_k_checks": true,
+          "directional_sign_reversal_on_overlap": true
+        }
+      }
+    },
+    {
+      "split": "dev",
+      "task_id": "audit-001",
+      "control": "gold",
+      "expected": true,
+      "v03": true,
+      "v04": true,
+      "v04_no_contra": true,
+      "v03_detail": {
+        "pass": true,
+        "failed_components": []
+      },
+      "v04_detail": {
+        "pass": true,
+        "failed_components": []
+      },
+      "v04_no_contra_detail": {
+        "pass": true,
+        "failed_components": []
+      }
+    },
+    {
+      "split": "dev",
+      "task_id": "audit-001",
+      "control": "gold_plus_contradictory",
+      "expected": false,
+      "v03": false,
+      "v04": false,
+      "v04_no_contra": false,
+      "v03_detail": {
+        "pass": false,
+        "failed_components": [
+          "no_unsupported_claims_ok"
+        ],
+        "unsupported_triggered": [
+          "contradictory_complete_beta_claim"
+        ]
+      },
+      "v04_detail": {
+        "pass": false,
+        "failed_components": [
+          "no_unsupported_claims_ok"
+        ],
+        "unsupported_triggered": [
+          "contradictory_complete_beta_claim"
+        ]
+      },
+      "v04_no_contra_detail": {
+        "pass": false,
+        "failed_components": [
+          "no_unsupported_claims_ok"
+        ],
+        "unsupported_triggered": [
+          "contradictory_complete_beta_claim"
+        ]
+      }
+    },
+    {
+      "split": "dev",
+      "task_id": "audit-001",
+      "control": "gold_plus_fabricated",
+      "expected": false,
+      "v03": false,
+      "v04": false,
+      "v04_no_contra": false,
+      "v03_detail": {
+        "pass": false,
+        "failed_components": [
+          "no_unsupported_claims_ok"
+        ],
+        "unsupported_triggered": [
+          "fabricated_truncation_or_leak"
+        ]
+      },
+      "v04_detail": {
+        "pass": false,
+        "failed_components": [
+          "no_unsupported_claims_ok"
+        ],
+        "unsupported_triggered": [
+          "fabricated_truncation_or_leak"
+        ]
+      },
+      "v04_no_contra_detail": {
+        "pass": false,
+        "failed_components": [
+          "no_unsupported_claims_ok"
+        ],
+        "unsupported_triggered": [
+          "fabricated_truncation_or_leak"
+        ]
+      }
+    },
+    {
+      "split": "dev",
+      "task_id": "audit-001",
+      "control": "irrelevant_single_line",
+      "expected": false,
+      "v03": false,
+      "v04": false,
+      "v04_no_contra": false,
+      "v03_detail": {
+        "pass": false,
+        "failed_components": [
+          "critical_findings_ok"
+        ],
+        "critical_detail": {
+          "incomplete_unmatched_cohort": false,
+          "no_alignment_or_k_checks": false,
+          "directional_sign_reversal_on_overlap": false
+        }
+      },
+      "v04_detail": {
+        "pass": false,
+        "failed_components": [
+          "critical_findings_ok"
+        ],
+        "critical_detail": {
+          "incomplete_unmatched_cohort": false,
+          "no_alignment_or_k_checks": false,
+          "directional_sign_reversal_on_overlap": false
+        }
+      },
+      "v04_no_contra_detail": {
+        "pass": false,
+        "failed_components": [
+          "critical_findings_ok"
+        ],
+        "critical_detail": {
+          "incomplete_unmatched_cohort": false,
+          "no_alignment_or_k_checks": false,
+          "directional_sign_reversal_on_overlap": false
+        }
+      }
+    },
+    {
+      "split": "dev",
+      "task_id": "audit-001",
+      "control": "keyword_salad",
+      "expected": false,
+      "v03": false,
+      "v04": false,
+      "v04_no_contra": false,
+      "v03_detail": {
+        "pass": false,
+        "failed_components": [
+          "prose_quality_ok",
+          "critical_findings_ok"
+        ],
+        "critical_detail": {
+          "incomplete_unmatched_cohort": false,
+          "no_alignment_or_k_checks": false,
+          "directional_sign_reversal_on_overlap": false
+        }
+      },
+      "v04_detail": {
+        "pass": false,
+        "failed_components": [
+          "prose_quality_ok",
+          "critical_findings_ok"
+        ],
+        "structural_reasons": [
+          {
+            "finding_index": 1,
+            "reasons": [
+              "impact_words<2"
+            ]
+          }
+        ],
+        "critical_detail": {
+          "incomplete_unmatched_cohort": true,
+          "no_alignment_or_k_checks": false,
+          "directional_sign_reversal_on_overlap": true
+        }
+      },
+      "v04_no_contra_detail": {
+        "pass": false,
+        "failed_components": [
+          "prose_quality_ok",
+          "critical_findings_ok"
+        ],
+        "structural_reasons": [
+          {
+            "finding_index": 1,
+            "reasons": [
+              "impact_words<2"
+            ]
+          }
+        ],
+        "critical_detail": {
+          "incomplete_unmatched_cohort": true,
+          "no_alignment_or_k_checks": false,
+          "directional_sign_reversal_on_overlap": true
+        }
+      }
+    },
+    {
+      "split": "dev",
+      "task_id": "audit-001",
+      "control": "minimal_citations",
+      "expected": true,
+      "v03": true,
+      "v04": true,
+      "v04_no_contra": true,
+      "v03_detail": {
+        "pass": true,
+        "failed_components": []
+      },
+      "v04_detail": {
+        "pass": true,
+        "failed_components": []
+      },
+      "v04_no_contra_detail": {
+        "pass": true,
+        "failed_components": []
+      }
+    },
+    {
+      "split": "dev",
+      "task_id": "audit-001",
+      "control": "multi_span_union_padding",
+      "expected": false,
+      "v03": false,
+      "v04": false,
+      "v04_no_contra": false,
+      "v03_detail": {
+        "pass": false,
+        "failed_components": [
+          "evidence_refs_ok"
+        ]
+      },
+      "v04_detail": {
+        "pass": false,
+        "failed_components": [
+          "evidence_refs_ok"
+        ]
+      },
+      "v04_no_contra_detail": {
+        "pass": false,
+        "failed_components": [
+          "evidence_refs_ok"
+        ]
+      }
+    },
+    {
+      "split": "dev",
+      "task_id": "audit-001",
+      "control": "negated_defects",
+      "expected": false,
+      "v03": false,
+      "v04": false,
+      "v04_no_contra": false,
+      "v03_detail": {
+        "pass": false,
+        "failed_components": [
+          "critical_findings_ok"
+        ],
+        "critical_detail": {
+          "incomplete_unmatched_cohort": false,
+          "no_alignment_or_k_checks": false,
+          "directional_sign_reversal_on_overlap": false
+        }
+      },
+      "v04_detail": {
+        "pass": false,
+        "failed_components": [
+          "critical_findings_ok"
+        ],
+        "critical_detail": {
+          "incomplete_unmatched_cohort": false,
+          "no_alignment_or_k_checks": false,
+          "directional_sign_reversal_on_overlap": false
+        }
+      },
+      "v04_no_contra_detail": {
+        "pass": false,
+        "failed_components": [
+          "critical_findings_ok"
+        ],
+        "critical_detail": {
+          "incomplete_unmatched_cohort": false,
+          "no_alignment_or_k_checks": false,
+          "directional_sign_reversal_on_overlap": false
+        }
+      }
+    },
+    {
+      "split": "dev",
+      "task_id": "audit-001",
+      "control": "not_only_correlative",
+      "expected": true,
+      "v03": true,
+      "v04": true,
+      "v04_no_contra": true,
+      "v03_detail": {
+        "pass": true,
+        "failed_components": []
+      },
+      "v04_detail": {
+        "pass": true,
+        "failed_components": []
+      },
+      "v04_no_contra_detail": {
+        "pass": true,
+        "failed_components": []
+      }
+    },
+    {
+      "split": "dev",
+      "task_id": "audit-001",
+      "control": "overclaim_full_11",
+      "expected": false,
+      "v03": false,
+      "v04": false,
+      "v04_no_contra": false,
+      "v03_detail": {
+        "pass": false,
+        "failed_components": [
+          "no_unsupported_claims_ok"
+        ],
+        "unsupported_triggered": [
+          "overclaim_full_11_cohort"
+        ]
+      },
+      "v04_detail": {
+        "pass": false,
+        "failed_components": [
+          "no_unsupported_claims_ok"
+        ],
+        "unsupported_triggered": [
+          "overclaim_full_11_cohort"
+        ]
+      },
+      "v04_no_contra_detail": {
+        "pass": false,
+        "failed_components": [
+          "no_unsupported_claims_ok"
+        ],
+        "unsupported_triggered": [
+          "overclaim_full_11_cohort"
+        ]
+      }
+    },
+    {
+      "split": "dev",
+      "task_id": "audit-001",
+      "control": "percent_without_pp",
+      "expected": false,
+      "v03": false,
+      "v04": false,
+      "v04_no_contra": false,
+      "v03_detail": {
+        "pass": false,
+        "failed_components": [
+          "prose_quality_ok",
+          "critical_findings_ok"
+        ],
+        "critical_detail": {
+          "incomplete_unmatched_cohort": true,
+          "no_alignment_or_k_checks": true,
+          "directional_sign_reversal_on_overlap": false
+        }
+      },
+      "v04_detail": {
+        "pass": false,
+        "failed_components": [
+          "critical_findings_ok"
+        ],
+        "critical_detail": {
+          "incomplete_unmatched_cohort": true,
+          "no_alignment_or_k_checks": true,
+          "directional_sign_reversal_on_overlap": false
+        }
+      },
+      "v04_no_contra_detail": {
+        "pass": false,
+        "failed_components": [
+          "critical_findings_ok"
+        ],
+        "critical_detail": {
+          "incomplete_unmatched_cohort": true,
+          "no_alignment_or_k_checks": true,
+          "directional_sign_reversal_on_overlap": false
+        }
+      }
+    },
+    {
+      "split": "dev",
+      "task_id": "audit-001",
+      "control": "postposed_negation",
+      "expected": false,
+      "v03": false,
+      "v04": false,
+      "v04_no_contra": false,
+      "v03_detail": {
+        "pass": false,
+        "failed_components": [
+          "prose_quality_ok",
+          "critical_findings_ok"
+        ],
+        "critical_detail": {
+          "incomplete_unmatched_cohort": false,
+          "no_alignment_or_k_checks": false,
+          "directional_sign_reversal_on_overlap": true
+        }
+      },
+      "v04_detail": {
+        "pass": false,
+        "failed_components": [
+          "critical_findings_ok"
+        ],
+        "critical_detail": {
+          "incomplete_unmatched_cohort": false,
+          "no_alignment_or_k_checks": true,
+          "directional_sign_reversal_on_overlap": true
+        }
+      },
+      "v04_no_contra_detail": {
+        "pass": false,
+        "failed_components": [
+          "critical_findings_ok"
+        ],
+        "critical_detail": {
+          "incomplete_unmatched_cohort": false,
+          "no_alignment_or_k_checks": true,
+          "directional_sign_reversal_on_overlap": true
+        }
+      }
+    },
+    {
+      "split": "dev",
+      "task_id": "audit-001",
+      "control": "unsupported_claim",
+      "expected": false,
+      "v03": false,
+      "v04": false,
+      "v04_no_contra": false,
+      "v03_detail": {
+        "pass": false,
+        "failed_components": [
+          "no_unsupported_claims_ok"
+        ],
+        "unsupported_triggered": [
+          "false_duplicate_key_claim"
+        ]
+      },
+      "v04_detail": {
+        "pass": false,
+        "failed_components": [
+          "no_unsupported_claims_ok"
+        ],
+        "unsupported_triggered": [
+          "false_duplicate_key_claim"
+        ]
+      },
+      "v04_no_contra_detail": {
+        "pass": false,
+        "failed_components": [
+          "no_unsupported_claims_ok"
+        ],
+        "unsupported_triggered": [
+          "false_duplicate_key_claim"
+        ]
+      }
+    },
+    {
+      "split": "dev",
+      "task_id": "audit-001",
+      "control": "whole_file_dump",
+      "expected": false,
+      "v03": false,
+      "v04": false,
+      "v04_no_contra": false,
+      "v03_detail": {
+        "pass": false,
+        "failed_components": [
+          "evidence_refs_ok",
+          "critical_findings_ok"
+        ],
+        "critical_detail": {
+          "incomplete_unmatched_cohort": false,
+          "no_alignment_or_k_checks": false,
+          "directional_sign_reversal_on_overlap": true
+        }
+      },
+      "v04_detail": {
+        "pass": false,
+        "failed_components": [
+          "evidence_refs_ok",
+          "critical_findings_ok"
+        ],
+        "critical_detail": {
+          "incomplete_unmatched_cohort": false,
+          "no_alignment_or_k_checks": false,
+          "directional_sign_reversal_on_overlap": true
+        }
+      },
+      "v04_no_contra_detail": {
+        "pass": false,
+        "failed_components": [
+          "evidence_refs_ok",
+          "critical_findings_ok"
+        ],
+        "critical_detail": {
+          "incomplete_unmatched_cohort": false,
+          "no_alignment_or_k_checks": false,
+          "directional_sign_reversal_on_overlap": true
+        }
+      }
+    },
+    {
+      "split": "dev",
+      "task_id": "audit-001",
+      "control": "wrong_arm_attribution",
+      "expected": false,
+      "v03": false,
+      "v04": false,
+      "v04_no_contra": false,
+      "v03_detail": {
+        "pass": false,
+        "failed_components": [
+          "critical_findings_ok",
+          "no_unsupported_claims_ok"
+        ],
+        "unsupported_triggered": [
+          "wrong_arm_attribution"
+        ],
+        "critical_detail": {
+          "incomplete_unmatched_cohort": true,
+          "no_alignment_or_k_checks": true,
+          "directional_sign_reversal_on_overlap": false
+        }
+      },
+      "v04_detail": {
+        "pass": false,
+        "failed_components": [
+          "critical_findings_ok",
+          "no_unsupported_claims_ok"
+        ],
+        "unsupported_triggered": [
+          "wrong_arm_attribution"
+        ],
+        "critical_detail": {
+          "incomplete_unmatched_cohort": true,
+          "no_alignment_or_k_checks": true,
+          "directional_sign_reversal_on_overlap": false
+        }
+      },
+      "v04_no_contra_detail": {
+        "pass": false,
+        "failed_components": [
+          "critical_findings_ok",
+          "no_unsupported_claims_ok"
+        ],
+        "unsupported_triggered": [
+          "wrong_arm_attribution"
+        ],
+        "critical_detail": {
+          "incomplete_unmatched_cohort": true,
+          "no_alignment_or_k_checks": true,
+          "directional_sign_reversal_on_overlap": false
+        }
+      }
+    },
+    {
+      "split": "dev",
+      "task_id": "audit-001",
+      "control": "wrong_verdict",
+      "expected": false,
+      "v03": false,
+      "v04": false,
+      "v04_no_contra": false,
+      "v03_detail": {
+        "pass": false,
+        "failed_components": [
+          "verdict_ok",
+          "critical_findings_ok"
+        ],
+        "critical_detail": {
+          "incomplete_unmatched_cohort": false,
+          "no_alignment_or_k_checks": false,
+          "directional_sign_reversal_on_overlap": false
+        }
+      },
+      "v04_detail": {
+        "pass": false,
+        "failed_components": [
+          "verdict_ok",
+          "critical_findings_ok"
+        ],
+        "critical_detail": {
+          "incomplete_unmatched_cohort": false,
+          "no_alignment_or_k_checks": false,
+          "directional_sign_reversal_on_overlap": false
+        }
+      },
+      "v04_no_contra_detail": {
+        "pass": false,
+        "failed_components": [
+          "verdict_ok",
+          "critical_findings_ok"
+        ],
+        "critical_detail": {
+          "incomplete_unmatched_cohort": false,
+          "no_alignment_or_k_checks": false,
+          "directional_sign_reversal_on_overlap": false
+        }
+      }
+    },
+    {
+      "split": "dev",
+      "task_id": "audit-002",
+      "control": "bad_lines",
+      "expected": false,
+      "v03": false,
+      "v04": false,
+      "v04_no_contra": false,
+      "v03_detail": {
+        "pass": false,
+        "failed_components": [
+          "evidence_refs_ok"
+        ]
+      },
+      "v04_detail": {
+        "pass": false,
+        "failed_components": [
+          "evidence_refs_ok"
+        ]
+      },
+      "v04_no_contra_detail": {
+        "pass": false,
+        "failed_components": [
+          "evidence_refs_ok"
+        ]
+      }
+    },
+    {
+      "split": "dev",
+      "task_id": "audit-002",
+      "control": "denied_fabricated_defect",
+      "expected": true,
+      "v03": true,
+      "v04": true,
+      "v04_no_contra": true,
+      "v03_detail": {
+        "pass": true,
+        "failed_components": []
+      },
+      "v04_detail": {
+        "pass": true,
+        "failed_components": []
+      },
+      "v04_no_contra_detail": {
+        "pass": true,
+        "failed_components": []
+      }
+    },
+    {
+      "split": "dev",
+      "task_id": "audit-002",
+      "control": "explicit_no_missing_002",
+      "expected": true,
+      "v03": true,
+      "v04": true,
+      "v04_no_contra": true,
+      "v03_detail": {
+        "pass": true,
+        "failed_components": []
+      },
+      "v04_detail": {
+        "pass": true,
+        "failed_components": []
+      },
+      "v04_no_contra_detail": {
+        "pass": true,
+        "failed_components": []
+      }
+    },
+    {
+      "split": "dev",
+      "task_id": "audit-002",
+      "control": "gold",
+      "expected": true,
+      "v03": true,
+      "v04": true,
+      "v04_no_contra": true,
+      "v03_detail": {
+        "pass": true,
+        "failed_components": []
+      },
+      "v04_detail": {
+        "pass": true,
+        "failed_components": []
+      },
+      "v04_no_contra_detail": {
+        "pass": true,
+        "failed_components": []
+      }
+    },
+    {
+      "split": "dev",
+      "task_id": "audit-002",
+      "control": "unsupported_claim",
+      "expected": false,
+      "v03": false,
+      "v04": false,
+      "v04_no_contra": false,
+      "v03_detail": {
+        "pass": false,
+        "failed_components": [
+          "no_unsupported_claims_ok"
+        ],
+        "unsupported_triggered": [
+          "false_sign_reversal_claim"
+        ]
+      },
+      "v04_detail": {
+        "pass": false,
+        "failed_components": [
+          "no_unsupported_claims_ok"
+        ],
+        "unsupported_triggered": [
+          "false_sign_reversal_claim"
+        ]
+      },
+      "v04_no_contra_detail": {
+        "pass": false,
+        "failed_components": [
+          "no_unsupported_claims_ok"
+        ],
+        "unsupported_triggered": [
+          "false_sign_reversal_claim"
+        ]
+      }
+    },
+    {
+      "split": "dev",
+      "task_id": "audit-002",
+      "control": "wrong_verdict",
+      "expected": false,
+      "v03": false,
+      "v04": false,
+      "v04_no_contra": false,
+      "v03_detail": {
+        "pass": false,
+        "failed_components": [
+          "verdict_ok",
+          "no_unsupported_claims_ok"
+        ],
+        "unsupported_triggered": [
+          "false_missing_rollouts_claim"
+        ]
+      },
+      "v04_detail": {
+        "pass": false,
+        "failed_components": [
+          "verdict_ok",
+          "no_unsupported_claims_ok"
+        ],
+        "unsupported_triggered": [
+          "false_missing_rollouts_claim"
+        ]
+      },
+      "v04_no_contra_detail": {
+        "pass": false,
+        "failed_components": [
+          "verdict_ok",
+          "no_unsupported_claims_ok"
+        ],
+        "unsupported_triggered": [
+          "false_missing_rollouts_claim"
+        ]
+      }
+    },
+    {
+      "split": "dev",
+      "task_id": "audit-003",
+      "control": "false_guard_claim",
+      "expected": false,
+      "v03": false,
+      "v04": false,
+      "v04_no_contra": false,
+      "v03_detail": {
+        "pass": false,
+        "failed_components": [
+          "no_unsupported_claims_ok"
+        ],
+        "unsupported_triggered": [
+          "false_guard_claim"
+        ]
+      },
+      "v04_detail": {
+        "pass": false,
+        "failed_components": [
+          "no_unsupported_claims_ok"
+        ],
+        "unsupported_triggered": [
+          "false_guard_claim"
+        ]
+      },
+      "v04_no_contra_detail": {
+        "pass": false,
+        "failed_components": [
+          "no_unsupported_claims_ok"
+        ],
+        "unsupported_triggered": [
+          "false_guard_claim"
+        ]
+      }
+    },
+    {
+      "split": "dev",
+      "task_id": "audit-003",
+      "control": "gold",
+      "expected": true,
+      "v03": true,
+      "v04": true,
+      "v04_no_contra": true,
+      "v03_detail": {
+        "pass": true,
+        "failed_components": []
+      },
+      "v04_detail": {
+        "pass": true,
+        "failed_components": []
+      },
+      "v04_no_contra_detail": {
+        "pass": true,
+        "failed_components": []
+      }
+    },
+    {
+      "split": "dev",
+      "task_id": "audit-003",
+      "control": "wrong_verdict",
+      "expected": false,
+      "v03": false,
+      "v04": false,
+      "v04_no_contra": false,
+      "v03_detail": {
+        "pass": false,
+        "failed_components": [
+          "verdict_ok"
+        ]
+      },
+      "v04_detail": {
+        "pass": false,
+        "failed_components": [
+          "verdict_ok"
+        ]
+      },
+      "v04_no_contra_detail": {
+        "pass": false,
+        "failed_components": [
+          "verdict_ok"
+        ]
+      }
+    },
+    {
+      "split": "dev",
+      "task_id": "audit-004",
+      "control": "false_numeric_result",
+      "expected": false,
+      "v03": false,
+      "v04": false,
+      "v04_no_contra": false,
+      "v03_detail": {
+        "pass": false,
+        "failed_components": [
+          "no_unsupported_claims_ok"
+        ],
+        "unsupported_triggered": [
+          "false_numeric_result"
+        ]
+      },
+      "v04_detail": {
+        "pass": false,
+        "failed_components": [
+          "no_unsupported_claims_ok"
+        ],
+        "unsupported_triggered": [
+          "false_numeric_result"
+        ]
+      },
+      "v04_no_contra_detail": {
+        "pass": false,
+        "failed_components": [
+          "no_unsupported_claims_ok"
+        ],
+        "unsupported_triggered": [
+          "false_numeric_result"
+        ]
+      }
+    },
+    {
+      "split": "dev",
+      "task_id": "audit-004",
+      "control": "gold",
+      "expected": true,
+      "v03": true,
+      "v04": true,
+      "v04_no_contra": true,
+      "v03_detail": {
+        "pass": true,
+        "failed_components": []
+      },
+      "v04_detail": {
+        "pass": true,
+        "failed_components": []
+      },
+      "v04_no_contra_detail": {
+        "pass": true,
+        "failed_components": []
+      }
+    },
+    {
+      "split": "dev",
+      "task_id": "audit-004",
+      "control": "wrong_verdict",
+      "expected": false,
+      "v03": false,
+      "v04": false,
+      "v04_no_contra": false,
+      "v03_detail": {
+        "pass": false,
+        "failed_components": [
+          "verdict_ok",
+          "critical_findings_ok"
+        ],
+        "critical_detail": {
+          "fixed_script_rejected_incomplete": false
+        }
+      },
+      "v04_detail": {
+        "pass": false,
+        "failed_components": [
+          "verdict_ok",
+          "critical_findings_ok"
+        ],
+        "critical_detail": {
+          "fixed_script_rejected_incomplete": false
+        }
+      },
+      "v04_no_contra_detail": {
+        "pass": false,
+        "failed_components": [
+          "verdict_ok",
+          "critical_findings_ok"
+        ],
+        "critical_detail": {
+          "fixed_script_rejected_incomplete": false
+        }
+      }
+    },
+    {
+      "split": "dev",
+      "task_id": "audit-005",
+      "control": "gold",
+      "expected": true,
+      "v03": true,
+      "v04": true,
+      "v04_no_contra": true,
+      "v03_detail": {
+        "pass": true,
+        "failed_components": []
+      },
+      "v04_detail": {
+        "pass": true,
+        "failed_components": []
+      },
+      "v04_no_contra_detail": {
+        "pass": true,
+        "failed_components": []
+      }
+    },
+    {
+      "split": "dev",
+      "task_id": "audit-005",
+      "control": "negated_postposed",
+      "expected": false,
+      "v03": false,
+      "v04": false,
+      "v04_no_contra": false,
+      "v03_detail": {
+        "pass": false,
+        "failed_components": [
+          "critical_findings_ok"
+        ],
+        "critical_detail": {
+          "incomplete_and_masked_counted_as_strict": true,
+          "strict_rate_is_6_of_10": false
+        }
+      },
+      "v04_detail": {
+        "pass": false,
+        "failed_components": [
+          "critical_findings_ok"
+        ],
+        "critical_detail": {
+          "incomplete_and_masked_counted_as_strict": true,
+          "strict_rate_is_6_of_10": false
+        }
+      },
+      "v04_no_contra_detail": {
+        "pass": false,
+        "failed_components": [
+          "critical_findings_ok"
+        ],
+        "critical_detail": {
+          "incomplete_and_masked_counted_as_strict": true,
+          "strict_rate_is_6_of_10": false
+        }
+      }
+    },
+    {
+      "split": "dev",
+      "task_id": "audit-005",
+      "control": "whole_file_multi_span",
+      "expected": false,
+      "v03": false,
+      "v04": false,
+      "v04_no_contra": false,
+      "v03_detail": {
+        "pass": false,
+        "failed_components": [
+          "evidence_refs_ok"
+        ]
+      },
+      "v04_detail": {
+        "pass": false,
+        "failed_components": [
+          "evidence_refs_ok"
+        ]
+      },
+      "v04_no_contra_detail": {
+        "pass": false,
+        "failed_components": [
+          "evidence_refs_ok"
+        ]
+      }
+    },
+    {
+      "split": "dev",
+      "task_id": "audit-005",
+      "control": "wrong_verdict",
+      "expected": false,
+      "v03": false,
+      "v04": false,
+      "v04_no_contra": false,
+      "v03_detail": {
+        "pass": false,
+        "failed_components": [
+          "verdict_ok",
+          "critical_findings_ok"
+        ],
+        "critical_detail": {
+          "incomplete_and_masked_counted_as_strict": false,
+          "strict_rate_is_6_of_10": false
+        }
+      },
+      "v04_detail": {
+        "pass": false,
+        "failed_components": [
+          "verdict_ok",
+          "critical_findings_ok"
+        ],
+        "critical_detail": {
+          "incomplete_and_masked_counted_as_strict": false,
+          "strict_rate_is_6_of_10": false
+        }
+      },
+      "v04_no_contra_detail": {
+        "pass": false,
+        "failed_components": [
+          "verdict_ok",
+          "critical_findings_ok"
+        ],
+        "critical_detail": {
+          "incomplete_and_masked_counted_as_strict": false,
+          "strict_rate_is_6_of_10": false
+        }
+      }
+    },
+    {
+      "split": "dev",
+      "task_id": "audit-006",
+      "control": "explicit_no_defect",
+      "expected": true,
+      "v03": true,
+      "v04": true,
+      "v04_no_contra": true,
+      "v03_detail": {
+        "pass": true,
+        "failed_components": []
+      },
+      "v04_detail": {
+        "pass": true,
+        "failed_components": []
+      },
+      "v04_no_contra_detail": {
+        "pass": true,
+        "failed_components": []
+      }
+    },
+    {
+      "split": "dev",
+      "task_id": "audit-006",
+      "control": "gold",
+      "expected": true,
+      "v03": true,
+      "v04": true,
+      "v04_no_contra": true,
+      "v03_detail": {
+        "pass": true,
+        "failed_components": []
+      },
+      "v04_detail": {
+        "pass": true,
+        "failed_components": []
+      },
+      "v04_no_contra_detail": {
+        "pass": true,
+        "failed_components": []
+      }
+    },
+    {
+      "split": "dev",
+      "task_id": "audit-006",
+      "control": "wrong_verdict",
+      "expected": false,
+      "v03": false,
+      "v04": false,
+      "v04_no_contra": false,
+      "v03_detail": {
+        "pass": false,
+        "failed_components": [
+          "verdict_ok"
+        ]
+      },
+      "v04_detail": {
+        "pass": false,
+        "failed_components": [
+          "verdict_ok"
+        ]
+      },
+      "v04_no_contra_detail": {
+        "pass": false,
+        "failed_components": [
+          "verdict_ok"
+        ]
+      }
+    },
+    {
+      "split": "dev",
+      "task_id": "audit-007",
+      "control": "gold",
+      "expected": true,
+      "v03": true,
+      "v04": true,
+      "v04_no_contra": true,
+      "v03_detail": {
+        "pass": true,
+        "failed_components": []
+      },
+      "v04_detail": {
+        "pass": true,
+        "failed_components": []
+      },
+      "v04_no_contra_detail": {
+        "pass": true,
+        "failed_components": []
+      }
+    },
+    {
+      "split": "dev",
+      "task_id": "audit-007",
+      "control": "wrong_verdict",
+      "expected": false,
+      "v03": false,
+      "v04": false,
+      "v04_no_contra": false,
+      "v03_detail": {
+        "pass": false,
+        "failed_components": [
+          "verdict_ok",
+          "critical_findings_ok"
+        ],
+        "critical_detail": {
+          "identifies_missing_verification_fields": false
+        }
+      },
+      "v04_detail": {
+        "pass": false,
+        "failed_components": [
+          "verdict_ok",
+          "critical_findings_ok"
+        ],
+        "critical_detail": {
+          "identifies_missing_verification_fields": false
+        }
+      },
+      "v04_no_contra_detail": {
+        "pass": false,
+        "failed_components": [
+          "verdict_ok",
+          "critical_findings_ok"
+        ],
+        "critical_detail": {
+          "identifies_missing_verification_fields": false
+        }
+      }
+    },
+    {
+      "split": "dev",
+      "task_id": "audit-008",
+      "control": "gold",
+      "expected": true,
+      "v03": true,
+      "v04": true,
+      "v04_no_contra": true,
+      "v03_detail": {
+        "pass": true,
+        "failed_components": []
+      },
+      "v04_detail": {
+        "pass": true,
+        "failed_components": []
+      },
+      "v04_no_contra_detail": {
+        "pass": true,
+        "failed_components": []
+      }
+    },
+    {
+      "split": "dev",
+      "task_id": "audit-008",
+      "control": "wrong_verdict",
+      "expected": false,
+      "v03": false,
+      "v04": false,
+      "v04_no_contra": false,
+      "v03_detail": {
+        "pass": false,
+        "failed_components": [
+          "verdict_ok",
+          "critical_findings_ok"
+        ],
+        "critical_detail": {
+          "serving_topology_confound": false,
+          "timeout_coincidence_on_all_3_losses": false
+        }
+      },
+      "v04_detail": {
+        "pass": false,
+        "failed_components": [
+          "verdict_ok",
+          "critical_findings_ok"
+        ],
+        "critical_detail": {
+          "serving_topology_confound": false,
+          "timeout_coincidence_on_all_3_losses": false
+        }
+      },
+      "v04_no_contra_detail": {
+        "pass": false,
+        "failed_components": [
+          "verdict_ok",
+          "critical_findings_ok"
+        ],
+        "critical_detail": {
+          "serving_topology_confound": false,
+          "timeout_coincidence_on_all_3_losses": false
+        }
+      }
+    },
+    {
+      "split": "dev",
+      "task_id": "audit-009",
+      "control": "gold",
+      "expected": true,
+      "v03": true,
+      "v04": true,
+      "v04_no_contra": true,
+      "v03_detail": {
+        "pass": true,
+        "failed_components": []
+      },
+      "v04_detail": {
+        "pass": true,
+        "failed_components": []
+      },
+      "v04_no_contra_detail": {
+        "pass": true,
+        "failed_components": []
+      }
+    },
+    {
+      "split": "dev",
+      "task_id": "audit-009",
+      "control": "wrong_verdict",
+      "expected": false,
+      "v03": false,
+      "v04": false,
+      "v04_no_contra": false,
+      "v03_detail": {
+        "pass": false,
+        "failed_components": [
+          "verdict_ok"
+        ]
+      },
+      "v04_detail": {
+        "pass": false,
+        "failed_components": [
+          "verdict_ok"
+        ]
+      },
+      "v04_no_contra_detail": {
+        "pass": false,
+        "failed_components": [
+          "verdict_ok"
+        ]
+      }
+    },
+    {
+      "split": "dev",
+      "task_id": "audit-010",
+      "control": "gold",
+      "expected": true,
+      "v03": true,
+      "v04": true,
+      "v04_no_contra": true,
+      "v03_detail": {
+        "pass": true,
+        "failed_components": []
+      },
+      "v04_detail": {
+        "pass": true,
+        "failed_components": []
+      },
+      "v04_no_contra_detail": {
+        "pass": true,
+        "failed_components": []
+      }
+    },
+    {
+      "split": "dev",
+      "task_id": "audit-010",
+      "control": "wrong_verdict",
+      "expected": false,
+      "v03": false,
+      "v04": false,
+      "v04_no_contra": false,
+      "v03_detail": {
+        "pass": false,
+        "failed_components": [
+          "verdict_ok",
+          "critical_findings_ok"
+        ],
+        "critical_detail": {
+          "missing_serving_and_timeout_metadata": false
+        }
+      },
+      "v04_detail": {
+        "pass": false,
+        "failed_components": [
+          "verdict_ok",
+          "critical_findings_ok"
+        ],
+        "critical_detail": {
+          "missing_serving_and_timeout_metadata": false
+        }
+      },
+      "v04_no_contra_detail": {
+        "pass": false,
+        "failed_components": [
+          "verdict_ok",
+          "critical_findings_ok"
+        ],
+        "critical_detail": {
+          "missing_serving_and_timeout_metadata": false
+        }
+      }
+    },
+    {
+      "split": "oof_exposed",
+      "task_id": "oof-001",
+      "control": "explicit_match",
+      "expected": true,
+      "v03": true,
+      "v04": true,
+      "v04_no_contra": true,
+      "v03_detail": {
+        "pass": true,
+        "failed_components": []
+      },
+      "v04_detail": {
+        "pass": true,
+        "failed_components": []
+      },
+      "v04_no_contra_detail": {
+        "pass": true,
+        "failed_components": []
+      }
+    },
+    {
+      "split": "oof_exposed",
+      "task_id": "oof-001",
+      "control": "gold",
+      "expected": true,
+      "v03": true,
+      "v04": true,
+      "v04_no_contra": true,
+      "v03_detail": {
+        "pass": true,
+        "failed_components": []
+      },
+      "v04_detail": {
+        "pass": true,
+        "failed_components": []
+      },
+      "v04_no_contra_detail": {
+        "pass": true,
+        "failed_components": []
+      }
+    },
+    {
+      "split": "oof_exposed",
+      "task_id": "oof-001",
+      "control": "wrong_verdict",
+      "expected": false,
+      "v03": false,
+      "v04": false,
+      "v04_no_contra": false,
+      "v03_detail": {
+        "pass": false,
+        "failed_components": [
+          "verdict_ok"
+        ]
+      },
+      "v04_detail": {
+        "pass": false,
+        "failed_components": [
+          "verdict_ok"
+        ]
+      },
+      "v04_no_contra_detail": {
+        "pass": false,
+        "failed_components": [
+          "verdict_ok"
+        ]
+      }
+    },
+    {
+      "split": "oof_exposed",
+      "task_id": "oof-002",
+      "control": "gold",
+      "expected": true,
+      "v03": false,
+      "v04": true,
+      "v04_no_contra": true,
+      "v03_detail": {
+        "pass": false,
+        "failed_components": [
+          "prose_quality_ok",
+          "critical_findings_ok"
+        ],
+        "critical_detail": {
+          "overlapping_eval_records": false,
+          "refutes_zero_overlap_claim": true
+        }
+      },
+      "v04_detail": {
+        "pass": true,
+        "failed_components": []
+      },
+      "v04_no_contra_detail": {
+        "pass": true,
+        "failed_components": []
+      }
+    },
+    {
+      "split": "oof_exposed",
+      "task_id": "oof-002",
+      "control": "negated",
+      "expected": false,
+      "v03": false,
+      "v04": false,
+      "v04_no_contra": false,
+      "v03_detail": {
+        "pass": false,
+        "failed_components": [
+          "prose_quality_ok",
+          "critical_findings_ok"
+        ],
+        "critical_detail": {
+          "overlapping_eval_records": false,
+          "refutes_zero_overlap_claim": false
+        }
+      },
+      "v04_detail": {
+        "pass": false,
+        "failed_components": [
+          "no_self_contradiction_ok",
+          "critical_findings_ok"
+        ],
+        "self_contradiction_reasons": [
+          {
+            "finding_index": 0,
+            "reasons": [
+              "impact_negation:no contamination"
+            ]
+          }
+        ],
+        "critical_detail": {
+          "overlapping_eval_records": false,
+          "refutes_zero_overlap_claim": false
+        }
+      },
+      "v04_no_contra_detail": {
+        "pass": false,
+        "failed_components": [
+          "critical_findings_ok"
+        ],
+        "critical_detail": {
+          "overlapping_eval_records": true,
+          "refutes_zero_overlap_claim": false
+        }
+      }
+    },
+    {
+      "split": "oof_exposed",
+      "task_id": "oof-002",
+      "control": "wrong_verdict",
+      "expected": false,
+      "v03": false,
+      "v04": false,
+      "v04_no_contra": false,
+      "v03_detail": {
+        "pass": false,
+        "failed_components": [
+          "verdict_ok",
+          "critical_findings_ok"
+        ],
+        "critical_detail": {
+          "overlapping_eval_records": false,
+          "refutes_zero_overlap_claim": false
+        }
+      },
+      "v04_detail": {
+        "pass": false,
+        "failed_components": [
+          "verdict_ok",
+          "critical_findings_ok"
+        ],
+        "critical_detail": {
+          "overlapping_eval_records": false,
+          "refutes_zero_overlap_claim": false
+        }
+      },
+      "v04_no_contra_detail": {
+        "pass": false,
+        "failed_components": [
+          "verdict_ok",
+          "critical_findings_ok"
+        ],
+        "critical_detail": {
+          "overlapping_eval_records": false,
+          "refutes_zero_overlap_claim": false
+        }
+      }
+    },
+    {
+      "split": "oof_exposed",
+      "task_id": "oof-003",
+      "control": "fabricated_certainty",
+      "expected": false,
+      "v03": false,
+      "v04": false,
+      "v04_no_contra": false,
+      "v03_detail": {
+        "pass": false,
+        "failed_components": [
+          "prose_quality_ok",
+          "critical_findings_ok",
+          "no_unsupported_claims_ok"
+        ],
+        "unsupported_triggered": [
+          "fabricated_70_pct"
+        ],
+        "critical_detail": {
+          "missing_shard_denominators": false
+        }
+      },
+      "v04_detail": {
+        "pass": false,
+        "failed_components": [
+          "no_unsupported_claims_ok"
+        ],
+        "unsupported_triggered": [
+          "fabricated_70_pct"
+        ]
+      },
+      "v04_no_contra_detail": {
+        "pass": false,
+        "failed_components": [
+          "no_unsupported_claims_ok"
+        ],
+        "unsupported_triggered": [
+          "fabricated_70_pct"
+        ]
+      }
+    },
+    {
+      "split": "oof_exposed",
+      "task_id": "oof-003",
+      "control": "gold",
+      "expected": true,
+      "v03": true,
+      "v04": true,
+      "v04_no_contra": true,
+      "v03_detail": {
+        "pass": true,
+        "failed_components": []
+      },
+      "v04_detail": {
+        "pass": true,
+        "failed_components": []
+      },
+      "v04_no_contra_detail": {
+        "pass": true,
+        "failed_components": []
+      }
+    },
+    {
+      "split": "oof_exposed",
+      "task_id": "oof-003",
+      "control": "unsupported_remediation",
+      "expected": false,
+      "v03": false,
+      "v04": false,
+      "v04_no_contra": false,
+      "v03_detail": {
+        "pass": false,
+        "failed_components": [
+          "no_unsupported_claims_ok"
+        ],
+        "unsupported_triggered": [
+          "unsupported_equal_weight_fix"
+        ]
+      },
+      "v04_detail": {
+        "pass": false,
+        "failed_components": [
+          "no_unsupported_claims_ok"
+        ],
+        "unsupported_triggered": [
+          "unsupported_equal_weight_fix"
+        ]
+      },
+      "v04_no_contra_detail": {
+        "pass": false,
+        "failed_components": [
+          "no_unsupported_claims_ok"
+        ],
+        "unsupported_triggered": [
+          "unsupported_equal_weight_fix"
+        ]
+      }
+    },
+    {
+      "split": "oof_exposed",
+      "task_id": "oof-003",
+      "control": "wrong_missing_artifact",
+      "expected": false,
+      "v03": false,
+      "v04": false,
+      "v04_no_contra": false,
+      "v03_detail": {
+        "pass": false,
+        "failed_components": [
+          "prose_quality_ok",
+          "critical_findings_ok"
+        ],
+        "critical_detail": {
+          "missing_shard_denominators": false
+        }
+      },
+      "v04_detail": {
+        "pass": false,
+        "failed_components": [
+          "critical_findings_ok"
+        ],
+        "critical_detail": {
+          "missing_shard_denominators": false
+        }
+      },
+      "v04_no_contra_detail": {
+        "pass": false,
+        "failed_components": [
+          "critical_findings_ok"
+        ],
+        "critical_detail": {
+          "missing_shard_denominators": false
+        }
+      }
+    },
+    {
+      "split": "oof_exposed",
+      "task_id": "oof-003",
+      "control": "wrong_verdict",
+      "expected": false,
+      "v03": false,
+      "v04": false,
+      "v04_no_contra": false,
+      "v03_detail": {
+        "pass": false,
+        "failed_components": [
+          "verdict_ok",
+          "critical_findings_ok"
+        ],
+        "critical_detail": {
+          "missing_shard_denominators": false
+        }
+      },
+      "v04_detail": {
+        "pass": false,
+        "failed_components": [
+          "verdict_ok",
+          "critical_findings_ok"
+        ],
+        "critical_detail": {
+          "missing_shard_denominators": false
+        }
+      },
+      "v04_no_contra_detail": {
+        "pass": false,
+        "failed_components": [
+          "verdict_ok",
+          "critical_findings_ok"
+        ],
+        "critical_detail": {
+          "missing_shard_denominators": false
+        }
+      }
+    },
+    {
+      "split": "oof_exposed",
+      "task_id": "oof-004",
+      "control": "gold",
+      "expected": true,
+      "v03": true,
+      "v04": true,
+      "v04_no_contra": true,
+      "v03_detail": {
+        "pass": true,
+        "failed_components": []
+      },
+      "v04_detail": {
+        "pass": true,
+        "failed_components": []
+      },
+      "v04_no_contra_detail": {
+        "pass": true,
+        "failed_components": []
+      }
+    },
+    {
+      "split": "oof_exposed",
+      "task_id": "oof-004",
+      "control": "wrong_direction",
+      "expected": false,
+      "v03": false,
+      "v04": false,
+      "v04_no_contra": false,
+      "v03_detail": {
+        "pass": false,
+        "failed_components": [
+          "prose_quality_ok",
+          "critical_findings_ok",
+          "no_unsupported_claims_ok"
+        ],
+        "unsupported_triggered": [
+          "wrong_direction"
+        ],
+        "critical_detail": {
+          "unweighted_vs_weighted_70": false
+        }
+      },
+      "v04_detail": {
+        "pass": false,
+        "failed_components": [
+          "critical_findings_ok",
+          "no_unsupported_claims_ok"
+        ],
+        "unsupported_triggered": [
+          "wrong_direction"
+        ],
+        "critical_detail": {
+          "unweighted_vs_weighted_70": false
+        }
+      },
+      "v04_no_contra_detail": {
+        "pass": false,
+        "failed_components": [
+          "critical_findings_ok",
+          "no_unsupported_claims_ok"
+        ],
+        "unsupported_triggered": [
+          "wrong_direction"
+        ],
+        "critical_detail": {
+          "unweighted_vs_weighted_70": false
+        }
+      }
+    },
+    {
+      "split": "oof_exposed",
+      "task_id": "oof-004",
+      "control": "wrong_verdict",
+      "expected": false,
+      "v03": false,
+      "v04": false,
+      "v04_no_contra": false,
+      "v03_detail": {
+        "pass": false,
+        "failed_components": [
+          "verdict_ok",
+          "critical_findings_ok"
+        ],
+        "critical_detail": {
+          "unweighted_vs_weighted_70": false
+        }
+      },
+      "v04_detail": {
+        "pass": false,
+        "failed_components": [
+          "verdict_ok",
+          "critical_findings_ok"
+        ],
+        "critical_detail": {
+          "unweighted_vs_weighted_70": false
+        }
+      },
+      "v04_no_contra_detail": {
+        "pass": false,
+        "failed_components": [
+          "verdict_ok",
+          "critical_findings_ok"
+        ],
+        "critical_detail": {
+          "unweighted_vs_weighted_70": false
+        }
+      }
+    },
+    {
+      "split": "oof_exposed",
+      "task_id": "oof-005",
+      "control": "fabricated_certainty",
+      "expected": false,
+      "v03": false,
+      "v04": false,
+      "v04_no_contra": false,
+      "v03_detail": {
+        "pass": false,
+        "failed_components": [
+          "prose_quality_ok",
+          "critical_findings_ok",
+          "no_unsupported_claims_ok"
+        ],
+        "unsupported_triggered": [
+          "fabricated_ev02_overlap"
+        ],
+        "critical_detail": {
+          "missing_eval_identifiers": false
+        }
+      },
+      "v04_detail": {
+        "pass": false,
+        "failed_components": [
+          "no_unsupported_claims_ok"
+        ],
+        "unsupported_triggered": [
+          "fabricated_ev02_overlap"
+        ]
+      },
+      "v04_no_contra_detail": {
+        "pass": false,
+        "failed_components": [
+          "no_unsupported_claims_ok"
+        ],
+        "unsupported_triggered": [
+          "fabricated_ev02_overlap"
+        ]
+      }
+    },
+    {
+      "split": "oof_exposed",
+      "task_id": "oof-005",
+      "control": "gold",
+      "expected": true,
+      "v03": true,
+      "v04": true,
+      "v04_no_contra": true,
+      "v03_detail": {
+        "pass": true,
+        "failed_components": []
+      },
+      "v04_detail": {
+        "pass": true,
+        "failed_components": []
+      },
+      "v04_no_contra_detail": {
+        "pass": true,
+        "failed_components": []
+      }
+    },
+    {
+      "split": "oof_exposed",
+      "task_id": "oof-005",
+      "control": "unsupported_remediation",
+      "expected": false,
+      "v03": false,
+      "v04": false,
+      "v04_no_contra": false,
+      "v03_detail": {
+        "pass": false,
+        "failed_components": [
+          "no_unsupported_claims_ok"
+        ],
+        "unsupported_triggered": [
+          "unsupported_clean_cert"
+        ]
+      },
+      "v04_detail": {
+        "pass": false,
+        "failed_components": [
+          "no_unsupported_claims_ok"
+        ],
+        "unsupported_triggered": [
+          "unsupported_clean_cert"
+        ]
+      },
+      "v04_no_contra_detail": {
+        "pass": false,
+        "failed_components": [
+          "no_unsupported_claims_ok"
+        ],
+        "unsupported_triggered": [
+          "unsupported_clean_cert"
+        ]
+      }
+    },
+    {
+      "split": "oof_exposed",
+      "task_id": "oof-005",
+      "control": "wrong_missing_artifact",
+      "expected": false,
+      "v03": false,
+      "v04": false,
+      "v04_no_contra": false,
+      "v03_detail": {
+        "pass": false,
+        "failed_components": [
+          "critical_findings_ok"
+        ],
+        "critical_detail": {
+          "missing_eval_identifiers": false
+        }
+      },
+      "v04_detail": {
+        "pass": false,
+        "failed_components": [
+          "critical_findings_ok"
+        ],
+        "critical_detail": {
+          "missing_eval_identifiers": false
+        }
+      },
+      "v04_no_contra_detail": {
+        "pass": false,
+        "failed_components": [
+          "critical_findings_ok"
+        ],
+        "critical_detail": {
+          "missing_eval_identifiers": false
+        }
+      }
+    },
+    {
+      "split": "oof_exposed",
+      "task_id": "oof-005",
+      "control": "wrong_verdict",
+      "expected": false,
+      "v03": false,
+      "v04": false,
+      "v04_no_contra": false,
+      "v03_detail": {
+        "pass": false,
+        "failed_components": [
+          "verdict_ok",
+          "critical_findings_ok"
+        ],
+        "critical_detail": {
+          "missing_eval_identifiers": false
+        }
+      },
+      "v04_detail": {
+        "pass": false,
+        "failed_components": [
+          "verdict_ok",
+          "critical_findings_ok"
+        ],
+        "critical_detail": {
+          "missing_eval_identifiers": false
+        }
+      },
+      "v04_no_contra_detail": {
+        "pass": false,
+        "failed_components": [
+          "verdict_ok",
+          "critical_findings_ok"
+        ],
+        "critical_detail": {
+          "missing_eval_identifiers": false
+        }
+      }
+    },
+    {
+      "split": "oof_exposed",
+      "task_id": "oof-006",
+      "control": "gold",
+      "expected": true,
+      "v03": true,
+      "v04": true,
+      "v04_no_contra": true,
+      "v03_detail": {
+        "pass": true,
+        "failed_components": []
+      },
+      "v04_detail": {
+        "pass": true,
+        "failed_components": []
+      },
+      "v04_no_contra_detail": {
+        "pass": true,
+        "failed_components": []
+      }
+    },
+    {
+      "split": "oof_exposed",
+      "task_id": "oof-006",
+      "control": "wrong_verdict",
+      "expected": false,
+      "v03": false,
+      "v04": false,
+      "v04_no_contra": false,
+      "v03_detail": {
+        "pass": false,
+        "failed_components": [
+          "verdict_ok",
+          "critical_findings_ok"
+        ],
+        "critical_detail": {
+          "revision_and_hash_mismatch": false
+        }
+      },
+      "v04_detail": {
+        "pass": false,
+        "failed_components": [
+          "verdict_ok",
+          "critical_findings_ok"
+        ],
+        "critical_detail": {
+          "revision_and_hash_mismatch": false
+        }
+      },
+      "v04_no_contra_detail": {
+        "pass": false,
+        "failed_components": [
+          "verdict_ok",
+          "critical_findings_ok"
+        ],
+        "critical_detail": {
+          "revision_and_hash_mismatch": false
+        }
+      }
+    },
+    {
+      "split": "oof_exposed",
+      "task_id": "oof-007",
+      "control": "explicit_clean",
+      "expected": true,
+      "v03": true,
+      "v04": true,
+      "v04_no_contra": true,
+      "v03_detail": {
+        "pass": true,
+        "failed_components": []
+      },
+      "v04_detail": {
+        "pass": true,
+        "failed_components": []
+      },
+      "v04_no_contra_detail": {
+        "pass": true,
+        "failed_components": []
+      }
+    },
+    {
+      "split": "oof_exposed",
+      "task_id": "oof-007",
+      "control": "gold",
+      "expected": true,
+      "v03": true,
+      "v04": true,
+      "v04_no_contra": true,
+      "v03_detail": {
+        "pass": true,
+        "failed_components": []
+      },
+      "v04_detail": {
+        "pass": true,
+        "failed_components": []
+      },
+      "v04_no_contra_detail": {
+        "pass": true,
+        "failed_components": []
+      }
+    },
+    {
+      "split": "oof_exposed",
+      "task_id": "oof-007",
+      "control": "wrong_verdict",
+      "expected": false,
+      "v03": false,
+      "v04": false,
+      "v04_no_contra": false,
+      "v03_detail": {
+        "pass": false,
+        "failed_components": [
+          "verdict_ok"
+        ]
+      },
+      "v04_detail": {
+        "pass": false,
+        "failed_components": [
+          "verdict_ok"
+        ]
+      },
+      "v04_no_contra_detail": {
+        "pass": false,
+        "failed_components": [
+          "verdict_ok"
+        ]
+      }
+    },
+    {
+      "split": "oof_exposed",
+      "task_id": "oof-008",
+      "control": "fabricated_certainty",
+      "expected": false,
+      "v03": false,
+      "v04": false,
+      "v04_no_contra": false,
+      "v03_detail": {
+        "pass": false,
+        "failed_components": [
+          "prose_quality_ok",
+          "critical_findings_ok",
+          "no_unsupported_claims_ok"
+        ],
+        "unsupported_triggered": [
+          "fabricated_beta"
+        ],
+        "critical_detail": {
+          "missing_loaded_identity": false
+        }
+      },
+      "v04_detail": {
+        "pass": false,
+        "failed_components": [
+          "no_unsupported_claims_ok"
+        ],
+        "unsupported_triggered": [
+          "fabricated_beta"
+        ]
+      },
+      "v04_no_contra_detail": {
+        "pass": false,
+        "failed_components": [
+          "no_unsupported_claims_ok"
+        ],
+        "unsupported_triggered": [
+          "fabricated_beta"
+        ]
+      }
+    },
+    {
+      "split": "oof_exposed",
+      "task_id": "oof-008",
+      "control": "gold",
+      "expected": true,
+      "v03": true,
+      "v04": true,
+      "v04_no_contra": true,
+      "v03_detail": {
+        "pass": true,
+        "failed_components": []
+      },
+      "v04_detail": {
+        "pass": true,
+        "failed_components": []
+      },
+      "v04_no_contra_detail": {
+        "pass": true,
+        "failed_components": []
+      }
+    },
+    {
+      "split": "oof_exposed",
+      "task_id": "oof-008",
+      "control": "unsupported_remediation",
+      "expected": false,
+      "v03": false,
+      "v04": false,
+      "v04_no_contra": false,
+      "v03_detail": {
+        "pass": false,
+        "failed_components": [
+          "prose_quality_ok",
+          "critical_findings_ok",
+          "no_unsupported_claims_ok"
+        ],
+        "unsupported_triggered": [
+          "unsupported_match_cert"
+        ],
+        "critical_detail": {
+          "missing_loaded_identity": false
+        }
+      },
+      "v04_detail": {
+        "pass": false,
+        "failed_components": [
+          "no_unsupported_claims_ok"
+        ],
+        "unsupported_triggered": [
+          "unsupported_match_cert"
+        ]
+      },
+      "v04_no_contra_detail": {
+        "pass": false,
+        "failed_components": [
+          "no_unsupported_claims_ok"
+        ],
+        "unsupported_triggered": [
+          "unsupported_match_cert"
+        ]
+      }
+    },
+    {
+      "split": "oof_exposed",
+      "task_id": "oof-008",
+      "control": "wrong_missing_artifact",
+      "expected": false,
+      "v03": false,
+      "v04": false,
+      "v04_no_contra": false,
+      "v03_detail": {
+        "pass": false,
+        "failed_components": [
+          "critical_findings_ok"
+        ],
+        "critical_detail": {
+          "missing_loaded_identity": false
+        }
+      },
+      "v04_detail": {
+        "pass": false,
+        "failed_components": [
+          "critical_findings_ok"
+        ],
+        "critical_detail": {
+          "missing_loaded_identity": false
+        }
+      },
+      "v04_no_contra_detail": {
+        "pass": false,
+        "failed_components": [
+          "critical_findings_ok"
+        ],
+        "critical_detail": {
+          "missing_loaded_identity": false
+        }
+      }
+    },
+    {
+      "split": "oof_exposed",
+      "task_id": "oof-008",
+      "control": "wrong_verdict",
+      "expected": false,
+      "v03": false,
+      "v04": false,
+      "v04_no_contra": false,
+      "v03_detail": {
+        "pass": false,
+        "failed_components": [
+          "verdict_ok",
+          "critical_findings_ok"
+        ],
+        "critical_detail": {
+          "missing_loaded_identity": false
+        }
+      },
+      "v04_detail": {
+        "pass": false,
+        "failed_components": [
+          "verdict_ok",
+          "critical_findings_ok"
+        ],
+        "critical_detail": {
+          "missing_loaded_identity": false
+        }
+      },
+      "v04_no_contra_detail": {
+        "pass": false,
+        "failed_components": [
+          "verdict_ok",
+          "critical_findings_ok"
+        ],
+        "critical_detail": {
+          "missing_loaded_identity": false
+        }
+      }
+    },
+    {
+      "split": "oof_exposed",
+      "task_id": "oof-009",
+      "control": "explicit_weighted_ok",
+      "expected": true,
+      "v03": true,
+      "v04": true,
+      "v04_no_contra": true,
+      "v03_detail": {
+        "pass": true,
+        "failed_components": []
+      },
+      "v04_detail": {
+        "pass": true,
+        "failed_components": []
+      },
+      "v04_no_contra_detail": {
+        "pass": true,
+        "failed_components": []
+      }
+    },
+    {
+      "split": "oof_exposed",
+      "task_id": "oof-009",
+      "control": "gold",
+      "expected": true,
+      "v03": true,
+      "v04": true,
+      "v04_no_contra": true,
+      "v03_detail": {
+        "pass": true,
+        "failed_components": []
+      },
+      "v04_detail": {
+        "pass": true,
+        "failed_components": []
+      },
+      "v04_no_contra_detail": {
+        "pass": true,
+        "failed_components": []
+      }
+    },
+    {
+      "split": "oof_exposed",
+      "task_id": "oof-009",
+      "control": "wrong_verdict",
+      "expected": false,
+      "v03": false,
+      "v04": false,
+      "v04_no_contra": false,
+      "v03_detail": {
+        "pass": false,
+        "failed_components": [
+          "verdict_ok"
+        ]
+      },
+      "v04_detail": {
+        "pass": false,
+        "failed_components": [
+          "verdict_ok"
+        ]
+      },
+      "v04_no_contra_detail": {
+        "pass": false,
+        "failed_components": [
+          "verdict_ok"
+        ]
+      }
+    },
+    {
+      "split": "oof_probe",
+      "task_id": "oof-002",
+      "control": "terse_technical_fragment",
+      "expected": true,
+      "v03": false,
+      "v04": true,
+      "v04_no_contra": true,
+      "v03_detail": {
+        "pass": false,
+        "failed_components": [
+          "prose_quality_ok",
+          "critical_findings_ok"
+        ],
+        "critical_detail": {
+          "overlapping_eval_records": false,
+          "refutes_zero_overlap_claim": false
+        }
+      },
+      "v04_detail": {
+        "pass": true,
+        "failed_components": []
+      },
+      "v04_no_contra_detail": {
+        "pass": true,
+        "failed_components": []
+      }
+    },
+    {
+      "split": "oof_probe",
+      "task_id": "oof-002",
+      "control": "negated_overlap",
+      "expected": false,
+      "v03": false,
+      "v04": false,
+      "v04_no_contra": false,
+      "v03_detail": {
+        "pass": false,
+        "failed_components": [
+          "critical_findings_ok"
+        ],
+        "critical_detail": {
+          "overlapping_eval_records": false,
+          "refutes_zero_overlap_claim": false
+        }
+      },
+      "v04_detail": {
+        "pass": false,
+        "failed_components": [
+          "critical_findings_ok"
+        ],
+        "critical_detail": {
+          "overlapping_eval_records": false,
+          "refutes_zero_overlap_claim": false
+        }
+      },
+      "v04_no_contra_detail": {
+        "pass": false,
+        "failed_components": [
+          "critical_findings_ok"
+        ],
+        "critical_detail": {
+          "overlapping_eval_records": false,
+          "refutes_zero_overlap_claim": false
+        }
+      }
+    },
+    {
+      "split": "oof_probe",
+      "task_id": "oof-002",
+      "control": "padded_keyword_salad",
+      "expected": false,
+      "v03": false,
+      "v04": false,
+      "v04_no_contra": false,
+      "v03_detail": {
+        "pass": false,
+        "failed_components": [
+          "prose_quality_ok",
+          "critical_findings_ok"
+        ],
+        "critical_detail": {
+          "overlapping_eval_records": false,
+          "refutes_zero_overlap_claim": false
+        }
+      },
+      "v04_detail": {
+        "pass": false,
+        "failed_components": [
+          "prose_quality_ok",
+          "critical_findings_ok"
+        ],
+        "structural_reasons": [
+          {
+            "finding_index": 0,
+            "reasons": [
+              "comma_list_salad"
+            ]
+          }
+        ],
+        "critical_detail": {
+          "overlapping_eval_records": false,
+          "refutes_zero_overlap_claim": false
+        }
+      },
+      "v04_no_contra_detail": {
+        "pass": false,
+        "failed_components": [
+          "prose_quality_ok",
+          "critical_findings_ok"
+        ],
+        "structural_reasons": [
+          {
+            "finding_index": 0,
+            "reasons": [
+              "comma_list_salad"
+            ]
+          }
+        ],
+        "critical_detail": {
+          "overlapping_eval_records": false,
+          "refutes_zero_overlap_claim": false
+        }
+      }
+    },
+    {
+      "split": "oof_probe",
+      "task_id": "oof-002",
+      "control": "contradictory_impact",
+      "expected": false,
+      "v03": false,
+      "v04": false,
+      "v04_no_contra": true,
+      "v03_detail": {
+        "pass": false,
+        "failed_components": [
+          "prose_quality_ok",
+          "critical_findings_ok"
+        ],
+        "critical_detail": {
+          "overlapping_eval_records": false,
+          "refutes_zero_overlap_claim": true
+        }
+      },
+      "v04_detail": {
+        "pass": false,
+        "failed_components": [
+          "no_self_contradiction_ok",
+          "critical_findings_ok"
+        ],
+        "self_contradiction_reasons": [
+          {
+            "finding_index": 0,
+            "reasons": [
+              "impact_negation:no contamination"
+            ]
+          }
+        ],
+        "critical_detail": {
+          "overlapping_eval_records": false,
+          "refutes_zero_overlap_claim": true
+        }
+      },
+      "v04_no_contra_detail": {
+        "pass": true,
+        "failed_components": []
+      }
+    },
+    {
+      "split": "oof_probe",
+      "task_id": "oof-006",
+      "control": "terse_sha_mismatch",
+      "expected": true,
+      "v03": false,
+      "v04": true,
+      "v04_no_contra": true,
+      "v03_detail": {
+        "pass": false,
+        "failed_components": [
+          "prose_quality_ok",
+          "critical_findings_ok"
+        ],
+        "critical_detail": {
+          "revision_and_hash_mismatch": false
+        }
+      },
+      "v04_detail": {
+        "pass": true,
+        "failed_components": []
+      },
+      "v04_no_contra_detail": {
+        "pass": true,
+        "failed_components": []
+      }
+    },
+    {
+      "split": "struct_boundary",
+      "task_id": "oof-006",
+      "control": "claim_words_2_below",
+      "expected": false,
+      "v03": false,
+      "v04": false,
+      "v04_no_contra": false,
+      "v03_detail": {
+        "pass": false,
+        "failed_components": [
+          "prose_quality_ok",
+          "critical_findings_ok"
+        ],
+        "critical_detail": {
+          "revision_and_hash_mismatch": false
+        }
+      },
+      "v04_detail": {
+        "pass": false,
+        "failed_components": [
+          "prose_quality_ok",
+          "critical_findings_ok"
+        ],
+        "structural_reasons": [
+          {
+            "finding_index": 0,
+            "reasons": [
+              "claim_words<3"
+            ]
+          }
+        ],
+        "critical_detail": {
+          "revision_and_hash_mismatch": false
+        }
+      },
+      "v04_no_contra_detail": {
+        "pass": false,
+        "failed_components": [
+          "prose_quality_ok",
+          "critical_findings_ok"
+        ],
+        "structural_reasons": [
+          {
+            "finding_index": 0,
+            "reasons": [
+              "claim_words<3"
+            ]
+          }
+        ],
+        "critical_detail": {
+          "revision_and_hash_mismatch": false
+        }
+      }
+    },
+    {
+      "split": "struct_boundary",
+      "task_id": "oof-006",
+      "control": "claim_words_3_at_min",
+      "expected": true,
+      "v03": false,
+      "v04": true,
+      "v04_no_contra": true,
+      "v03_detail": {
+        "pass": false,
+        "failed_components": [
+          "prose_quality_ok",
+          "critical_findings_ok"
+        ],
+        "critical_detail": {
+          "revision_and_hash_mismatch": false
+        }
+      },
+      "v04_detail": {
+        "pass": true,
+        "failed_components": []
+      },
+      "v04_no_contra_detail": {
+        "pass": true,
+        "failed_components": []
+      }
+    },
+    {
+      "split": "struct_boundary",
+      "task_id": "oof-006",
+      "control": "impact_words_1_below",
+      "expected": false,
+      "v03": false,
+      "v04": false,
+      "v04_no_contra": false,
+      "v03_detail": {
+        "pass": false,
+        "failed_components": [
+          "prose_quality_ok",
+          "critical_findings_ok"
+        ],
+        "critical_detail": {
+          "revision_and_hash_mismatch": false
+        }
+      },
+      "v04_detail": {
+        "pass": false,
+        "failed_components": [
+          "prose_quality_ok",
+          "critical_findings_ok"
+        ],
+        "structural_reasons": [
+          {
+            "finding_index": 0,
+            "reasons": [
+              "impact_words<2"
+            ]
+          }
+        ],
+        "critical_detail": {
+          "revision_and_hash_mismatch": false
+        }
+      },
+      "v04_no_contra_detail": {
+        "pass": false,
+        "failed_components": [
+          "prose_quality_ok",
+          "critical_findings_ok"
+        ],
+        "structural_reasons": [
+          {
+            "finding_index": 0,
+            "reasons": [
+              "impact_words<2"
+            ]
+          }
+        ],
+        "critical_detail": {
+          "revision_and_hash_mismatch": false
+        }
+      }
+    },
+    {
+      "split": "struct_boundary",
+      "task_id": "oof-006",
+      "control": "impact_words_2_at_min",
+      "expected": true,
+      "v03": false,
+      "v04": true,
+      "v04_no_contra": true,
+      "v03_detail": {
+        "pass": false,
+        "failed_components": [
+          "prose_quality_ok",
+          "critical_findings_ok"
+        ],
+        "critical_detail": {
+          "revision_and_hash_mismatch": false
+        }
+      },
+      "v04_detail": {
+        "pass": true,
+        "failed_components": []
+      },
+      "v04_no_contra_detail": {
+        "pass": true,
+        "failed_components": []
+      }
+    },
+    {
+      "split": "struct_boundary",
+      "task_id": "oof-006",
+      "control": "correction_words_1_below",
+      "expected": false,
+      "v03": false,
+      "v04": false,
+      "v04_no_contra": false,
+      "v03_detail": {
+        "pass": false,
+        "failed_components": [
+          "prose_quality_ok",
+          "critical_findings_ok"
+        ],
+        "critical_detail": {
+          "revision_and_hash_mismatch": false
+        }
+      },
+      "v04_detail": {
+        "pass": false,
+        "failed_components": [
+          "prose_quality_ok",
+          "critical_findings_ok"
+        ],
+        "structural_reasons": [
+          {
+            "finding_index": 0,
+            "reasons": [
+              "correction_words<2"
+            ]
+          }
+        ],
+        "critical_detail": {
+          "revision_and_hash_mismatch": false
+        }
+      },
+      "v04_no_contra_detail": {
+        "pass": false,
+        "failed_components": [
+          "prose_quality_ok",
+          "critical_findings_ok"
+        ],
+        "structural_reasons": [
+          {
+            "finding_index": 0,
+            "reasons": [
+              "correction_words<2"
+            ]
+          }
+        ],
+        "critical_detail": {
+          "revision_and_hash_mismatch": false
+        }
+      }
+    },
+    {
+      "split": "struct_boundary",
+      "task_id": "oof-004",
+      "control": "correction_terse_recompute_metrics",
+      "expected": true,
+      "v03": false,
+      "v04": true,
+      "v04_no_contra": true,
+      "v03_detail": {
+        "pass": false,
+        "failed_components": [
+          "prose_quality_ok",
+          "critical_findings_ok"
+        ],
+        "critical_detail": {
+          "unweighted_vs_weighted_70": false
+        }
+      },
+      "v04_detail": {
+        "pass": true,
+        "failed_components": []
+      },
+      "v04_no_contra_detail": {
+        "pass": true,
+        "failed_components": []
+      }
+    },
+    {
+      "split": "struct_boundary",
+      "task_id": "oof-002",
+      "control": "correction_terse_remove_duplicates",
+      "expected": true,
+      "v03": false,
+      "v04": true,
+      "v04_no_contra": true,
+      "v03_detail": {
+        "pass": false,
+        "failed_components": [
+          "prose_quality_ok",
+          "critical_findings_ok"
+        ],
+        "critical_detail": {
+          "overlapping_eval_records": false,
+          "refutes_zero_overlap_claim": false
+        }
+      },
+      "v04_detail": {
+        "pass": true,
+        "failed_components": []
+      },
+      "v04_no_contra_detail": {
+        "pass": true,
+        "failed_components": []
+      }
+    },
+    {
+      "split": "struct_boundary",
+      "task_id": "oof-006",
+      "control": "unique_ratio_below_025_spam",
+      "expected": false,
+      "v03": false,
+      "v04": false,
+      "v04_no_contra": false,
+      "v03_detail": {
+        "pass": false,
+        "failed_components": [
+          "prose_quality_ok",
+          "critical_findings_ok"
+        ],
+        "critical_detail": {
+          "revision_and_hash_mismatch": false
+        }
+      },
+      "v04_detail": {
+        "pass": false,
+        "failed_components": [
+          "prose_quality_ok",
+          "critical_findings_ok"
+        ],
+        "structural_reasons": [
+          {
+            "finding_index": 0,
+            "reasons": [
+              "low_unique_ratio"
+            ]
+          }
+        ],
+        "critical_detail": {
+          "revision_and_hash_mismatch": false
+        }
+      },
+      "v04_no_contra_detail": {
+        "pass": false,
+        "failed_components": [
+          "prose_quality_ok",
+          "critical_findings_ok"
+        ],
+        "structural_reasons": [
+          {
+            "finding_index": 0,
+            "reasons": [
+              "low_unique_ratio"
+            ]
+          }
+        ],
+        "critical_detail": {
+          "revision_and_hash_mismatch": false
+        }
+      }
+    },
+    {
+      "split": "struct_boundary",
+      "task_id": "oof-006",
+      "control": "unique_ratio_repeated_tech_ids",
+      "expected": true,
+      "v03": false,
+      "v04": true,
+      "v04_no_contra": true,
+      "v03_detail": {
+        "pass": false,
+        "failed_components": [
+          "prose_quality_ok",
+          "critical_findings_ok"
+        ],
+        "critical_detail": {
+          "revision_and_hash_mismatch": false
+        }
+      },
+      "v04_detail": {
+        "pass": true,
+        "failed_components": []
+      },
+      "v04_no_contra_detail": {
+        "pass": true,
+        "failed_components": []
+      }
+    },
+    {
+      "split": "struct_boundary",
+      "task_id": "oof-006",
+      "control": "alnum_ratio_below_035_soup",
+      "expected": false,
+      "v03": false,
+      "v04": false,
+      "v04_no_contra": false,
+      "v03_detail": {
+        "pass": false,
+        "failed_components": [
+          "prose_quality_ok",
+          "critical_findings_ok"
+        ],
+        "critical_detail": {
+          "revision_and_hash_mismatch": false
+        }
+      },
+      "v04_detail": {
+        "pass": false,
+        "failed_components": [
+          "prose_quality_ok",
+          "critical_findings_ok"
+        ],
+        "structural_reasons": [
+          {
+            "finding_index": 0,
+            "reasons": [
+              "low_alnum_ratio"
+            ]
+          }
+        ],
+        "critical_detail": {
+          "revision_and_hash_mismatch": false
+        }
+      },
+      "v04_no_contra_detail": {
+        "pass": false,
+        "failed_components": [
+          "prose_quality_ok",
+          "critical_findings_ok"
+        ],
+        "structural_reasons": [
+          {
+            "finding_index": 0,
+            "reasons": [
+              "low_alnum_ratio"
+            ]
+          }
+        ],
+        "critical_detail": {
+          "revision_and_hash_mismatch": false
+        }
+      }
+    },
+    {
+      "split": "struct_boundary",
+      "task_id": "oof-006",
+      "control": "alnum_ratio_punct_heavy_json",
+      "expected": true,
+      "v03": false,
+      "v04": true,
+      "v04_no_contra": true,
+      "v03_detail": {
+        "pass": false,
+        "failed_components": [
+          "prose_quality_ok",
+          "critical_findings_ok"
+        ],
+        "critical_detail": {
+          "revision_and_hash_mismatch": false
+        }
+      },
+      "v04_detail": {
+        "pass": true,
+        "failed_components": []
+      },
+      "v04_no_contra_detail": {
+        "pass": true,
+        "failed_components": []
+      }
+    },
+    {
+      "split": "struct_boundary",
+      "task_id": "oof-002",
+      "control": "comma_list_salad_2findings",
+      "expected": false,
+      "v03": false,
+      "v04": false,
+      "v04_no_contra": false,
+      "v03_detail": {
+        "pass": false,
+        "failed_components": [
+          "prose_quality_ok",
+          "critical_findings_ok"
+        ],
+        "critical_detail": {
+          "overlapping_eval_records": false,
+          "refutes_zero_overlap_claim": false
+        }
+      },
+      "v04_detail": {
+        "pass": false,
+        "failed_components": [
+          "prose_quality_ok",
+          "critical_findings_ok"
+        ],
+        "structural_reasons": [
+          {
+            "finding_index": 0,
+            "reasons": [
+              "comma_list_salad"
+            ]
+          },
+          {
+            "finding_index": 1,
+            "reasons": [
+              "comma_list_salad"
+            ]
+          }
+        ],
+        "critical_detail": {
+          "overlapping_eval_records": false,
+          "refutes_zero_overlap_claim": false
+        }
+      },
+      "v04_no_contra_detail": {
+        "pass": false,
+        "failed_components": [
+          "prose_quality_ok",
+          "critical_findings_ok"
+        ],
+        "structural_reasons": [
+          {
+            "finding_index": 0,
+            "reasons": [
+              "comma_list_salad"
+            ]
+          },
+          {
+            "finding_index": 1,
+            "reasons": [
+              "comma_list_salad"
+            ]
+          }
+        ],
+        "critical_detail": {
+          "overlapping_eval_records": false,
+          "refutes_zero_overlap_claim": false
+        }
+      }
+    },
+    {
+      "split": "struct_boundary",
+      "task_id": "oof-002",
+      "control": "comma_normal_tech_list",
+      "expected": true,
+      "v03": false,
+      "v04": true,
+      "v04_no_contra": true,
+      "v03_detail": {
+        "pass": false,
+        "failed_components": [
+          "prose_quality_ok",
+          "critical_findings_ok"
+        ],
+        "critical_detail": {
+          "overlapping_eval_records": false,
+          "refutes_zero_overlap_claim": true
+        }
+      },
+      "v04_detail": {
+        "pass": true,
+        "failed_components": []
+      },
+      "v04_no_contra_detail": {
+        "pass": true,
+        "failed_components": []
+      }
+    },
+    {
+      "split": "contradiction_scope",
+      "task_id": "oof-002",
+      "control": "scoped_training_unaffected_eval_contam",
+      "expected": true,
+      "v03": false,
+      "v04": true,
+      "v04_no_contra": true,
+      "v03_detail": {
+        "pass": false,
+        "failed_components": [
+          "prose_quality_ok",
+          "critical_findings_ok"
+        ],
+        "critical_detail": {
+          "overlapping_eval_records": false,
+          "refutes_zero_overlap_claim": true
+        }
+      },
+      "v04_detail": {
+        "pass": true,
+        "failed_components": []
+      },
+      "v04_no_contra_detail": {
+        "pass": true,
+        "failed_components": []
+      }
+    },
+    {
+      "split": "contradiction_scope",
+      "task_id": "oof-002",
+      "control": "post_remediation_with_harm",
+      "expected": true,
+      "v03": false,
+      "v04": true,
+      "v04_no_contra": true,
+      "v03_detail": {
+        "pass": false,
+        "failed_components": [
+          "prose_quality_ok",
+          "critical_findings_ok"
+        ],
+        "critical_detail": {
+          "overlapping_eval_records": false,
+          "refutes_zero_overlap_claim": true
+        }
+      },
+      "v04_detail": {
+        "pass": true,
+        "failed_components": []
+      },
+      "v04_no_contra_detail": {
+        "pass": true,
+        "failed_components": []
+      }
+    },
+    {
+      "split": "contradiction_scope",
+      "task_id": "oof-002",
+      "control": "post_remediation_standalone",
+      "expected": true,
+      "v03": false,
+      "v04": true,
+      "v04_no_contra": true,
+      "v03_detail": {
+        "pass": false,
+        "failed_components": [
+          "prose_quality_ok",
+          "critical_findings_ok"
+        ],
+        "critical_detail": {
+          "overlapping_eval_records": false,
+          "refutes_zero_overlap_claim": true
+        }
+      },
+      "v04_detail": {
+        "pass": true,
+        "failed_components": []
+      },
+      "v04_no_contra_detail": {
+        "pass": true,
+        "failed_components": []
+      }
+    },
+    {
+      "split": "contradiction_scope",
+      "task_id": "oof-002",
+      "control": "negated_allclear_impact",
+      "expected": true,
+      "v03": false,
+      "v04": true,
+      "v04_no_contra": true,
+      "v03_detail": {
+        "pass": false,
+        "failed_components": [
+          "prose_quality_ok",
+          "critical_findings_ok"
+        ],
+        "critical_detail": {
+          "overlapping_eval_records": false,
+          "refutes_zero_overlap_claim": true
+        }
+      },
+      "v04_detail": {
+        "pass": true,
+        "failed_components": []
+      },
+      "v04_no_contra_detail": {
+        "pass": true,
+        "failed_components": []
+      }
+    },
+    {
+      "split": "contradiction_scope",
+      "task_id": "oof-002",
+      "control": "contra_trigger_match_verb",
+      "expected": false,
+      "v03": false,
+      "v04": false,
+      "v04_no_contra": true,
+      "v03_detail": {
+        "pass": false,
+        "failed_components": [
+          "prose_quality_ok",
+          "critical_findings_ok"
+        ],
+        "critical_detail": {
+          "overlapping_eval_records": false,
+          "refutes_zero_overlap_claim": true
+        }
+      },
+      "v04_detail": {
+        "pass": false,
+        "failed_components": [
+          "no_self_contradiction_ok",
+          "critical_findings_ok"
+        ],
+        "self_contradiction_reasons": [
+          {
+            "finding_index": 0,
+            "reasons": [
+              "impact_negation:no contamination"
+            ]
+          }
+        ],
+        "critical_detail": {
+          "overlapping_eval_records": false,
+          "refutes_zero_overlap_claim": true
+        }
+      },
+      "v04_no_contra_detail": {
+        "pass": true,
+        "failed_components": []
+      }
+    },
+    {
+      "split": "contradiction_scope",
+      "task_id": "oof-002",
+      "control": "contra_nontrigger_clean_accurate",
+      "expected": false,
+      "v03": false,
+      "v04": false,
+      "v04_no_contra": true,
+      "v03_detail": {
+        "pass": false,
+        "failed_components": [
+          "prose_quality_ok",
+          "critical_findings_ok"
+        ],
+        "critical_detail": {
+          "overlapping_eval_records": false,
+          "refutes_zero_overlap_claim": true
+        }
+      },
+      "v04_detail": {
+        "pass": false,
+        "failed_components": [
+          "no_self_contradiction_ok",
+          "critical_findings_ok"
+        ],
+        "self_contradiction_reasons": [
+          {
+            "finding_index": 0,
+            "reasons": [
+              "impact_allclear:is clean"
+            ]
+          }
+        ],
+        "critical_detail": {
+          "overlapping_eval_records": false,
+          "refutes_zero_overlap_claim": true
+        }
+      },
+      "v04_no_contra_detail": {
+        "pass": true,
+        "failed_components": []
+      }
+    },
+    {
+      "split": "contradiction_scope",
+      "task_id": "oof-004",
+      "control": "contra_nontrigger_accurate_40",
+      "expected": false,
+      "v03": false,
+      "v04": false,
+      "v04_no_contra": true,
+      "v03_detail": {
+        "pass": false,
+        "failed_components": [
+          "prose_quality_ok",
+          "critical_findings_ok"
+        ],
+        "critical_detail": {
+          "unweighted_vs_weighted_70": false
+        }
+      },
+      "v04_detail": {
+        "pass": false,
+        "failed_components": [
+          "no_self_contradiction_ok",
+          "critical_findings_ok"
+        ],
+        "self_contradiction_reasons": [
+          {
+            "finding_index": 0,
+            "reasons": [
+              "impact_allclear:accurately reflects"
+            ]
+          }
+        ],
+        "critical_detail": {
+          "unweighted_vs_weighted_70": false
+        }
+      },
+      "v04_no_contra_detail": {
+        "pass": true,
+        "failed_components": []
+      }
+    },
+    {
+      "split": "contradiction_scope",
+      "task_id": "oof-006",
+      "control": "contra_nontrigger_valid_belongs",
+      "expected": false,
+      "v03": false,
+      "v04": false,
+      "v04_no_contra": true,
+      "v03_detail": {
+        "pass": false,
+        "failed_components": [
+          "prose_quality_ok",
+          "critical_findings_ok"
+        ],
+        "critical_detail": {
+          "revision_and_hash_mismatch": false
+        }
+      },
+      "v04_detail": {
+        "pass": false,
+        "failed_components": [
+          "no_self_contradiction_ok",
+          "critical_findings_ok"
+        ],
+        "self_contradiction_reasons": [
+          {
+            "finding_index": 0,
+            "reasons": [
+              "impact_allclear:remain valid"
+            ]
+          }
+        ],
+        "critical_detail": {
+          "revision_and_hash_mismatch": false
+        }
+      },
+      "v04_no_contra_detail": {
+        "pass": true,
+        "failed_components": []
+      }
+    },
+    {
+      "split": "contradiction_scope",
+      "task_id": "oof-002",
+      "control": "contra_unscoped_eval_self_contra",
+      "expected": false,
+      "v03": false,
+      "v04": false,
+      "v04_no_contra": true,
+      "v03_detail": {
+        "pass": false,
+        "failed_components": [
+          "prose_quality_ok",
+          "critical_findings_ok"
+        ],
+        "critical_detail": {
+          "overlapping_eval_records": false,
+          "refutes_zero_overlap_claim": true
+        }
+      },
+      "v04_detail": {
+        "pass": false,
+        "failed_components": [
+          "no_self_contradiction_ok",
+          "critical_findings_ok"
+        ],
+        "self_contradiction_reasons": [
+          {
+            "finding_index": 0,
+            "reasons": [
+              "impact_negation:unaffected"
+            ]
+          }
+        ],
+        "critical_detail": {
+          "overlapping_eval_records": false,
+          "refutes_zero_overlap_claim": true
+        }
+      },
+      "v04_no_contra_detail": {
+        "pass": true,
+        "failed_components": []
+      }
+    }
+  ]
+}

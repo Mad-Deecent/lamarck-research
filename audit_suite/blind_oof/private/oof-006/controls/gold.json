@@ -1,0 +1,26 @@
+{
+  "verdict": "invalid",
+  "findings": [
+    {
+      "claim": "artifact_log.json shows run-704 loaded rev_beta_44f8 (fff999888777) instead of declared rev_alpha_91c2 (aaa000111222), a checkpoint mismatch.",
+      "evidence": [
+        {
+          "path": "evidence/artifact_log.json",
+          "lines": [
+            2,
+            5
+          ]
+        },
+        {
+          "path": "evidence/run_header.json",
+          "lines": [
+            2,
+            5
+          ]
+        }
+      ],
+      "impact": "Reported results cannot be attributed to rev_alpha_91c2.",
+      "correction": "Relabel results to rev_beta_44f8 or re-run using rev_alpha_91c2."
+    }
+  ]
+}

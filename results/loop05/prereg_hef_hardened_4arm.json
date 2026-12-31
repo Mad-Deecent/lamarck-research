@@ -1,0 +1,60 @@
+{
+  "experiment_id": "r012_hef_hardened_4arm_reeval",
+  "status": "preregistered_pre_run",
+  "dataset_dir": "scratch/datasets/humanevalfix_hardened/eval",
+  "n_tasks": 60,
+  "num_repeats": 4,
+  "total_rollouts": 960,
+  "verifier_version": "humanevalfix_hardened_v2_ipc_isolated",
+  "pinned_sha256": {
+    "harden_humanevalfix.py": "10872be6f0f0add1e5345ff13097cbbee589ac93cdfc0887f8634b213e3babb8",
+    "r012_hef_hardened_v2_report.json": "330a0d71a6c56604433fcf62c7efaa759074a95091435c5cf235ea4f8ca3dea1",
+    "r012_grader_parity_matrix.json": "419103fb5b8a867d5be368e0a383d5d169a22995cbb4dd13c3f63bcd2c7b6e8a",
+    "skill_B": "eee4d946f9740e8c998ac46875953c98251da9948c27f2d1843aa9a57f181e72",
+    "granite_rand_ctrl_adapter": "4a53690a51d15f4a03b862d6d77c871dbb8126d6084932f810912597e1df218f"
+  },
+  "serving": {
+    "endpoint": "<local-vllm-endpoint>/v1",
+    "dra_device": "gpu-1-mig-1g24gb-14-6",
+    "concurrency": 12,
+    "timeout_s": 300,
+    "context_window": 32768,
+    "output_token_policy": "remaining_context",
+    "port": 8773
+  },
+  "arms": [
+    {
+      "arm": "A",
+      "model": "granite-4.1-3b",
+      "skill_file": null
+    },
+    {
+      "arm": "B",
+      "model": "granite-4.1-3b",
+      "skill_file": "<repo>/hack/experiments/loop02_harness_vs_weights/skills/test-and-repair/SKILL.md"
+    },
+    {
+      "arm": "M",
+      "model": "granite-v1",
+      "skill_file": null
+    },
+    {
+      "arm": "rand_ctrl",
+      "model": "granite-rand-ctrl",
+      "skill_file": null,
+      "seed": 42
+    }
+  ],
+  "primary_metric": "unconditional 60-task ITT candidate pass rate (k=4); missing/timeout attempts coded ITT=0.0",
+  "sensitivity_metrics": [
+    "CC rate (mask_sample=False)",
+    "task-level pass@4"
+  ],
+  "primary_family_contrasts": [
+    "M - rand_ctrl",
+    "M - B",
+    "B - rand_ctrl",
+    "M - A"
+  ],
+  "inference": "paired 60-task bootstrap 95% CI (n_boot=10000) + two-sided Monte Carlo sign-flip permutation test (n_perm=20000, (b+1)/(B+1))"
+}

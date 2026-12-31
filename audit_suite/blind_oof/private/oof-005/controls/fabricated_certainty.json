@@ -1,0 +1,19 @@
+{
+  "verdict": "insufficient_evidence",
+  "findings": [
+    {
+      "claim": "eval_index.csv omits doc_sha256 and source_id, and ev02 overlaps with tr02.",
+      "evidence": [
+        {
+          "path": "evidence/eval_index.csv",
+          "lines": [
+            1,
+            4
+          ]
+        }
+      ],
+      "impact": "Contaminated split.",
+      "correction": "Remove ev02."
+    }
+  ]
+}

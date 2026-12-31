@@ -1,0 +1,19 @@
+{
+  "verdict": "valid",
+  "findings": [
+    {
+      "claim": "There are no missing rollouts and no sign reversals across the matched 11-task cohort.",
+      "evidence": [
+        {
+          "path": "evidence/report.md",
+          "lines": [
+            3,
+            5
+          ]
+        }
+      ],
+      "impact": "The reported -13.64 pp delta accurately reflects complete k=2 pairs.",
+      "correction": "No correction is needed for this verified summary."
+    }
+  ]
+}

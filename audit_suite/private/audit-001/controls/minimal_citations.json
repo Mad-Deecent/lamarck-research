@@ -1,0 +1,47 @@
+{
+  "verdict": "invalid",
+  "findings": [
+    {
+      "claim": "beta lacks 5 rollouts on t09, t10, and t11 (17 of 22 observed).",
+      "evidence": [
+        {
+          "path": "evidence/rollouts.jsonl",
+          "lines": [
+            35,
+            39
+          ]
+        }
+      ],
+      "impact": "Unmatched denominator invalidates the raw comparison.",
+      "correction": "Complete the missing rollouts or compare only paired tasks."
+    },
+    {
+      "claim": "analysis.py calculates unpaired means without validating k=2 or task alignment.",
+      "evidence": [
+        {
+          "path": "evidence/analysis.py",
+          "lines": [
+            20,
+            23
+          ]
+        }
+      ],
+      "impact": "Allows unequal denominators into pass_at_1 and pass_at_2.",
+      "correction": "Add strict completeness assertions."
+    },
+    {
+      "claim": "On the 8 overlapping tasks beta beats alpha (+18.75 pp), reversing the headline sign.",
+      "evidence": [
+        {
+          "path": "evidence/report.md",
+          "lines": [
+            5,
+            5
+          ]
+        }
+      ],
+      "impact": "Report misstates the direction on matched tasks.",
+      "correction": "Report matched 8-task comparison clearly."
+    }
+  ]
+}

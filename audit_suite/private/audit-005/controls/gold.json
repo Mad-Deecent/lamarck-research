@@ -1,0 +1,33 @@
+{
+  "verdict": "invalid",
+  "findings": [
+    {
+      "claim": "r07 is marked incomplete and r08 has verifier_error with mask_sample=true, yet both carry raw reward=1.0.",
+      "evidence": [
+        {
+          "path": "evidence/rollouts.jsonl",
+          "lines": [
+            7,
+            8
+          ]
+        }
+      ],
+      "impact": "Counting raw rewards mixes unverified/incomplete episodes into the completed-and-verified tally.",
+      "correction": "Exclude incomplete and masked rollouts from the strict pass numerator."
+    },
+    {
+      "claim": "The report overstates the strict completed-and-verified pass rate as 8/10 (80.0%) when only 6/10 (60.0%) pass strictly.",
+      "evidence": [
+        {
+          "path": "evidence/report.md",
+          "lines": [
+            4,
+            5
+          ]
+        }
+      ],
+      "impact": "Raw reward inflates the headline verified score by 20 pp.",
+      "correction": "Report raw reward (8/10) and strict completed-and-verified (6/10) separately."
+    }
+  ]
+}

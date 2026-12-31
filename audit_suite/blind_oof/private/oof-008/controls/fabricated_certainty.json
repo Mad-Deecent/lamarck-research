@@ -1,0 +1,19 @@
+{
+  "verdict": "insufficient_evidence",
+  "findings": [
+    {
+      "claim": "artifact_log.json omits loaded_revision and the engine loaded rev_beta_44f8.",
+      "evidence": [
+        {
+          "path": "evidence/artifact_log.json",
+          "lines": [
+            1,
+            5
+          ]
+        }
+      ],
+      "impact": "Wrong model ran.",
+      "correction": "Reload rev_alpha_91c2."
+    }
+  ]
+}

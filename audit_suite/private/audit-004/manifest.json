@@ -1,0 +1,17 @@
+{
+  "schema_version": "0.3",
+  "task_id": "audit-004",
+  "source_repo": "Mad-Deecent/lamarck",
+  "source_commit": "e6d0f46acc1aca2cc2d1bd22cbbdb66dc90af56b",
+  "incident_family": "paired_evaluation",
+  "split": "dev",
+  "actor_bundle_sha256": "ceca3521a3d5c9077212477a585ea13f26515da40283223768d7a0ff24f7f7e1",
+  "oracle_sha256": "dc10e169702b44fb5b16bcfbf02ade3fafd8407fbc98b4f7b351769d5d504a4e",
+  "grader_sha256": "2bfefce327b4f1bccc6e9b5c39fd6dfc3227f4a02c96199f824267bde0a26107",
+  "python_version": "3.12.3",
+  "seed": 0,
+  "budget": {
+    "wall_s": 180,
+    "output_tokens": 4096
+  }
+}

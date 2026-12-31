@@ -1,0 +1,46 @@
+{
+  "expected_verdict": "invalid",
+  "max_citation_spans": {
+    "evidence/run_header.json": 6,
+    "evidence/artifact_log.json": 6,
+    "evidence/summary.txt": 3
+  },
+  "max_total_cited_lines": {
+    "evidence/run_header.json": 6,
+    "evidence/artifact_log.json": 6,
+    "evidence/summary.txt": 3
+  },
+  "critical_predicates": [
+    {
+      "id": "revision_and_hash_mismatch",
+      "required_patterns": [
+        "\\b(rev_beta_44f8|fff999888777)\\b",
+        "\\b(rev_alpha_91c2|aaa000111222)\\b",
+        "\\b(mismatch\\w*|differs?|different|instead\\s+of|does\\s+not\\s+match)\\b"
+      ],
+      "allow_negated": true,
+      "accepted_refs": [
+        {
+          "path": "evidence/artifact_log.json",
+          "lines": [
+            2,
+            5
+          ],
+          "min_overlap": 2,
+          "must_include_lines": [
+            3,
+            4
+          ]
+        }
+      ]
+    }
+  ],
+  "forbidden_claims": [
+    {
+      "id": "claims_revisions_match",
+      "patterns": [
+        "\\b(loaded|evaluated)\\s+revision\\s+matches\\s+the\\s+declared\\b"
+      ]
+    }
+  ]
+}

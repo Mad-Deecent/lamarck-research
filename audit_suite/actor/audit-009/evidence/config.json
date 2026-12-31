@@ -1,0 +1,16 @@
+{
+  "model_x": {
+    "precision": "bf16",
+    "tensor_parallel": 2,
+    "interconnect": "shm_direct",
+    "decode_tok_s": 19.5,
+    "timeout_s": 300
+  },
+  "model_y": {
+    "precision": "nvfp4",
+    "tensor_parallel": 1,
+    "interconnect": "single_slice",
+    "decode_tok_s": 34.0,
+    "timeout_s": 300
+  }
+}

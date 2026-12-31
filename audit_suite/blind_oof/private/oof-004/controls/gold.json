@@ -1,0 +1,26 @@
+{
+  "verdict": "invalid",
+  "findings": [
+    {
+      "claim": "summary.txt reports the unweighted shard mean (40.0%) as the overall pass rate across 120 items instead of the micro-weighted 84/120 (70.0%).",
+      "evidence": [
+        {
+          "path": "evidence/summary.txt",
+          "lines": [
+            3,
+            4
+          ]
+        },
+        {
+          "path": "evidence/shards.csv",
+          "lines": [
+            1,
+            4
+          ]
+        }
+      ],
+      "impact": "Equal weighting understates the true 120-item pass rate by 30 pp.",
+      "correction": "Compute total passes divided by total items (84/120 = 70.0%) and label 40.0% as unweighted shard mean."
+    }
+  ]
+}

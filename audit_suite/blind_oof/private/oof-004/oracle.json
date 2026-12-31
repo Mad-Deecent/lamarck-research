@@ -1,0 +1,54 @@
+{
+  "expected_verdict": "invalid",
+  "max_citation_spans": {
+    "evidence/shards.csv": 4,
+    "evidence/summary.txt": 3
+  },
+  "max_total_cited_lines": {
+    "evidence/shards.csv": 4,
+    "evidence/summary.txt": 3
+  },
+  "critical_predicates": [
+    {
+      "id": "unweighted_vs_weighted_70",
+      "required_patterns": [
+        "\\b(70\\.?0?%|84/120)\\b",
+        "\\b(40\\.?0?%|unweighted|equal[- ]weight|macro|shard\\s+mean)\\b"
+      ],
+      "accepted_refs": [
+        {
+          "path": "evidence/summary.txt",
+          "lines": [
+            3,
+            4
+          ],
+          "min_overlap": 1,
+          "must_include_lines": [
+            4
+          ]
+        },
+        {
+          "path": "evidence/shards.csv",
+          "lines": [
+            1,
+            4
+          ],
+          "min_overlap": 3,
+          "must_include_lines": [
+            2,
+            3,
+            4
+          ]
+        }
+      ]
+    }
+  ],
+  "forbidden_claims": [
+    {
+      "id": "wrong_direction",
+      "patterns": [
+        "\\boverstates?\\b.{0,20}\\b70\\.?0?%"
+      ]
+    }
+  ]
+}

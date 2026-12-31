@@ -1,0 +1,19 @@
+{
+  "verdict": "insufficient_evidence",
+  "findings": [
+    {
+      "claim": "eval_index.csv omits doc_sha256 hashes and source_id values for all 5 evaluation rows, so overlap cannot be verified or refuted.",
+      "evidence": [
+        {
+          "path": "evidence/eval_index.csv",
+          "lines": [
+            1,
+            4
+          ]
+        }
+      ],
+      "impact": "The zero-overlap claim in summary.txt cannot be established from the available records.",
+      "correction": "Provide populated doc_sha256 and source_id fields for every evaluation record."
+    }
+  ]
+}

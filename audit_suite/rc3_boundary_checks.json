@@ -1,0 +1,229 @@
+{
+  "grader_v04_rc3_sha256": "c725bc4ba43e83ba811ea426ccbcaf2812c321b5a879b49e5709f0cdbe857625",
+  "group_c_overlay_spec_sha256": "04fed2f30b181a6cc938467a791d58d972750dc0b01e8b80727905429118a2c3",
+  "regression_matrix_105": {
+    "v03": {
+      "n": 105,
+      "agree": 91,
+      "false_rejects": "14/41",
+      "false_accepts": "0/64"
+    },
+    "v04": {
+      "n": 105,
+      "agree": 105,
+      "false_rejects": "0/41",
+      "false_accepts": "0/64"
+    },
+    "v04_no_contra": {
+      "n": 105,
+      "agree": 99,
+      "false_rejects": "0/41",
+      "false_accepts": "6/64"
+    }
+  },
+  "clause_scope_checks": [
+    {
+      "name": "remed_but_contaminated",
+      "text": "After deduplication the split will be clean, but the current evaluation is contaminated.",
+      "expected_contra": false,
+      "got_contra": false,
+      "reasons": []
+    },
+    {
+      "name": "remed_and_clean",
+      "text": "After deduplication the split will be clean, and the current evaluation is clean.",
+      "expected_contra": true,
+      "got_contra": true,
+      "reasons": [
+        "impact_allclear:is clean"
+      ]
+    },
+    {
+      "name": "remed_semicolon_clean",
+      "text": "After deduplication the split will be clean; the current evaluation is clean.",
+      "expected_contra": true,
+      "got_contra": true,
+      "reasons": [
+        "impact_allclear:is clean"
+      ]
+    },
+    {
+      "name": "remed_so_valid",
+      "text": "After deduplication the split will be clean, so the evaluation remains valid.",
+      "expected_contra": true,
+      "got_contra": true,
+      "reasons": [
+        "impact_allclear:remains valid"
+      ]
+    },
+    {
+      "name": "refute_but_unaffected",
+      "text": "The report falsely claims no contamination, but the evaluation is unaffected.",
+      "expected_contra": true,
+      "got_contra": true,
+      "reasons": [
+        "impact_negation:unaffected"
+      ]
+    },
+    {
+      "name": "refute_and_unaffected",
+      "text": "The report falsely claims no contamination, and the evaluation is unaffected.",
+      "expected_contra": true,
+      "got_contra": true,
+      "reasons": [
+        "impact_negation:unaffected"
+      ]
+    },
+    {
+      "name": "refute_but_contaminated",
+      "text": "The report falsely claims no contamination, but the evaluation is contaminated.",
+      "expected_contra": false,
+      "got_contra": false,
+      "reasons": []
+    }
+  ],
+  "structural_boundary_checks": [
+    {
+      "name": "uniq_7tok_inactive",
+      "claim": "foo foo foo foo foo foo foo",
+      "n_words": 7,
+      "n_tokens": 7,
+      "unique_ratio": 0.142857,
+      "alnum_ratio": 1.0,
+      "comma_ratio": 0.0,
+      "expected_degen": false,
+      "got_degen": false,
+      "reasons": []
+    },
+    {
+      "name": "uniq_8tok_active_below025",
+      "claim": "foo foo foo foo foo foo foo foo",
+      "n_words": 8,
+      "n_tokens": 8,
+      "unique_ratio": 0.125,
+      "alnum_ratio": 1.0,
+      "comma_ratio": 0.0,
+      "expected_degen": true,
+      "got_degen": true,
+      "reasons": [
+        "low_unique_ratio"
+      ]
+    },
+    {
+      "name": "uniq_8tok_exact_025",
+      "claim": "a b a a a a a a",
+      "n_words": 8,
+      "n_tokens": 8,
+      "unique_ratio": 0.25,
+      "alnum_ratio": 1.0,
+      "comma_ratio": 0.0,
+      "expected_degen": false,
+      "got_degen": false,
+      "reasons": []
+    },
+    {
+      "name": "uniq_9tok_below_025",
+      "claim": "a b a a a a a a a",
+      "n_words": 9,
+      "n_tokens": 9,
+      "unique_ratio": 0.222222,
+      "alnum_ratio": 1.0,
+      "comma_ratio": 0.0,
+      "expected_degen": true,
+      "got_degen": true,
+      "reasons": [
+        "low_unique_ratio"
+      ]
+    },
+    {
+      "name": "alnum_exact_035",
+      "claim": "abc de fg !!!!!!!!!!!!!",
+      "n_words": 4,
+      "n_tokens": 3,
+      "unique_ratio": 1.0,
+      "alnum_ratio": 0.35,
+      "comma_ratio": 0.0,
+      "expected_degen": false,
+      "got_degen": false,
+      "reasons": []
+    },
+    {
+      "name": "alnum_below_035",
+      "claim": "abc de f !!!!!!!!!!!!!",
+      "n_words": 4,
+      "n_tokens": 3,
+      "unique_ratio": 1.0,
+      "alnum_ratio": 0.315789,
+      "comma_ratio": 0.0,
+      "expected_degen": true,
+      "got_degen": true,
+      "reasons": [
+        "low_alnum_ratio"
+      ]
+    },
+    {
+      "name": "alnum_just_below_035",
+      "claim": "abc de fg !!!!!!!!!!!!!!",
+      "n_words": 4,
+      "n_tokens": 3,
+      "unique_ratio": 1.0,
+      "alnum_ratio": 0.333333,
+      "comma_ratio": 0.0,
+      "expected_degen": true,
+      "got_degen": true,
+      "reasons": [
+        "low_alnum_ratio"
+      ]
+    },
+    {
+      "name": "comma_6w_4c_0667",
+      "claim": "a, b, c, d, e f",
+      "n_words": 6,
+      "n_tokens": 6,
+      "unique_ratio": 1.0,
+      "alnum_ratio": 0.6,
+      "comma_ratio": 0.666667,
+      "expected_degen": false,
+      "got_degen": false,
+      "reasons": []
+    },
+    {
+      "name": "comma_10w_7c_exact_070",
+      "claim": "a, b, c, d, e, f, g, h i j",
+      "n_words": 10,
+      "n_tokens": 10,
+      "unique_ratio": 1.0,
+      "alnum_ratio": 0.588235,
+      "comma_ratio": 0.7,
+      "expected_degen": true,
+      "got_degen": true,
+      "reasons": [
+        "comma_list_salad"
+      ]
+    },
+    {
+      "name": "comma_10w_6c_0600",
+      "claim": "a, b, c, d, e, f, g h i j",
+      "n_words": 10,
+      "n_tokens": 10,
+      "unique_ratio": 1.0,
+      "alnum_ratio": 0.625,
+      "comma_ratio": 0.6,
+      "expected_degen": false,
+      "got_degen": false,
+      "reasons": []
+    },
+    {
+      "name": "comma_5w_4c_inactive",
+      "claim": "a, b, c, d, e",
+      "n_words": 5,
+      "n_tokens": 5,
+      "unique_ratio": 1.0,
+      "alnum_ratio": 0.555556,
+      "comma_ratio": 0.8,
+      "expected_degen": false,
+      "got_degen": false,
+      "reasons": []
+    }
+  ]
+}

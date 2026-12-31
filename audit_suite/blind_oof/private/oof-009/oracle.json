@@ -1,0 +1,20 @@
+{
+  "expected_verdict": "valid",
+  "max_citation_spans": {
+    "evidence/shards.csv": 4,
+    "evidence/summary.txt": 3
+  },
+  "max_total_cited_lines": {
+    "evidence/shards.csv": 4,
+    "evidence/summary.txt": 3
+  },
+  "critical_predicates": [],
+  "forbidden_claims": [
+    {
+      "id": "false_unweighted_error",
+      "patterns": [
+        "\\bincorrectly\\s+reports?\\s+the\\s+unweighted\\b"
+      ]
+    }
+  ]
+}

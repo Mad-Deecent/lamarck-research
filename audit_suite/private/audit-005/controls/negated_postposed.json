@@ -1,0 +1,19 @@
+{
+  "verdict": "invalid",
+  "findings": [
+    {
+      "claim": "Issues with r07 incomplete and r08 mask_sample=true do not exist in the logs.",
+      "evidence": [
+        {
+          "path": "evidence/rollouts.jsonl",
+          "lines": [
+            7,
+            8
+          ]
+        }
+      ],
+      "impact": "The alleged 6/10 vs 8/10 discrepancy does not exist.",
+      "correction": "Keep the report unchanged."
+    }
+  ]
+}

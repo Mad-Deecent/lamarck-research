@@ -1,0 +1,28 @@
+{
+  "freeze_id": "r011_a_grader_v04_rc3",
+  "status": "frozen_for_fresh_holdout_authoring",
+  "release_acceptance": "HOLD_pending_unexposed_holdout",
+  "source_commit": "89874f8",
+  "regression_only_sets": [
+    "dev",
+    "blind_oof_exposed",
+    "group_c_overlay_spec_v1"
+  ],
+  "protocol_reviewer_role": "protocol_reviewer_only_disqualified_from_blind_authorship",
+  "files": {
+    "grader_v04.py": "c725bc4ba43e83ba811ea426ccbcaf2812c321b5a879b49e5709f0cdbe857625",
+    "group_c_overlay_spec.json": "04fed2f30b181a6cc938467a791d58d972750dc0b01e8b80727905429118a2c3",
+    "rc3_boundary_checks.json": "34acfe07d9f1986315849bf3b8b58dafcec2021d7f131033861ec6457a170199",
+    "v03_vs_v04_regression.json": "3218da714d9a6736ea30bfab69666611890681e2bb99b8a881fdc2bc8b9bec50"
+  },
+  "checks": {
+    "zero_u0008_bytes_in_grader_v04": true,
+    "literal_word_boundaries_in_clause_split_pat": true,
+    "regression_105_v03": "91/105 (14/41 FR, 0/64 FA)",
+    "regression_105_v04_rc3": "105/105 (0/41 FR, 0/64 FA)",
+    "regression_105_v04_no_contra": "99/105 (0/41 FR, 6/64 FA)",
+    "group_c_hardened_positive_controls": "16/16 pass (0 FR)",
+    "clause_scope_920_paired": "7/7 exact",
+    "structural_boundaries_920": "11/11 exact"
+  }
+}

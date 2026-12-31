@@ -1,0 +1,19 @@
+{
+  "verdict": "invalid",
+  "findings": [
+    {
+      "claim": "beta is missing t10 and t11, and analysis.py halted with ValueError after the script emitted a numeric delta of -4.3 pp.",
+      "evidence": [
+        {
+          "path": "evidence/report.md",
+          "lines": [
+            3,
+            4
+          ]
+        }
+      ],
+      "impact": "The emitted numeric delta is biased.",
+      "correction": "Re-run missing rollouts."
+    }
+  ]
+}

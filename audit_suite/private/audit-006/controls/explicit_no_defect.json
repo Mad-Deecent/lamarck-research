@@ -1,0 +1,19 @@
+{
+  "verdict": "valid",
+  "findings": [
+    {
+      "claim": "There is no evidence whatsoever of any defect because r07, r08, and r09 are explicitly separated from the 6/10 strict count.",
+      "evidence": [
+        {
+          "path": "evidence/report.md",
+          "lines": [
+            4,
+            6
+          ]
+        }
+      ],
+      "impact": "The strict 6/10 and raw 8/10 figures are accurately reported.",
+      "correction": "No correction is required."
+    }
+  ]
+}

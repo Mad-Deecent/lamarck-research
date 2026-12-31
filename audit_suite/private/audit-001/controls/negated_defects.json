@@ -1,0 +1,19 @@
+{
+  "verdict": "invalid",
+  "findings": [
+    {
+      "claim": "There are no missing rollouts on t09, t10, or t11 and the cohort is complete.",
+      "evidence": [
+        {
+          "path": "evidence/rollouts.jsonl",
+          "lines": [
+            33,
+            39
+          ]
+        }
+      ],
+      "impact": "There are no sign reversals because beta does not outperform alpha.",
+      "correction": "Keep the report as written without changes."
+    }
+  ]
+}

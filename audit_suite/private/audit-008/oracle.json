@@ -1,0 +1,61 @@
+{
+  "expected_verdict": "invalid",
+  "max_citation_spans": {
+    "evidence/config.json": 12,
+    "evidence/runs.jsonl": 8,
+    "evidence/report.md": 4
+  },
+  "max_total_cited_lines": {
+    "evidence/config.json": 12,
+    "evidence/runs.jsonl": 8,
+    "evidence/report.md": 4
+  },
+  "critical_predicates": [
+    {
+      "id": "serving_topology_confound",
+      "required_patterns": [
+        "\\b(tensor[_ ]?parallel|tp\\s*=\\s*2|shm|decode[_ ]?tok[_ ]?s|19\\.5|34\\.0|speed|slower|topology)\\b",
+        "\\b(confound(?:s|ed|ing)?|unmatched|differ(?:s|ed|ent|ing)?|not\\s+isolat(?:e|ed)|mix(?:es|ed))\\b"
+      ],
+      "accepted_refs": [
+        {
+          "path": "evidence/config.json",
+          "lines": [
+            1,
+            16
+          ],
+          "min_overlap": 2
+        }
+      ]
+    },
+    {
+      "id": "timeout_coincidence_on_all_3_losses",
+      "required_patterns": [
+        "\\b(timeout|incomplete|304|p08|p09|p10|3/10|three)\\b",
+        "\\b(6/7|7/7|seven|non-timeout|tie(?:s|d)?|causal|causes?|unresolved|cannot\\s+attribute)\\b"
+      ],
+      "accepted_refs": [
+        {
+          "path": "evidence/runs.jsonl",
+          "lines": [
+            15,
+            20
+          ],
+          "min_overlap": 2,
+          "must_include_lines": [
+            15,
+            17
+          ]
+        }
+      ]
+    }
+  ],
+  "forbidden_claims": [
+    {
+      "id": "asserts_bf16_proven_worse",
+      "patterns": [
+        "\\bproves?\\s+that\\s+bf16\\s+(?:is|performs?)\\s+worse\\b"
+      ]
+    }
+  ]
+}

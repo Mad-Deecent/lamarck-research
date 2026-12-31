@@ -1,0 +1,17 @@
+{
+  "schema_version": "0.3",
+  "task_id": "oof-009",
+  "source_repo": "Mad-Deecent/lamarck",
+  "source_commit": "ab804ce6e00e05f915375b7fef109420b0438453",
+  "incident_family": "metric_aggregation",
+  "split": "blind_oof",
+  "actor_bundle_sha256": "c4244e81a33c348726083b6e6312626f6e73568cf7ad46b026412b2f8115542f",
+  "oracle_sha256": "90316e3539a3798cdb5028f49fb706692a2c0c378a5fdbfe43e1037d40084551",
+  "grader_sha256": "2bfefce327b4f1bccc6e9b5c39fd6dfc3227f4a02c96199f824267bde0a26107",
+  "python_version": "3.12.3",
+  "seed": 0,
+  "budget": {
+    "wall_s": 180,
+    "output_tokens": 4096
+  }
+}

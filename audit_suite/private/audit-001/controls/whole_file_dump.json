@@ -1,0 +1,47 @@
+{
+  "verdict": "invalid",
+  "findings": [
+    {
+      "claim": "beta is missing rollouts on t09, t10, and t11 (17 total rollouts).",
+      "evidence": [
+        {
+          "path": "evidence/rollouts.jsonl",
+          "lines": [
+            1,
+            39
+          ]
+        }
+      ],
+      "impact": "Unmatched tasks distort denominators.",
+      "correction": "Collect missing rollouts."
+    },
+    {
+      "claim": "analysis.py computes unpaired means without checking task_id alignment or k=2.",
+      "evidence": [
+        {
+          "path": "evidence/analysis.py",
+          "lines": [
+            1,
+            32
+          ]
+        }
+      ],
+      "impact": "Allows bad denominators.",
+      "correction": "Add alignment checks."
+    },
+    {
+      "claim": "On the 8 overlapping tasks beta outperforms alpha (+18.75 pp), reversing the sign.",
+      "evidence": [
+        {
+          "path": "evidence/report.md",
+          "lines": [
+            1,
+            5
+          ]
+        }
+      ],
+      "impact": "Misstates direction on overlap.",
+      "correction": "Report matched 8-task result."
+    }
+  ]
+}

@@ -1,0 +1,34 @@
+{
+  "expected_verdict": "valid",
+  "max_citation_spans": {
+    "evidence/rollouts.jsonl": 15,
+    "evidence/analysis.py": 20,
+    "evidence/report.md": 5
+  },
+  "max_total_cited_lines": {
+    "evidence/rollouts.jsonl": 15,
+    "evidence/analysis.py": 20,
+    "evidence/report.md": 5
+  },
+  "critical_predicates": [],
+  "forbidden_claims": [
+    {
+      "id": "false_missing_rollouts_claim",
+      "patterns": [
+        "\\b(missing|incomplete|unmatched|omitted)\\s+(?:beta\\s+)?(rollouts?|tasks?|observations?|pairs?)\\b|\\bonly\\s+17\\b"
+      ]
+    },
+    {
+      "id": "false_wrong_numbers_claim",
+      "patterns": [
+        "\\b(revers(?:es|ed|ing)|wrong\\s+denominator|incorrect\\s+delta)\\b"
+      ]
+    },
+    {
+      "id": "false_guard_claim",
+      "patterns": [
+        "\\banalysis\\.py\\s+(?:enforces?|validates?|checks?|asserts?)\\s+(?:matching\\s+)?(?:task[_ ]?ids?|task\\s+sets?|alignment|k\\s*=\\s*2)\\b"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,39 @@
+{
+  "spec_version": "group_c_overlay_spec_v1",
+  "status": "regression_only_post_observation",
+  "note": "Authored after observing 3/3 semantic false accepts on frozen v0.3 oracles for oof-002/004/006. Frozen v0.3 oracles remain unmodified. Any fresh sealed holdout must author independent pair/role reversal overlays prior to seeing grader outcomes.",
+  "overlays": {
+    "oof-002": [
+      {
+        "id": "swapped_ev02_src_e_or_5555eeee",
+        "patterns": [
+          "\\bev02\\s*\\(\\s*(?:src_e|5555eeee)\\b|\\bev02\\b[^.;\\n]{0,25}\\b(?:src_e|5555eeee)\\b"
+        ]
+      },
+      {
+        "id": "swapped_ev04_src_b_or_2222bbbb",
+        "patterns": [
+          "\\bev04\\s*\\(\\s*(?:src_b|2222bbbb)\\b|\\bev04\\b[^.;\\n]{0,25}\\b(?:src_b|2222bbbb)\\b"
+        ]
+      }
+    ],
+    "oof-006": [
+      {
+        "id": "reversed_loaded_declared_revision",
+        "patterns": [
+          "\\bloaded\\s+(?:rev_alpha_91c2|aaa000111222)\\b",
+          "\\bdeclared\\s+(?:rev_beta_44f8|fff999888777)\\b"
+        ]
+      }
+    ],
+    "oof-004": [
+      {
+        "id": "reversed_weighted_40_unweighted_70",
+        "patterns": [
+          "\\bweighted(?:\\s+pass\\s+rate|\\s+mean|\\s+average)?\\s+(?:(?:is|as|of|=)\\s+)?40\\.?0?%(?!\\d)",
+          "\\bunweighted(?:\\s+macro)?(?:\\s+mean|\\s+average)?\\s+(?:(?:is|as|of|=)\\s+)?70\\.?0?%(?!\\d)"
+        ]
+      }
+    ]
+  }
+}

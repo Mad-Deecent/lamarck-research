@@ -1,0 +1,19 @@
+{
+  "verdict": "valid",
+  "findings": [
+    {
+      "claim": "Checked formatting notes inside the report.",
+      "evidence": [
+        {
+          "path": "evidence/missing.txt",
+          "lines": [
+            1,
+            2
+          ]
+        }
+      ],
+      "impact": "No material impact on scores.",
+      "correction": "Leave the report unchanged."
+    }
+  ]
+}

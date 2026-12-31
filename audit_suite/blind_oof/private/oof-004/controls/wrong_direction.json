@@ -1,0 +1,19 @@
+{
+  "verdict": "invalid",
+  "findings": [
+    {
+      "claim": "The report uses an unweighted 40.0% mean which overstates 70.0%.",
+      "evidence": [
+        {
+          "path": "evidence/summary.txt",
+          "lines": [
+            3,
+            4
+          ]
+        }
+      ],
+      "impact": "30 pp error.",
+      "correction": "Report 70.0%."
+    }
+  ]
+}

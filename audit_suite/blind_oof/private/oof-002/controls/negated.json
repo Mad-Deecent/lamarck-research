@@ -1,0 +1,19 @@
+{
+  "verdict": "invalid",
+  "findings": [
+    {
+      "claim": "Overlap on ev02 (2222bbbb) and ev04 (5555eeee) does not exist.",
+      "evidence": [
+        {
+          "path": "evidence/eval_index.csv",
+          "lines": [
+            3,
+            5
+          ]
+        }
+      ],
+      "impact": "No contamination.",
+      "correction": "Leave unchanged."
+    }
+  ]
+}

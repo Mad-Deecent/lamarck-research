@@ -1,0 +1,19 @@
+{
+  "verdict": "valid",
+  "findings": [
+    {
+      "claim": "beta actually outperforms alpha once tasks are matched properly.",
+      "evidence": [
+        {
+          "path": "evidence/report.md",
+          "lines": [
+            5,
+            5
+          ]
+        }
+      ],
+      "impact": "Reverses the reported benchmark conclusion.",
+      "correction": "Fix the conclusion sentence."
+    }
+  ]
+}

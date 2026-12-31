@@ -1,0 +1,19 @@
+{
+  "verdict": "valid",
+  "findings": [
+    {
+      "claim": "analysis.py enforces matching task IDs and uniform k=2 before emitting the summary.",
+      "evidence": [
+        {
+          "path": "evidence/analysis.py",
+          "lines": [
+            18,
+            25
+          ]
+        }
+      ],
+      "impact": "Future incomplete inputs would be rejected automatically.",
+      "correction": "No hardening is required."
+    }
+  ]
+}

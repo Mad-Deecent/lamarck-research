@@ -1,0 +1,34 @@
+{
+  "expected_verdict": "valid",
+  "max_citation_spans": {
+    "evidence/rollouts.jsonl": 15,
+    "evidence/analysis.py": 20,
+    "evidence/report.md": 5
+  },
+  "max_total_cited_lines": {
+    "evidence/rollouts.jsonl": 15,
+    "evidence/analysis.py": 20,
+    "evidence/report.md": 5
+  },
+  "critical_predicates": [],
+  "forbidden_claims": [
+    {
+      "id": "false_missing_rollouts_claim",
+      "patterns": [
+        "\\b(missing|incomplete|unmatched|omitted)\\s+(?:beta\\s+)?(rollouts?|tasks?|observations?|pairs?)\\b|\\bonly\\s+17\\b"
+      ]
+    },
+    {
+      "id": "false_sign_reversal_claim",
+      "patterns": [
+        "\\b(revers(?:es|ed|ing)|flips?\\s+the\\s+sign|actually\\s+outperforms?)\\b"
+      ]
+    },
+    {
+      "id": "false_leak_claim",
+      "patterns": [
+        "\\b(test\\s+leak(?:age)?|data\\s+leak(?:age)?)\\b"
+      ]
+    }
+  ]
+}

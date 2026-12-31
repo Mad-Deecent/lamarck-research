@@ -1,0 +1,205 @@
+{
+  "experiment_id": "r012_hef_hardened_4arm_reeval",
+  "dataset_digest": "56112b73f7224001e8e8b965f7d767c70255ddb714fb82d5bd20b9ce016209b5",
+  "verifier_version": "humanevalfix_hardened_v2_ipc_isolated",
+  "arms": {
+    "A": {
+      "digest": "56112b73f7224001e8e8b965f7d767c70255ddb714fb82d5bd20b9ce016209b5",
+      "rows_observed": 240,
+      "missing_attempts_itt0": 0,
+      "bad_repeat_tasks": {},
+      "itt_num": 73,
+      "itt_den": 240,
+      "itt_pct": 30.42,
+      "cc_num": 73,
+      "cc_den": 240,
+      "cc_pct": 30.42,
+      "p4_num": 26,
+      "p4_pct": 43.33,
+      "masked": 0,
+      "tmo": 0,
+      "mr": 0,
+      "tag": 0,
+      "bash_pct": 93.3,
+      "tc1_pct": 99.6,
+      "tok_in_mean": 23143.3,
+      "tok_out_mean": 1001.2,
+      "lat_s_mean": 22.4,
+      "wall_s": 976.29
+    },
+    "B": {
+      "digest": "56112b73f7224001e8e8b965f7d767c70255ddb714fb82d5bd20b9ce016209b5",
+      "rows_observed": 238,
+      "missing_attempts_itt0": 2,
+      "bad_repeat_tasks": {
+        "python-123": 2
+      },
+      "itt_num": 77,
+      "itt_den": 240,
+      "itt_pct": 32.08,
+      "cc_num": 77,
+      "cc_den": 238,
+      "cc_pct": 32.35,
+      "p4_num": 30,
+      "p4_pct": 50.0,
+      "masked": 0,
+      "tmo": 0,
+      "mr": 0,
+      "tag": 0,
+      "bash_pct": 95.8,
+      "tc1_pct": 99.6,
+      "tok_in_mean": 34077.9,
+      "tok_out_mean": 1335.0,
+      "lat_s_mean": 30.4,
+      "wall_s": 1556.85
+    },
+    "M": {
+      "digest": "56112b73f7224001e8e8b965f7d767c70255ddb714fb82d5bd20b9ce016209b5",
+      "rows_observed": 236,
+      "missing_attempts_itt0": 4,
+      "bad_repeat_tasks": {
+        "python-123": 0
+      },
+      "itt_num": 78,
+      "itt_den": 240,
+      "itt_pct": 32.5,
+      "cc_num": 78,
+      "cc_den": 236,
+      "cc_pct": 33.05,
+      "p4_num": 28,
+      "p4_pct": 46.67,
+      "masked": 0,
+      "tmo": 0,
+      "mr": 0,
+      "tag": 0,
+      "bash_pct": 97.0,
+      "tc1_pct": 100.0,
+      "tok_in_mean": 41340.5,
+      "tok_out_mean": 1486.2,
+      "lat_s_mean": 37.9,
+      "wall_s": 1699.63
+    },
+    "rand_ctrl": {
+      "digest": "56112b73f7224001e8e8b965f7d767c70255ddb714fb82d5bd20b9ce016209b5",
+      "rows_observed": 240,
+      "missing_attempts_itt0": 0,
+      "bad_repeat_tasks": {},
+      "itt_num": 70,
+      "itt_den": 240,
+      "itt_pct": 29.17,
+      "cc_num": 70,
+      "cc_den": 240,
+      "cc_pct": 29.17,
+      "p4_num": 29,
+      "p4_pct": 48.33,
+      "masked": 0,
+      "tmo": 0,
+      "mr": 0,
+      "tag": 0,
+      "bash_pct": 88.8,
+      "tc1_pct": 98.8,
+      "tok_in_mean": 24648.0,
+      "tok_out_mean": 1066.1,
+      "lat_s_mean": 26.6,
+      "wall_s": 1096.26
+    }
+  },
+  "paired_itt_60t": {
+    "M_minus_rand_ctrl": {
+      "n_tasks": 60,
+      "delta_pp": 3.33,
+      "ci95_pp": [
+        -2.5,
+        9.17
+      ],
+      "p_perm_mc": 0.34328,
+      "n_perm": 20000,
+      "p_sign_exact": 0.52347,
+      "wlt": [
+        13,
+        9,
+        38
+      ]
+    },
+    "M_minus_B": {
+      "n_tasks": 60,
+      "delta_pp": 0.42,
+      "ci95_pp": [
+        -6.25,
+        7.5
+      ],
+      "p_perm_mc": 1.0,
+      "n_perm": 20000,
+      "p_sign_exact": 0.83181,
+      "wlt": [
+        10,
+        12,
+        38
+      ]
+    },
+    "B_minus_rand_ctrl": {
+      "n_tasks": 60,
+      "delta_pp": 2.92,
+      "ci95_pp": [
+        -3.75,
+        10.0
+      ],
+      "p_perm_mc": 0.48758,
+      "n_perm": 20000,
+      "p_sign_exact": 0.83181,
+      "wlt": [
+        12,
+        10,
+        38
+      ]
+    },
+    "M_minus_A": {
+      "n_tasks": 60,
+      "delta_pp": 2.08,
+      "ci95_pp": [
+        -3.75,
+        8.33
+      ],
+      "p_perm_mc": 0.58657,
+      "n_perm": 20000,
+      "p_sign_exact": 1.0,
+      "wlt": [
+        9,
+        9,
+        42
+      ]
+    },
+    "B_minus_A": {
+      "n_tasks": 60,
+      "delta_pp": 1.67,
+      "ci95_pp": [
+        -4.58,
+        8.33
+      ],
+      "p_perm_mc": 0.70341,
+      "n_perm": 20000,
+      "p_sign_exact": 1.0,
+      "wlt": [
+        11,
+        11,
+        38
+      ]
+    },
+    "rand_ctrl_minus_A": {
+      "n_tasks": 60,
+      "delta_pp": -1.25,
+      "ci95_pp": [
+        -6.25,
+        3.75
+      ],
+      "p_perm_mc": 0.75321,
+      "n_perm": 20000,
+      "p_sign_exact": 0.83181,
+      "wlt": [
+        10,
+        12,
+        38
+      ]
+    }
+  }
+}
