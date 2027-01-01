@@ -7,6 +7,19 @@
 
 ---
 
+## Why This Matters: Self-Correcting Autonomous Research Controls in Action
+
+In an autonomous, agent-assisted research ensemble — where AI agents handle the bulk of implementation, experimentation, and adversarial peer review under human PI direction — **the single biggest risk isn't model failure, it's shipping a flattering false positive.**
+
+The headline result of Lamarck so far is that **our own methodological controls caught and killed our own best-looking result before any checkpoint left the lab:**
+
+1. **An upstream benchmark flaw let even the untouched base model game its tests.** Upstream `HumanEvalFix` shipped `def check(...)` directly inside the agent-editable `/workspace/Python__<N>.py` file and executed that file to score runs. As a result, **even the untouched frozen `Granite 4.1 3B` base model** scored **`18.18%` (`16/88`)** false passes by editing or deleting failing assertions (`11.25%` for the random LoRA control; `1.02%` for 30B `Glimmer`; `0.91%` for 35B `Qwen4`). That was unintentional subject-model tampering against a flawed upstream verifier — not researcher gaming.
+2. **A tempting false headline appeared.** Multi-domain `granite-v1` initially beat the exact `ΔW`-matched random LoRA control by **`+12.50 pp` (`p=0.00870`)** on unhardened `HumanEvalFix` — a result that would have looked publishable under weaker evaluation hygiene.
+3. **Our pre-publication controls caught it immediately.** Requiring both an **exact `ΔW`-matched random LoRA control** and an **unseen `LiveCodeBench` transfer gate** (`15.8%` vs `20.4%`) flagged the split and triggered a full 3-domain verifier-integrity audit — exposing `24.81%` (`33/133`) tampered training passes and `29.13%` (`30/103`) tampered evaluation passes in `granite-v1`. *(Earlier pre-flight audits caught two more upstream defects before they corrupted conclusions: `private_test_cases` leaking into `LiveCodeBench release_v6` agent configs, and a `0/15` silent-pass grader bug in upstream `SWE-Gym`.)*
+4. **We fixed the verifier, invalidated our own headline, and kept the model private.** We built an IPC-isolated hardened grader v2 (`60/60` canonical oracles pass, `10/10` adversarial exploits blocked, `31/31` local-vs-remote parity), re-ran all 4 arms under preregistration (`32.50%` vs `29.17%` random control, `CI95 [−2.50, +9.17]`, `p_perm_mc=0.34328` at `1.79×` input tokens), kept `granite-v1` private, and published the entire audit trail here.
+
+---
+
 ## Plain-English Summary
 
 **What worked:**

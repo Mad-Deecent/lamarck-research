@@ -177,8 +177,9 @@ def main() -> int:
                 raise AssertionError(f"README.md [{label}]: expected 1 table row with cell[0] containing {row_key!r}, got {len(matches)}")
             cells = parse_md_cells(matches[0])
             for idx, exp in expected_cols.items():
-                if idx >= len(cells) or exp not in cells[idx]:
-                    got = cells[idx] if idx < len(cells) else "<missing>"
+                got = cells[idx] if idx < len(cells) else "<missing>"
+                ok = (got == exp) if exp == "—" else (idx < len(cells) and exp in got)
+                if not ok:
                     raise AssertionError(f"README.md [{label}] col[{idx}]: expected {exp!r}, got {got!r}")
 
         def fmt_pp(val: float) -> str:

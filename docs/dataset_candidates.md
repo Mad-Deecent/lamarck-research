@@ -33,13 +33,20 @@ We audited **30 public Hugging Face datasets** across two buckets: (1) generalis
 
 ## Recommended Streaming-Filter Mixes
 
-All mixes are designed to be **streamed and filtered directly to local fast NVMe storage** without downloading full multi-GB repositories. Deduplicate against locked eval suites (`EvoEval`, `HumanEval` / `HumanEvalFix`, `LiveCodeBench release_v6`, `BigCodeBench-Hard`, `DS-1000`) *before* materializing any slice.
+**Granite v2 seal (RESEARCH.md, R012)** — Keep `bigcodebench_hard_instruct` untouched, including during dedup. Screen only against the three reference exports below. DS-1000 remains optional and outside this pass.
+
+Run `python3 curate_hf_v2.py executable REFS NEW_OUT` or use `sft` in a separate directory with HF `datasets` installed. Run offline fixtures with `python3 -m unittest test_curate_hf_v2`.
+
+- Supply trusted JSONL exports named `evoeval.jsonl` (50), `humanevalfix.jsonl` (60), and `lcb_confirm.jsonl` (60). Each row needs `suite` matching the filename stem, unique string `id`, and `texts` with separate prompt, starter, solution and ancestry variants where available. Include integer Unix seconds `contest_start` for LCB. Verify IDs and export digests against the intended splits before freezing. Counts alone cannot establish identity.
+- Proposed candidate pass takes the first eligible rows in pinned stream order within each source quota. Review order bias and AceCode test-count strata before freezing. Screen prompt and available answer text within each mix using NFKC, case folding, whitespace normalization and exact or ≥0.80 word 8-gram Jaccard matches. Short texts use exact matches only. This cannot rule out semantic rewrites or embedded excerpts.
+- Require a completed `ledger.json` and verify its SHA256 against `candidates.jsonl`. Check source rejection counts and shortfalls before rebalancing. Rows carry source, config, offset, payload hash and `data` (prompt plus tests, answer or native messages). Codeforces includes official cases and a generated-case **count**. Join separate generated tests before claiming generated coverage.
+- Before training, map native tool messages, enforce the 16k token cap, audit masks and match supervised tokens and optimizer updates. Training and fourth-suite evaluation remain on HOLD pending preregistration.
 
 ### 1A. Granite 4.1 3B `v2` — Pure Executable Self-Rollout Mix (~10k prompts)
 For generating on-policy verified solutions in our isolated subprocess sandbox (`python -I -B`):
-- **4,500 prompts** from `TIGER-Lab/AceCode-87K` (`mit`) — stratified by `test_cases` count (>= 5 tests) and deduped against HumanEval/EvoEval/BCB.
+- **4,500 prompts** from `TIGER-Lab/AceCode-87K` (`mit`) — stratified by `test_cases` count (>= 5 tests) and deduped against the three reference exports.
 - **3,500 prompts** from `nvidia/OpenCodeInstruct` (`cc-by-4.0`) — stream-filter Python tasks with `tests_execution_status` passing and `average_test_score >= 0.8`.
-- **2,000 prompts** from `open-r1/codeforces` (`cc-by-4.0`, `verifiable` split) — filter `contest_start_year <= 2024` (or strictly pre-`release_v6` cutoff) and `rating <= 1800` for 3B learnability.
+- **2,000 prompts** from `open-r1/codeforces` (`cc-by-4.0`, `verifiable` split) — use only `verifiable/train`, Unix `contest_start` strictly before the earliest protected LCB timestamp, executable rows, alias dedup and `rating <= 1800`.
 - *(Optional research-only swap: replace 2,000 OpenCodeInstruct rows with `KodCode/KodCode-V1` `cc-by-nc-4.0` filtered to `benchmark_similarity < 0.5` and `gpt_pass_percentage` in `[0.2, 0.8]`.)*
 
 ### 1B. Granite 4.1 3B `v2` — HF-Augmented Direct SFT Mix (~18k examples)
@@ -70,7 +77,7 @@ Tailored for multi-turn SWE, shell debugging, test verification, and `muse_glimm
 - **Schema & 1-row structure:** `['id', 'source', 'question', 'test_cases', 'inferences', 'context_messages']`. Row 0 has `question` (459 chars), `test_cases` (list of 17 test strings), `inferences` (list of 80 dicts with `completion`, `completion_id`, `model_name`, `pass_rate`), `context_messages` (1 message dict).
 - **Executable unit tests:** **Yes** (`test_cases` assertion list).
 - **Multi-turn tool calls:** No. Mapping effort: **N/A** (single-turn coding / self-rollout).
-- **Contamination risk & dedup:** **Medium.** Synthesized/aggregated Python coding problems may overlap HumanEval/EvoEval/BigCodeBench phrasing. Require exact normalized prompt hash + 8-gram/10-gram Jaccard dedup against `EvoEval`, `HumanEval`/`HumanEvalFix`, `BigCodeBench-Hard`, `DS-1000`, and `LiveCodeBench release_v6`.
+- **Contamination risk & dedup:** **Medium.** Synthesized/aggregated Python coding problems may overlap HumanEval/EvoEval/BigCodeBench phrasing. Require exact normalized prompt hash + 8-gram Jaccard dedup against `EvoEval`, `HumanEval`/`HumanEvalFix`, and `lcb_confirm`.
 - **Fit recommendation:** **Executable self-rollout source** (primary) + filtered SFT (picking highest `pass_rate` completion). Target slice: **4.5k–10k** prompts streamed to local fast NVMe storage.
 
 ### 2. `nvidia/OpenCodeInstruct`
@@ -81,7 +88,7 @@ Tailored for multi-turn SWE, shell debugging, test verification, and `muse_glimm
 - **Schema (via `/info`):** `['id', 'input', 'output', 'domain', 'generation_algorithm', 'llm_judgement', 'unit_tests', 'tests_execution_status', 'average_test_score']`.
 - **Executable unit tests:** **Yes** (`unit_tests`, plus pre-computed `tests_execution_status` and `average_test_score`).
 - **Multi-turn tool calls:** No.
-- **Contamination risk & dedup:** **Medium.** Large synthetic pool with diverse domains (`DS-1000`-style library code likely present). Require Python/domain filter + exact/n-gram dedup against all 5 locked suites and `release_v6`.
+- **Contamination risk & dedup:** **Medium.** Large synthetic pool with diverse domains (`DS-1000`-style library code likely present). Require Python/domain filter + exact/n-gram dedup against the three reference exports.
 - **Fit recommendation:** **Both** — Executable self-rollout source (**3.5k** prompts) and high-volume direct SFT stream-filter (**5k–20k** rows with `average_test_score == 1.0`).
 
 ### 3. `open-r1/codeforces`
@@ -96,8 +103,8 @@ Tailored for multi-turn SWE, shell debugging, test verification, and `muse_glimm
 - **Schema (via `/rows` on `verifiable/test`):** `['id', 'aliases', 'contest_id', 'contest_name', 'contest_type', 'contest_start', 'contest_start_year', 'index', 'time_limit', 'memory_limit', 'title', 'description', 'input_format', 'output_format', 'interaction_format', 'note', 'examples', 'editorial', 'rating', 'tags', 'testset_size', 'official_tests', 'official_tests_complete', 'input_mode', 'generated_checker', 'executable', 'generated_tests']`.
 - **Executable unit tests:** **Yes** (`official_tests`, `generated_tests`, `generated_checker`, `executable` flag).
 - **Multi-turn tool calls:** No.
-- **Contamination risk & dedup:** **High vs. `LiveCodeBench release_v6`** if unfiltered by date! Filter strictly on `contest_start_year` / `contest_start` before `release_v6`'s start window, plus dedup by `contest_id`/`title`/problem description hash. Low risk vs. `HumanEvalFix`/`EvoEval`/`DS-1000`.
-- **Fit recommendation:** **Executable self-rollout source** (`verifiable/train`, filter `executable == True`, `rating <= 1800`, strict pre-`release_v6` date cutoff). Target slice: **2k–5k** prompts.
+- **Contamination risk & dedup:** High vs. LiveCodeBench. Require Unix `contest_start` strictly before the earliest protected LCB timestamp. Screen IDs, aliases and descriptions.
+- **Fit recommendation:** **Executable self-rollout source** (`verifiable/train`, filter `executable == True`, `rating <= 1800`, strict Unix cutoff above). Target slice: **2k–5k** prompts.
 
 ### 4. `bigcode/self-oss-instruct-sc2-exec-filter-50k`
 - **Pinned `sha`:** `356bb069eee815daa6e23e9a282eeefe1490ad44`
@@ -107,7 +114,7 @@ Tailored for multi-turn SWE, shell debugging, test verification, and `muse_glimm
 - **Schema & 1-row structure:** `['fingerprint', 'sha1', 'seed', 'response', 'concepts', 'prompt', 'instruction', 'id']`. Row 0: `instruction` (241 chars), `response` (851 chars), `concepts` (2-item list).
 - **Executable unit tests:** **No** (pre-filtered by execution during dataset creation; no stored test column).
 - **Multi-turn tool calls:** No.
-- **Contamination risk & dedup:** **Low–Medium.** Derived from StarCoder2 OSS seed snippets; older (`2024-11`) so zero `release_v6` temporal leak. Still run n-gram dedup vs. `HumanEval`/`EvoEval`/`BigCodeBench-Hard`/`DS-1000`.
+- **Contamination risk & dedup:** **Low–Medium.** Derived from StarCoder2 OSS seed snippets; older (`2024-11`) so zero `release_v6` temporal leak. Still run n-gram dedup vs. `HumanEval`/`EvoEval`.
 - **Fit recommendation:** **Direct SFT source** (lightweight Python anchor). Target slice: **2.5k–5k** rows.
 
 ### 5. `PrimeIntellect/SYNTHETIC-1`
@@ -166,7 +173,7 @@ Tailored for multi-turn SWE, shell debugging, test verification, and `muse_glimm
 - **Schema & 1-row structure (`tool` split):** `['messages', 'instance_id', 'resolved', 'model', 'traj_id', 'patch']`. `messages` is a JSON-encoded string (e.g., 69,532 chars) containing OpenAI-style `role` (`system`, `user`, `assistant`, `tool`) and structured `tool_calls=[{'index': 1, 'function': {'arguments': '{"command": "..."}', 'name': 'bash'}, 'id': '...'}]`. Row 0: `model='claude-3-7-sonnet-20250219'`, `resolved=True`.
 - **Executable unit tests:** **Via companion repo** `SWE-bench/SWE-smith` (`mit`, sha `ea6d7173829c7ec8fa16c22055699ff2e9188091`, 59,136 rows, 0.28 GB, with `FAIL_TO_PASS` & `PASS_TO_PASS`).
 - **Multi-turn tool calls:** **Yes (native structured `tool_calls`).** Mapping effort to Pi 4-tool `<tool_call>` (`read`/`write`/`edit`/`bash`) and `muse_glimmer` (`<atem:invoke>`): **Low** — tool name `bash` maps 1:1; replace `/testbed` prompt boilerplate and parse `messages` JSON string cleanly.
-- **Contamination risk & dedup:** **Low–Medium.** Repo-level bug-fix tasks; exclude any repo/file overlapping `DS-1000`/`BigCodeBench-Hard` prompts if needed, and verify `instance_id` uniqueness before splitting.
+- **Contamination risk & dedup:** **Low–Medium.** Repo-level bug-fix tasks; exclude any repo/file overlapping reference prompts if needed, and verify `instance_id` uniqueness before splitting.
 - **Fit recommendation:** **Direct SFT/trajectory source** (top pick for both Glimmer `G2` and Granite agentic transfer!). Target slice: **6k** resolved rows for Glimmer `G2`, **1.5k** shorter rows for Granite `v2`.
 
 ### 10. `nebius/SWE-rebench-V2`
