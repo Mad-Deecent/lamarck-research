@@ -7,10 +7,15 @@ Zero external dependencies (Python 3 stdlib only). Run from repo root:
 
 from __future__ import annotations
 
+from decimal import Decimal, ROUND_HALF_UP
 import json
 import pathlib
 import re
 import sys
+
+
+def r_hu(val: float, places: str = "0.1") -> str:
+    return str(Decimal(str(val)).quantize(Decimal(places), rounding=ROUND_HALF_UP))
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 RESULTS = ROOT / "results"
@@ -129,46 +134,102 @@ def main() -> int:
     check_eq("r011.v04_rc3.agree", reg["overall"]["v04"]["agree"], 105)
     check_eq("r011.v04_no_contra.agree", reg["overall"]["v04_no_contra"]["agree"], 99)
 
-    # 6. Verify README.md headline numbers against the verified JSON values (not just placeholders)
+    # 6. Verify README.md labeled rows and ALL paired statistics directly against JSON
     readme = ROOT / "README.md"
     if readme.is_file():
         text = readme.read_text(encoding="utf-8")
+        lines = text.splitlines()
         placeholders = re.findall(r"\b(?:TODO|TBD|FIXME|XXX)\b", text)
         if placeholders:
             raise AssertionError(f"Found placeholder markers in README.md: {placeholders}")
         print("OK   README.md placeholder check: 0 placeholders")
 
-        required_readme_tokens = [
-            ("loop02.evo.A.p8", f"{100 * evo2['A']['pass_at_8']:.1f}%"),
-            ("loop02.hef.E.p1", f"{100 * hef2['E']['pass_at_1']:.1f}%"),
-            ("loop03.macro3.M", f"{100 * macros['M']['macro_pass@1']:.1f}%"),
-            ("loop03.qwen4.lcb.p1", f"{100 * q4_lcb['domains']['lcb_confirm']['arms']['Qwen4Ref']['pass@1']:.1f}%"),
-            ("loop04.nvfp4.evo.p1", f"{100 * nv['domains']['evoeval']['arms']['nvfp4']['pass1']:.1f}%"),
-            ("loop04.bf16_tp1.evo.itt", f"{b1['bf16_tp1']['itt_100_pct']:.1f}%"),
-            ("loop05.tamp.train.pct", f"{tp_idx['loop03_hef_train_skill']['false_pass_pct_of_reconstructed']:.2f}%"),
-            ("loop05.tamp.M.pct", f"{tp_idx['loop03_M']['false_pass_pct_of_reconstructed']:.2f}%"),
-            ("loop05.hardened_v2.oracle", f"{hv2['oracle_pass']}/{hv2['n_tasks']}"),
-            ("loop05.hardened_v2.adv", f"{sum(1 for v in hv2['adversarial_997_results'].values() if not v['passed'])}/{len(hv2['adversarial_997_results'])}"),
-            ("loop05.parity", f"{pm['matched_cases']}/{pm['total_cases']}"),
-            ("loop05.4arm.A.itt", f"{fa['arms']['A']['itt_pct']:.2f}%"),
-            ("loop05.4arm.B.itt", f"{fa['arms']['B']['itt_pct']:.2f}%"),
-            ("loop05.4arm.M.itt", f"{fa['arms']['M']['itt_pct']:.2f}%"),
-            ("loop05.4arm.rand.itt", f"{fa['arms']['rand_ctrl']['itt_pct']:.2f}%"),
-            ("loop05.4arm.M_minus_rand.delta", f"+{fa['paired_itt_60t']['M_minus_rand_ctrl']['delta_pp']:.2f} pp"),
-            ("loop05.4arm.M_minus_rand.p_perm", f"p_perm_mc={fa['paired_itt_60t']['M_minus_rand_ctrl']['p_perm_mc']:.5f}"),
-            ("r011.v03.agree", f"{reg['overall']['v03']['agree']}/{reg['overall']['v03']['n']}"),
-            ("r011.v04_rc3.agree", f"{reg['overall']['v04']['agree']}/{reg['overall']['v04']['n']}"),
-            ("r011.v04_no_contra.agree", f"{reg['overall']['v04_no_contra']['agree']}/{reg['overall']['v04_no_contra']['n']}"),
+        def section_lines(heading_substr: str) -> list[str]:
+            start = next((i for i, ln in enumerate(lines) if ln.startswith("#") and heading_substr in ln), None)
+            if start is None:
+                raise AssertionError(f"README.md missing section heading containing {heading_substr!r}")
+            end = next((i for i in range(start + 1, len(lines)) if lines[i].startswith("### ") or lines[i].startswith("## ")), len(lines))
+            return lines[start:end]
+
+        def assert_labeled_line(label: str, scope: list[str], line_prefix: str, required_substrings: list[str]) -> None:
+            matches = [ln for ln in scope if line_prefix in ln]
+            if len(matches) != 1:
+                raise AssertionError(f"README.md [{label}]: expected exactly 1 line containing {line_prefix!r}, got {len(matches)}")
+            ln = matches[0]
+            for sub in required_substrings:
+                if sub not in ln:
+                    raise AssertionError(f"README.md [{label}]: expected {sub!r} on line: {ln!r}")
+
+        def fmt_pp(val: float) -> str:
+            return f"{val:+.2f} pp".replace("-", "−")
+
+        s2 = section_lines("1. Loop 01–02")
+        s3 = section_lines("2. Loop 03")
+        s4 = section_lines("3. Loop 04")
+        s5 = section_lines("4. Loop 05")
+        s6 = section_lines("5. Deterministic Research-Audit Grader")
+
+        # Hardened 4-arm table rows (prevents A/B swap false positives)
+        arm_labels = [
+            ("A", "| **A** — Frozen base |"),
+            ("B", "| **B** — Base + `SKILL.md` |"),
+            ("M", "| **M** — `granite-v1` LoRA |"),
+            ("rand_ctrl", "| **rand_ctrl** — Exact `ΔW` (`seed=42`) |"),
         ]
-        for label, needle in required_readme_tokens:
-            if needle not in text:
-                raise AssertionError(f"README.md missing verified value [{label}]: expected {needle!r}")
-        # Ensure the M - rand_ctrl line itself carries the exact paired delta, CI, and p_perm_mc.
-        m_rand_lines = [ln for ln in text.splitlines() if "M − rand_ctrl" in ln and "p_perm_mc=" in ln]
-        expected_p = f"p_perm_mc={fa['paired_itt_60t']['M_minus_rand_ctrl']['p_perm_mc']:.5f}"
-        if not m_rand_lines or not all(expected_p in ln for ln in m_rand_lines):
-            raise AssertionError(f"README.md M − rand_ctrl line does not match {expected_p}: {m_rand_lines}")
-        print(f"OK   README.md headline-value check: {len(required_readme_tokens)} tokens matched")
+        for arm_key, prefix in arm_labels:
+            a = fa["arms"][arm_key]
+            tok_int = f"{int(Decimal(str(a['tok_in_mean'])).quantize(Decimal('1'), rounding=ROUND_HALF_UP)):,}"
+            tok_fmt = f"**`{tok_int}`**" if arm_key == "M" else f"`{tok_int}`"
+            assert_labeled_line(
+                f"4arm_row.{arm_key}",
+                s5,
+                prefix,
+                [
+                    f"`{a['itt_pct']:.2f}%` (`{a['itt_num']}/{a['itt_den']}`)",
+                    f"`{a['cc_pct']:.2f}%`",
+                    f"`{a['p4_pct']:.2f}%`",
+                    tok_fmt,
+                    f"`{a['lat_s_mean']:.1f}s`",
+                ],
+            )
+
+        # ALL 6 paired 60-task contrasts (delta, both CI bounds, p_perm_mc, W/L/T)
+        paired_labels = [
+            ("M_minus_rand_ctrl", "- `M − rand_ctrl`:", True),
+            ("M_minus_B", "- `M − B`:", False),
+            ("M_minus_A", "- `M − A`:", False),
+            ("B_minus_rand_ctrl", "- `B − rand_ctrl`:", False),
+            ("B_minus_A", "- `B − A`:", False),
+            ("rand_ctrl_minus_A", "- `rand_ctrl − A`:", False),
+        ]
+        for ckey, prefix, check_sign in paired_labels:
+            c = fa["paired_itt_60t"][ckey]
+            lo, hi = c["ci95_pp"]
+            subs = [
+                f"`{fmt_pp(c['delta_pp'])}`",
+                f"CI95 [{lo:+.2f}, {hi:+.2f}]".replace("-", "−"),
+                f"`p_perm_mc={c['p_perm_mc']:.5f}`",
+                f"`W/L/T=[{c['wlt'][0]}, {c['wlt'][1]}, {c['wlt'][2]}]`",
+            ]
+            if check_sign:
+                subs.append(f"`p_sign_exact={c['p_sign_exact']:.5f}`")
+            assert_labeled_line(f"paired_row.{ckey}", s5, prefix, subs)
+
+        # Loop 02 table rows (half-up rounding matches human-readable presentation)
+        assert_labeled_line("loop02.A", s2, "| **A** — Frozen base |", [f"`{r_hu(100*evo2['A']['pass_at_1'])}%`", f"`{r_hu(100*evo2['A']['pass_at_8'])}%`", f"`{r_hu(100*hef2['A']['pass_at_1'])}%`"])
+        assert_labeled_line("loop02.B", s2, "| **B** — Base + `SKILL.md` |", [f"`{r_hu(100*evo2['B']['pass_at_1'])}%`", f"`{r_hu(100*hef2['B']['pass_at_1'])}%`"])
+        assert_labeled_line("loop02.C", s2, "| **C** — Loop 01 LoRA |", [f"`{r_hu(100*evo2['C']['pass_at_1'])}%`", f"`{r_hu(100*hef2['C']['pass_at_1'])}%`"])
+        assert_labeled_line("loop02.D", s2, "| **D** — Loop 01 LoRA + `SKILL.md` |", [f"`{r_hu(100*evo2['D']['pass_at_1'])}%`", f"`{r_hu(100*hef2['D']['pass_at_1'])}%`"])
+        assert_labeled_line("loop02.E", s2, "| **E** — Loop 02 TR LoRA (no skill) |", [f"`{r_hu(100*evo2['E']['pass_at_1'])}%`", f"**`{r_hu(100*hef2['E']['pass_at_1'])}%`**"])
+
+        # Loop 03 macro + Qwen4Ref + Loop 04 Glimmer + Loop 05 audit/parity + R011 RC3
+        assert_labeled_line("loop03.M", s3, "| **M** — Multi-domain LoRA `v1` |", [f"`{r_hu(100*macros['M']['macro_pass@1'])}%`*"])
+        assert_labeled_line("loop03.Qwen4", s3, "| **Qwen4Ref** — `Qwen4-35B-A3B` (`NVFP4`) |", [f"`{r_hu(100*q4_lcb['domains']['lcb_confirm']['arms']['Qwen4Ref']['pass@1'])}%`"])
+        assert_labeled_line("loop04.nvfp4", s4, "| **Glimmer `NVFP4` (`TP=1`)** |", [f"`{r_hu(100*nv['domains']['evoeval']['arms']['nvfp4']['pass1'])}%`", f"`{r_hu(100*nv['domains']['lcb_confirm']['arms']['nvfp4']['pass1'])}%`"])
+        assert_labeled_line("loop04.bf16_tp1", s4, "| **Glimmer `BF16` (`TP=1`, whole GPU)** |", [f"`{r_hu(b1['bf16_tp1']['itt_100_pct'])}%` ITT"])
+        assert_labeled_line("loop05.hardened_v2", s5, "canonical oracles PASS", [f"**`{hv2['oracle_pass']}/{hv2['n_tasks']}`**", f"**`{sum(1 for v in hv2['adversarial_997_results'].values() if not v['passed'])}/{len(hv2['adversarial_997_results'])}`**", f"**`{pm['matched_cases']}/{pm['total_cases']}`**"])
+        assert_labeled_line("r011.rc3", s6, "Candidate `grader_v04.py` RC3", [f"**`{reg['overall']['v03']['agree']}/{reg['overall']['v03']['n']}`**", f"**`{reg['overall']['v04']['agree']}/{reg['overall']['v04']['n']}`**", f"**`{reg['overall']['v04_no_contra']['agree']}/{reg['overall']['v04_no_contra']['n']}`**"])
+        print("OK   README.md section-scoped labeled-row & paired-statistic check: ALL matched")
 
     print("\nALL_PUBLIC_RESULTS_VERIFIED")
     return 0

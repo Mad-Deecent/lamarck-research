@@ -112,7 +112,7 @@ See [`META_NOTES.md`](META_NOTES.md) for candid human observations on steering L
 | **rand_ctrl** — Exact `ΔW` (`seed=42`) | `240/240` | `29.17%` (`70/240`) | `29.17%` | `48.33%` | `24,648` | `26.6s` |
 
 Every paired 60-task `ITT` contrast spans zero:
-- `M − rand_ctrl`: **`+3.33 pp`** (`CI95 [−2.5, +9.17]`, `p_perm_mc=0.34328`, `p_sign_exact=0.52347`, `W/L/T=[13, 9, 38]`)
+- `M − rand_ctrl`: **`+3.33 pp`** (`CI95 [−2.50, +9.17]`, `p_perm_mc=0.34328`, `p_sign_exact=0.52347`, `W/L/T=[13, 9, 38]`)
 - `M − B`: **`+0.42 pp`** (`CI95 [−6.25, +7.50]`, `p_perm_mc=1.00000`, `W/L/T=[10, 12, 38]`)
 - `M − A`: **`+2.08 pp`** (`CI95 [−3.75, +8.33]`, `p_perm_mc=0.58657`, `W/L/T=[9, 9, 42]`)
 - `B − rand_ctrl`: **`+2.92 pp`** (`CI95 [−3.75, +10.00]`, `p_perm_mc=0.48758`, `W/L/T=[12, 10, 38]`)
