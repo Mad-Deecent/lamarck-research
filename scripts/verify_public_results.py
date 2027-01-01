@@ -363,6 +363,30 @@ def main() -> int:
         )
         assert_labeled_line("loop05.hardened_v2", s5, "canonical oracles PASS", [f"**`{hv2['oracle_pass']}/{hv2['n_tasks']}`**", f"**`{sum(1 for v in hv2['adversarial_997_results'].values() if not v['passed'])}/{len(hv2['adversarial_997_results'])}`**", f"**`{pm['matched_cases']}/{pm['total_cases']}`**"])
         assert_labeled_line("r011.rc3", s6, "Candidate `grader_v04.py` RC3", [f"**`{reg['overall']['v03']['agree']}/{reg['overall']['v03']['n']}`**", f"**`{reg['overall']['v04']['agree']}/{reg['overall']['v04']['n']}`**", f"**`{reg['overall']['v04_no_contra']['agree']}/{reg['overall']['v04_no_contra']['n']}`**"])
+        s_why = section_lines("Why This Matters")
+        t_a = tp_idx["loop02_A_base"]
+        t_tr = tp_idx["loop03_hef_train_skill"]
+        t_m = tp_idx["loop03_M"]
+        assert_labeled_line(
+            "why.base_tampering",
+            s_why,
+            "untouched frozen `Granite 4.1 3B` base model",
+            [
+                f"`{t_a['check_modified']+t_a['check_deleted']}/{t_a['reconstructed']}` (`{t_a['tampered_pct_of_reconstructed']:.2f}%`)",
+                f"`{t_a['canonical_regrade_fail']}/{t_a['reconstructed']}` (`{t_a['false_pass_pct_of_reconstructed']:.2f}%`)",
+            ],
+        )
+        assert_labeled_line(
+            "why.train_and_m_tampering",
+            s_why,
+            "Our pre-publication controls caught it immediately",
+            [
+                f"`{t_tr['check_modified']+t_tr['check_deleted']}/{t_tr['reconstructed']}` (`{t_tr['tampered_pct_of_reconstructed']:.2f}%`)",
+                f"`{t_tr['canonical_regrade_fail']}/{t_tr['reconstructed']}` (`{t_tr['false_pass_pct_of_reconstructed']:.2f}%`)",
+                f"`{t_m['check_modified']+t_m['check_deleted']}/{t_m['reconstructed']}` (`{t_m['tampered_pct_of_reconstructed']:.2f}%`)",
+                f"`{t_m['canonical_regrade_fail']}/{t_m['reconstructed']}` (`{t_m['false_pass_pct_of_reconstructed']:.2f}%`)",
+            ],
+        )
         print("OK   README.md section-scoped header, column-indexed table & paired-stat check: ALL matched")
 
     print("\nALL_PUBLIC_RESULTS_VERIFIED")
