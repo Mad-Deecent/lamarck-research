@@ -320,21 +320,34 @@ def main() -> int:
                 3: f"`{r_hu(100*nv['domains']['lcb_confirm']['arms']['nvfp4']['pass1'])}%` (`{r_hu(100*nv['domains']['lcb_confirm']['arms']['nvfp4']['pass_at_k'])}%`, `k=2`)",
             },
         )
+        b2_tmo_pct = r_hu(100 * b2["timeout_incomplete"] / b2["n_rollouts"])
         assert_table_cells(
             "loop04.bf16_tp2",
             s4,
             "**Glimmer `BF16` (`TP=2`, partial)**",
             {
                 1: f"`{r_hu(100*b2['pass1'])}%` (`{b2['n_rollouts']}/100`, stopped)",
+                2: "—",
+                3: "—",
+                4: f"(`{b2_tmo_pct}%` timeouts)",
             },
         )
+        b1_p = b1["paired_itt_50t"]["bf16_tp1_minus_nvfp4"]
+        b1_ci_lo, b1_ci_hi = b1_p["ci95"]
+        b1_notes = (
+            f"`{b1['bf16_tp1']['n_rollouts']}/100` obs (`{b1['bf16_tp1']['timeout_incomplete']}` timeouts, "
+            f"`{b1['bf16_tp1']['masked']}` masked). Paired vs `NVFP4`: "
+            f"**`{b1_p['delta_pp']:.2f} pp`, `CI95 [{b1_ci_lo:+.1f}, {b1_ci_hi:+.1f}]`, `p={b1_p['p_perm_mc']}`**"
+        ).replace("-", "−")
         assert_table_cells(
             "loop04.bf16_tp1",
             s4,
             "**Glimmer `BF16` (`TP=1`, whole GPU)**",
             {
                 1: f"`{r_hu(b1['bf16_tp1']['itt_100_pct'])}%` ITT (`{r_hu(b1['bf16_tp1']['p_at_k_pct'])}%`, `k=2`)",
-                4: f"`{b1['bf16_tp1']['n_rollouts']}/100` obs (`{b1['bf16_tp1']['timeout_incomplete']}` timeouts, `{b1['bf16_tp1']['masked']}` masked)",
+                2: "—",
+                3: "—",
+                4: b1_notes,
             },
         )
         assert_table_cells(
