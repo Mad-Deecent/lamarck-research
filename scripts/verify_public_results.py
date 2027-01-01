@@ -163,6 +163,14 @@ def main() -> int:
         def parse_md_cells(ln: str) -> list[str]:
             return [c.strip() for c in ln.strip().strip("|").split("|")]
 
+        def assert_table_headers(label: str, scope: list[str], expected_headers: list[str]) -> None:
+            header_rows = [ln for ln in scope if ln.strip().startswith("|")]
+            if not header_rows:
+                raise AssertionError(f"README.md [{label}]: no Markdown table header row found")
+            got = parse_md_cells(header_rows[0])
+            if got != expected_headers:
+                raise AssertionError(f"README.md [{label}] headers: expected {expected_headers!r}, got {got!r}")
+
         def assert_table_cells(label: str, scope: list[str], row_key: str, expected_cols: dict[int, str]) -> None:
             matches = [ln for ln in scope if ln.strip().startswith("|") and row_key in parse_md_cells(ln)[0]]
             if len(matches) != 1:
@@ -181,6 +189,12 @@ def main() -> int:
         s4 = section_lines("3. Loop 04")
         s5 = section_lines("4. Loop 05")
         s6 = section_lines("5. Deterministic Research-Audit Grader")
+
+        # Validate exact Markdown table headers across all result sections
+        assert_table_headers("loop02.headers", s2, ["Arm", "`EvoEval` `p@1`", "`EvoEval` `p@4`", "`EvoEval` `p@8`", "`EvoEval` `bash`", "`HEF` (orig) `p@1`", "`HEF` (orig) `p@4`", "`HEF` `bash`"])
+        assert_table_headers("loop03.headers", s3, ["Arm", "`EvoEval` (`50×4`)", "`HEF` orig (`60×4`)", "`LCB release_v6` (`60×4`)", "3-Domain Macro `p@1`"])
+        assert_table_headers("loop04.headers", s4, ["Model / Eval", "`EvoEval` `p@1` (`p@k`)", "`HEF` orig `p@1` (`p@k`)", "`LCB` `p@1` (`p@k`)", "Notes"])
+        assert_table_headers("loop05.4arm.headers", s5, ["Arm", "Obs / Exp", "`ITT` `p@1`", "`CC` `p@1`", "`p@4`", "Mean Input Tokens", "Mean Latency"])
 
         # Hardened 4-arm table rows — validated strictly by column index (incl. Obs/Exp, ITT, CC, p@4, tok_in, lat)
         arm_labels = [
@@ -229,21 +243,91 @@ def main() -> int:
                 subs.append(f"`p_sign_exact={c['p_sign_exact']:.5f}`")
             assert_labeled_line(f"paired_row.{ckey}", s5, prefix, subs)
 
-        # Loop 02 table rows (half-up rounding matches human-readable presentation)
-        assert_labeled_line("loop02.A", s2, "| **A** — Frozen base |", [f"`{r_hu(100*evo2['A']['pass_at_1'])}%`", f"`{r_hu(100*evo2['A']['pass_at_8'])}%`", f"`{r_hu(100*hef2['A']['pass_at_1'])}%`"])
-        assert_labeled_line("loop02.B", s2, "| **B** — Base + `SKILL.md` |", [f"`{r_hu(100*evo2['B']['pass_at_1'])}%`", f"`{r_hu(100*hef2['B']['pass_at_1'])}%`"])
-        assert_labeled_line("loop02.C", s2, "| **C** — Loop 01 LoRA |", [f"`{r_hu(100*evo2['C']['pass_at_1'])}%`", f"`{r_hu(100*hef2['C']['pass_at_1'])}%`"])
-        assert_labeled_line("loop02.D", s2, "| **D** — Loop 01 LoRA + `SKILL.md` |", [f"`{r_hu(100*evo2['D']['pass_at_1'])}%`", f"`{r_hu(100*hef2['D']['pass_at_1'])}%`"])
-        assert_labeled_line("loop02.E", s2, "| **E** — Loop 02 TR LoRA (no skill) |", [f"`{r_hu(100*evo2['E']['pass_at_1'])}%`", f"**`{r_hu(100*hef2['E']['pass_at_1'])}%`**"])
+        # Loop 02 table rows — validated strictly by column index
+        for k, row_key in [
+            ("A", "**A** — Frozen base"),
+            ("B", "**B** — Base + `SKILL.md`"),
+            ("C", "**C** — Loop 01 LoRA"),
+            ("D", "**D** — Loop 01 LoRA + `SKILL.md`"),
+            ("E", "**E** — Loop 02 TR LoRA (no skill)"),
+        ]:
+            ev = evo2[k]
+            hv = hef2[k]
+            ev_b = ev["bash_rate"] if "bash_rate" in ev else ev["behavior"]["used_bash_frac"]
+            hv_b = hv["bash_rate"] if "bash_rate" in hv else hv["behavior"]["used_bash_frac"]
+            hef_p1 = f"**`{r_hu(100*hv['pass_at_1'])}%`**" if k == "E" else f"`{r_hu(100*hv['pass_at_1'])}%`"
+            hef_p4 = f"**`{r_hu(100*hv['pass_at_4'])}%`**" if k == "E" else f"`{r_hu(100*hv['pass_at_4'])}%`"
+            assert_table_cells(
+                f"loop02.{k}",
+                s2,
+                row_key,
+                {
+                    1: f"`{r_hu(100*ev['pass_at_1'])}%`",
+                    2: f"`{r_hu(100*ev['pass_at_4'])}%`",
+                    3: f"`{r_hu(100*ev['pass_at_8'])}%`",
+                    4: f"`{r_hu(100*ev_b)}%`",
+                    5: hef_p1,
+                    6: hef_p4,
+                    7: f"`{r_hu(100*hv_b)}%`",
+                },
+            )
 
-        # Loop 03 macro + Qwen4Ref + Loop 04 Glimmer + Loop 05 audit/parity + R011 RC3
-        assert_labeled_line("loop03.M", s3, "| **M** — Multi-domain LoRA `v1` |", [f"`{r_hu(100*macros['M']['macro_pass@1'])}%`*"])
-        assert_labeled_line("loop03.Qwen4", s3, "| **Qwen4Ref** — `Qwen4-35B-A3B` (`NVFP4`) |", [f"`{r_hu(100*q4_lcb['domains']['lcb_confirm']['arms']['Qwen4Ref']['pass@1'])}%`"])
-        assert_labeled_line("loop04.nvfp4", s4, "| **Glimmer `NVFP4` (`TP=1`)** |", [f"`{r_hu(100*nv['domains']['evoeval']['arms']['nvfp4']['pass1'])}%`", f"`{r_hu(100*nv['domains']['lcb_confirm']['arms']['nvfp4']['pass1'])}%`"])
-        assert_labeled_line("loop04.bf16_tp1", s4, "| **Glimmer `BF16` (`TP=1`, whole GPU)** |", [f"`{r_hu(b1['bf16_tp1']['itt_100_pct'])}%` ITT"])
+        # Loop 03 table rows — validated strictly by column index
+        l3_evo = r007["domains"]["evoeval"]["arms"]
+        l3_hef = r007["domains"]["humanevalfix"]["arms"]
+        l3_lcb = r007["domains"]["lcb_confirm"]["arms"]
+        for k, row_key, m_suf in [
+            ("A", "**A** — Granite base", ""),
+            ("B", "**B** — Granite + `SKILL.md`", ""),
+            ("M", "**M** — Multi-domain LoRA `v1`", "*"),
+            ("F", "**F** — Evolved skill `v1`", ""),
+            ("P", "**P** — `M` + Evolved skill `v1`", ""),
+        ]:
+            assert_table_cells(
+                f"loop03.{k}",
+                s3,
+                row_key,
+                {
+                    1: f"`{r_hu(100*l3_evo[k]['pass@1'])}%`",
+                    2: f"`{r_hu(100*l3_hef[k]['pass@1'])}%`{m_suf}",
+                    3: f"`{r_hu(100*l3_lcb[k]['pass@1'])}%`",
+                    4: f"`{r_hu(100*macros[k]['macro_pass@1'])}%`{m_suf}",
+                },
+            )
+        assert_table_cells(
+            "loop03.Qwen4",
+            s3,
+            "**Qwen4Ref** — `Qwen4-35B-A3B` (`NVFP4`)",
+            {
+                1: f"`{r_hu(100*q4['evoeval_eval']['pass_at_1'])}%`",
+                2: f"`{r_hu(100*q4['humanevalfix_eval']['pass_at_1'])}%`",
+                3: f"`{r_hu(100*q4_lcb['domains']['lcb_confirm']['arms']['Qwen4Ref']['pass@1'])}%`",
+            },
+        )
+
+        # Loop 04 table rows — validated strictly by column index
+        assert_table_cells(
+            "loop04.nvfp4",
+            s4,
+            "**Glimmer `NVFP4` (`TP=1`)**",
+            {
+                1: f"`{r_hu(100*nv['domains']['evoeval']['arms']['nvfp4']['pass1'])}%` (`{r_hu(100*nv['domains']['evoeval']['arms']['nvfp4']['pass_at_k'])}%`, `k=2`)",
+                2: f"`{r_hu(100*nv['domains']['humanevalfix']['arms']['nvfp4']['pass1'])}%` (`{r_hu(100*nv['domains']['humanevalfix']['arms']['nvfp4']['pass_at_k'])}%`, `k=2`)",
+                3: f"`{r_hu(100*nv['domains']['lcb_confirm']['arms']['nvfp4']['pass1'])}%` (`{r_hu(100*nv['domains']['lcb_confirm']['arms']['nvfp4']['pass_at_k'])}%`, `k=2`)",
+            },
+        )
+        assert_table_cells(
+            "loop04.bf16_tp1",
+            s4,
+            "**Glimmer `BF16` (`TP=1`, whole GPU)**",
+            {
+                1: f"`{r_hu(b1['bf16_tp1']['itt_100_pct'])}%` ITT (`{r_hu(b1['bf16_tp1']['p_at_k_pct'])}%`, `k=2`)",
+                4: f"`{b1['bf16_tp1']['n_rollouts']}/100` obs (`{b1['bf16_tp1']['timeout_incomplete']}` timeouts, `{b1['bf16_tp1']['masked']}` masked)",
+            },
+        )
         assert_labeled_line("loop05.hardened_v2", s5, "canonical oracles PASS", [f"**`{hv2['oracle_pass']}/{hv2['n_tasks']}`**", f"**`{sum(1 for v in hv2['adversarial_997_results'].values() if not v['passed'])}/{len(hv2['adversarial_997_results'])}`**", f"**`{pm['matched_cases']}/{pm['total_cases']}`**"])
         assert_labeled_line("r011.rc3", s6, "Candidate `grader_v04.py` RC3", [f"**`{reg['overall']['v03']['agree']}/{reg['overall']['v03']['n']}`**", f"**`{reg['overall']['v04']['agree']}/{reg['overall']['v04']['n']}`**", f"**`{reg['overall']['v04_no_contra']['agree']}/{reg['overall']['v04_no_contra']['n']}`**"])
-        print("OK   README.md section-scoped labeled-row & paired-statistic check: ALL matched")
+        print("OK   README.md section-scoped header, column-indexed table & paired-stat check: ALL matched")
 
     print("\nALL_PUBLIC_RESULTS_VERIFIED")
     return 0
