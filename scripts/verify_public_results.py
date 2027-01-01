@@ -160,6 +160,19 @@ def main() -> int:
                 if sub not in ln:
                     raise AssertionError(f"README.md [{label}]: expected {sub!r} on line: {ln!r}")
 
+        def parse_md_cells(ln: str) -> list[str]:
+            return [c.strip() for c in ln.strip().strip("|").split("|")]
+
+        def assert_table_cells(label: str, scope: list[str], row_key: str, expected_cols: dict[int, str]) -> None:
+            matches = [ln for ln in scope if ln.strip().startswith("|") and row_key in parse_md_cells(ln)[0]]
+            if len(matches) != 1:
+                raise AssertionError(f"README.md [{label}]: expected 1 table row with cell[0] containing {row_key!r}, got {len(matches)}")
+            cells = parse_md_cells(matches[0])
+            for idx, exp in expected_cols.items():
+                if idx >= len(cells) or exp not in cells[idx]:
+                    got = cells[idx] if idx < len(cells) else "<missing>"
+                    raise AssertionError(f"README.md [{label}] col[{idx}]: expected {exp!r}, got {got!r}")
+
         def fmt_pp(val: float) -> str:
             return f"{val:+.2f} pp".replace("-", "−")
 
@@ -169,28 +182,29 @@ def main() -> int:
         s5 = section_lines("4. Loop 05")
         s6 = section_lines("5. Deterministic Research-Audit Grader")
 
-        # Hardened 4-arm table rows (prevents A/B swap false positives)
+        # Hardened 4-arm table rows — validated strictly by column index (incl. Obs/Exp, ITT, CC, p@4, tok_in, lat)
         arm_labels = [
-            ("A", "| **A** — Frozen base |"),
-            ("B", "| **B** — Base + `SKILL.md` |"),
-            ("M", "| **M** — `granite-v1` LoRA |"),
-            ("rand_ctrl", "| **rand_ctrl** — Exact `ΔW` (`seed=42`) |"),
+            ("A", "**A** — Frozen base"),
+            ("B", "**B** — Base + `SKILL.md`"),
+            ("M", "**M** — `granite-v1` LoRA"),
+            ("rand_ctrl", "**rand_ctrl** — Exact `ΔW` (`seed=42`)"),
         ]
-        for arm_key, prefix in arm_labels:
+        for arm_key, row_key in arm_labels:
             a = fa["arms"][arm_key]
             tok_int = f"{int(Decimal(str(a['tok_in_mean'])).quantize(Decimal('1'), rounding=ROUND_HALF_UP)):,}"
             tok_fmt = f"**`{tok_int}`**" if arm_key == "M" else f"`{tok_int}`"
-            assert_labeled_line(
+            assert_table_cells(
                 f"4arm_row.{arm_key}",
                 s5,
-                prefix,
-                [
-                    f"`{a['itt_pct']:.2f}%` (`{a['itt_num']}/{a['itt_den']}`)",
-                    f"`{a['cc_pct']:.2f}%`",
-                    f"`{a['p4_pct']:.2f}%`",
-                    tok_fmt,
-                    f"`{a['lat_s_mean']:.1f}s`",
-                ],
+                row_key,
+                {
+                    1: f"`{a['rows_observed']}/240`",
+                    2: f"`{a['itt_pct']:.2f}%` (`{a['itt_num']}/{a['itt_den']}`)",
+                    3: f"`{a['cc_pct']:.2f}%`",
+                    4: f"`{a['p4_pct']:.2f}%`",
+                    5: tok_fmt,
+                    6: f"`{a['lat_s_mean']:.1f}s`",
+                },
             )
 
         # ALL 6 paired 60-task contrasts (delta, both CI bounds, p_perm_mc, W/L/T)
