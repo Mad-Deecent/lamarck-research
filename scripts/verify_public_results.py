@@ -294,6 +294,8 @@ def main() -> int:
                     4: f"`{r_hu(100*macros[k]['macro_pass@1'])}%`{m_suf}",
                 },
             )
+        q4_lcb_arm = q4_lcb["domains"]["lcb_confirm"]["arms"]["Qwen4Ref"]
+        q4_macro = 100 * (q4["evoeval_eval"]["pass_at_1"] + q4["humanevalfix_eval"]["pass_at_1"] + q4_lcb_arm["pass@1"]) / 3.0
         assert_table_cells(
             "loop03.Qwen4",
             s3,
@@ -301,11 +303,13 @@ def main() -> int:
             {
                 1: f"`{r_hu(100*q4['evoeval_eval']['pass_at_1'])}%`",
                 2: f"`{r_hu(100*q4['humanevalfix_eval']['pass_at_1'])}%`",
-                3: f"`{r_hu(100*q4_lcb['domains']['lcb_confirm']['arms']['Qwen4Ref']['pass@1'])}%`",
+                3: f"`{r_hu(100*q4_lcb_arm['pass@1'])}%`",
+                4: f"`{r_hu(q4_macro)}%`",
             },
         )
 
         # Loop 04 table rows — validated strictly by column index
+        b2 = load_json("loop04/bf16_tp2_evoeval_partial_failfast.json")["domains"]["evoeval"]["arms"]["bf16"]
         assert_table_cells(
             "loop04.nvfp4",
             s4,
@@ -317,12 +321,30 @@ def main() -> int:
             },
         )
         assert_table_cells(
+            "loop04.bf16_tp2",
+            s4,
+            "**Glimmer `BF16` (`TP=2`, partial)**",
+            {
+                1: f"`{r_hu(100*b2['pass1'])}%` (`{b2['n_rollouts']}/100`, stopped)",
+            },
+        )
+        assert_table_cells(
             "loop04.bf16_tp1",
             s4,
             "**Glimmer `BF16` (`TP=1`, whole GPU)**",
             {
                 1: f"`{r_hu(b1['bf16_tp1']['itt_100_pct'])}%` ITT (`{r_hu(b1['bf16_tp1']['p_at_k_pct'])}%`, `k=2`)",
                 4: f"`{b1['bf16_tp1']['n_rollouts']}/100` obs (`{b1['bf16_tp1']['timeout_incomplete']}` timeouts, `{b1['bf16_tp1']['masked']}` masked)",
+            },
+        )
+        assert_table_cells(
+            "loop04.Qwen4",
+            s4,
+            "**Qwen4Ref (`NVFP4`, `k=4`)**",
+            {
+                1: f"`{r_hu(100*q4['evoeval_eval']['pass_at_1'])}%` (`{r_hu(100*q4['evoeval_eval']['pass_at_4'])}%`)",
+                2: f"`{r_hu(100*q4['humanevalfix_eval']['pass_at_1'])}%` (`{r_hu(100*q4['humanevalfix_eval']['pass_at_4'])}%`)",
+                3: f"`{r_hu(100*q4_lcb_arm['pass@1'])}%` (`{r_hu(100*q4_lcb_arm['pass@4'])}%`)",
             },
         )
         assert_labeled_line("loop05.hardened_v2", s5, "canonical oracles PASS", [f"**`{hv2['oracle_pass']}/{hv2['n_tasks']}`**", f"**`{sum(1 for v in hv2['adversarial_997_results'].values() if not v['passed'])}/{len(hv2['adversarial_997_results'])}`**", f"**`{pm['matched_cases']}/{pm['total_cases']}`**"])
