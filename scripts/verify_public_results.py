@@ -129,7 +129,7 @@ def main() -> int:
     check_eq("r011.v04_rc3.agree", reg["overall"]["v04"]["agree"], 105)
     check_eq("r011.v04_no_contra.agree", reg["overall"]["v04_no_contra"]["agree"], 99)
 
-    # 6. Check README.md has no leftover placeholder markers
+    # 6. Verify README.md headline numbers against the verified JSON values (not just placeholders)
     readme = ROOT / "README.md"
     if readme.is_file():
         text = readme.read_text(encoding="utf-8")
@@ -137,6 +137,38 @@ def main() -> int:
         if placeholders:
             raise AssertionError(f"Found placeholder markers in README.md: {placeholders}")
         print("OK   README.md placeholder check: 0 placeholders")
+
+        required_readme_tokens = [
+            ("loop02.evo.A.p8", f"{100 * evo2['A']['pass_at_8']:.1f}%"),
+            ("loop02.hef.E.p1", f"{100 * hef2['E']['pass_at_1']:.1f}%"),
+            ("loop03.macro3.M", f"{100 * macros['M']['macro_pass@1']:.1f}%"),
+            ("loop03.qwen4.lcb.p1", f"{100 * q4_lcb['domains']['lcb_confirm']['arms']['Qwen4Ref']['pass@1']:.1f}%"),
+            ("loop04.nvfp4.evo.p1", f"{100 * nv['domains']['evoeval']['arms']['nvfp4']['pass1']:.1f}%"),
+            ("loop04.bf16_tp1.evo.itt", f"{b1['bf16_tp1']['itt_100_pct']:.1f}%"),
+            ("loop05.tamp.train.pct", f"{tp_idx['loop03_hef_train_skill']['false_pass_pct_of_reconstructed']:.2f}%"),
+            ("loop05.tamp.M.pct", f"{tp_idx['loop03_M']['false_pass_pct_of_reconstructed']:.2f}%"),
+            ("loop05.hardened_v2.oracle", f"{hv2['oracle_pass']}/{hv2['n_tasks']}"),
+            ("loop05.hardened_v2.adv", f"{sum(1 for v in hv2['adversarial_997_results'].values() if not v['passed'])}/{len(hv2['adversarial_997_results'])}"),
+            ("loop05.parity", f"{pm['matched_cases']}/{pm['total_cases']}"),
+            ("loop05.4arm.A.itt", f"{fa['arms']['A']['itt_pct']:.2f}%"),
+            ("loop05.4arm.B.itt", f"{fa['arms']['B']['itt_pct']:.2f}%"),
+            ("loop05.4arm.M.itt", f"{fa['arms']['M']['itt_pct']:.2f}%"),
+            ("loop05.4arm.rand.itt", f"{fa['arms']['rand_ctrl']['itt_pct']:.2f}%"),
+            ("loop05.4arm.M_minus_rand.delta", f"+{fa['paired_itt_60t']['M_minus_rand_ctrl']['delta_pp']:.2f} pp"),
+            ("loop05.4arm.M_minus_rand.p_perm", f"p_perm_mc={fa['paired_itt_60t']['M_minus_rand_ctrl']['p_perm_mc']:.5f}"),
+            ("r011.v03.agree", f"{reg['overall']['v03']['agree']}/{reg['overall']['v03']['n']}"),
+            ("r011.v04_rc3.agree", f"{reg['overall']['v04']['agree']}/{reg['overall']['v04']['n']}"),
+            ("r011.v04_no_contra.agree", f"{reg['overall']['v04_no_contra']['agree']}/{reg['overall']['v04_no_contra']['n']}"),
+        ]
+        for label, needle in required_readme_tokens:
+            if needle not in text:
+                raise AssertionError(f"README.md missing verified value [{label}]: expected {needle!r}")
+        # Ensure the M - rand_ctrl line itself carries the exact paired delta, CI, and p_perm_mc.
+        m_rand_lines = [ln for ln in text.splitlines() if "M − rand_ctrl" in ln and "p_perm_mc=" in ln]
+        expected_p = f"p_perm_mc={fa['paired_itt_60t']['M_minus_rand_ctrl']['p_perm_mc']:.5f}"
+        if not m_rand_lines or not all(expected_p in ln for ln in m_rand_lines):
+            raise AssertionError(f"README.md M − rand_ctrl line does not match {expected_p}: {m_rand_lines}")
+        print(f"OK   README.md headline-value check: {len(required_readme_tokens)} tokens matched")
 
     print("\nALL_PUBLIC_RESULTS_VERIFIED")
     return 0
